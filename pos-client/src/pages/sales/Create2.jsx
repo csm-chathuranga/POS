@@ -229,7 +229,7 @@ function CartRow({ item, onChange, onRemove, onZoom, onEnter, onArrow, highlight
   };
 
   return (
-    <div className={`grid items-center gap-2 px-4 py-2.5 text-sm transition-all duration-700 border-b border-slate-200 ${highlight ? 'bg-green-100 ring-2 ring-green-400' : overStock ? 'bg-orange-50' : 'bg-slate-100 hover:bg-slate-200'}`}
+    <div className={`grid items-center gap-2 px-4 py-1.5 text-sm transition-all duration-700 border-b border-slate-200 ${highlight ? 'bg-red-100 ring-2 ring-red-200' : overStock ? 'bg-orange-50' : 'bg-slate-100 hover:bg-slate-200'}`}
       style={{ gridTemplateColumns: 'minmax(0,1fr) 60px 88px 88px 72px 92px 24px' }}>
       <button type="button" onClick={onZoom} className="min-w-0 text-left">
         <p className="font-semibold text-slate-800 truncate leading-tight">{isSinhala && item.name_si ? item.name_si : item.name}</p>
@@ -1325,7 +1325,7 @@ export default function SalesCreate() {
             {cart.length > 0 ? (
               <>
                 {/* Cart header */}
-                <div className="grid gap-2 px-4 py-2 text-xs font-bold text-slate-400 uppercase tracking-wider border-b border-slate-300 sticky top-0 bg-white"
+                <div className="grid gap-2 px-4 py-2 text-xs font-bold text-white uppercase tracking-wider border-b border-slate-300 sticky top-0 bg-slate-900"
                   style={{ gridTemplateColumns: '40px minmax(0,1fr) 60px 88px 88px 72px 92px 24px' }}>
                   <span></span>
                   <span>{t('th.product')}</span>

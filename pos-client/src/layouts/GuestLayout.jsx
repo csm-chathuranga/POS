@@ -146,10 +146,16 @@ export default function GuestLayout({ children }) {
     <div className="min-h-screen flex">
       {activeVideo && <VideoModal video={activeVideo} onClose={closeVideo} />}
       {/* Left branding panel */}
-      <div className="hidden md:flex md:w-[45%] lg:w-[40%] flex-col items-center justify-center relative overflow-hidden"
-        style={{ background: 'linear-gradient(145deg, #0f172a 0%, #1e3a5f 60%, #1e40af 100%)' }}>
+      <div className="hidden md:flex md:w-[42%] lg:w-[42%] flex-col items-center justify-center relative overflow-hidden"
+        style={{ backgroundImage: 'url("/456.jpeg")', backgroundSize: 'cover', backgroundPosition: 'center' }}>
 
         <style>{`
+          @keyframes gradientShift {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+          }
+
           @keyframes blobFloat1 {
             0%, 100% { transform: translate(0, 0) scale(1); }
             33%       { transform: translate(40px, -30px) scale(1.12); }
@@ -221,6 +227,9 @@ export default function GuestLayout({ children }) {
               animation: `particleRise ${p.dur} ease-in-out ${p.delay} infinite` }} />
         ))}
 
+        {/* Dark overlay for readability */}
+        <div className="absolute inset-0 pointer-events-none" style={{ backgroundColor: 'rgba(0,0,0,0.55)' }} />
+
         {/* Grid overlay */}
         <div className="absolute inset-0 pointer-events-none"
           style={{ opacity: 0.07,
@@ -235,13 +244,13 @@ export default function GuestLayout({ children }) {
               style={{ boxShadow: '0 0 30px rgba(59,130,246,0.5), 0 8px 32px rgba(0,0,0,0.4)' }} />
           </div>
 
-          <p className="text-blue-300 text-sm leading-relaxed max-w-xs mb-8 min-h-[40px]">
+          <p className="text-blue-300 text-sm leading-relaxed mb-8 min-h-[24px] whitespace-nowrap">
             <Typewriter />
           </p>
 
           {/* Tutorial Videos */}
           <div className="mt-6 w-full rounded-2xl overflow-hidden"
-            style={{ backgroundColor: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)' }}>
+            style={{ backgroundColor: 'rgba(0,0,0,0.5)', border: '1px solid rgba(255,255,255,0.2)' }}>
             {/* Header */}
             <div className="px-4 pt-4 pb-3 flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-red-500 flex items-center justify-center shrink-0 shadow-md">
@@ -261,9 +270,9 @@ export default function GuestLayout({ children }) {
                   key={i}
                   onClick={() => openVideo(v)}
                   className="w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-all"
-                  style={{ backgroundColor: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.08)' }}
-                  onMouseEnter={e => e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.14)'}
-                  onMouseLeave={e => e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.06)'}
+                  style={{ backgroundColor: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.18)' }}
+                  onMouseEnter={e => e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.22)'}
+                  onMouseLeave={e => e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.1)'}
                 >
                   <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
                     style={{ backgroundColor: v.id ? 'rgba(239,68,68,0.85)' : 'rgba(255,255,255,0.15)' }}>
@@ -293,6 +302,14 @@ export default function GuestLayout({ children }) {
       {/* Right form panel */}
       <div className="flex-1 flex flex-col items-center justify-center px-6 py-10 relative transition-colors duration-300"
         style={{ backgroundColor: isDark ? '#111827' : '#e5e7eb' }}>
+
+        {/* Top-left date */}
+        <div className="absolute top-4 left-4">
+          <span className="text-base font-bold px-5 py-2.5 rounded-full shadow-lg"
+            style={{ background: 'linear-gradient(135deg, #4285f4, #ea4335)', color: '#ffffff', border: 'none' }}>
+            {new Date().toLocaleDateString('en-LK', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
+          </span>
+        </div>
 
         {/* Top-right controls */}
         <div className="absolute top-4 right-4 flex items-center gap-2">
