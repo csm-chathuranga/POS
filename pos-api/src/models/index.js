@@ -287,7 +287,6 @@ function getModels(sequelize) {
     device_employee_id:  { type: DataTypes.STRING(50),  allowNull: true },
     salary_calculation:  { type: DataTypes.ENUM('daily_rate', 'deduction', 'manual', 'hourly_rate'), defaultValue: 'manual' },
     hourly_rate:         { type: DataTypes.DECIMAL(10, 2), defaultValue: 150 },
-    daily_rate:          { type: DataTypes.DECIMAL(10, 2), defaultValue: 1500 },
     active:              { type: DataTypes.BOOLEAN,     defaultValue: true },
   }, { tableName: 'employees' });
 
