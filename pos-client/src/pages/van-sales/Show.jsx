@@ -3,9 +3,9 @@ import { createPortal } from 'react-dom';
 import { useParams, useNavigate } from 'react-router-dom';
 import { printVanTripSummary } from '../../lib/buildReceiptHtml';
 import {
-  useGetVanTripQuery, useGetSettlementQuery,
-  useAddDailyRecordMutation, useAddRefillMutation, useUnloadTripMutation, useReopenTripMutation,
-  useDeleteVanTripMutation,
+  useGetVanTripQuery, useGetSettlementQuery, useGetVanTripsQuery,
+  useAddDailyRecordMutation, useAddRefillMutation, useUnloadTripMutation, useReopenTripMutation, useUpdateVanTripMutation, useUpdateLoadMutation, useDeleteLoadMutation,
+  useDeleteVanTripMutation, useCreateTransferMutation,
 } from '../../features/van-sales/vanSalesApi';
 import { useGetProductsQuery } from '../../features/products/productsApi';
 
@@ -271,7 +271,7 @@ function UnloadModal({ trip, onClose, onDone }) {
     (trip.loads || []).flatMap(l => (l.items || []).map(i => i.variant_name))
   )];
   const [date, setDate]         = useState(today());
-  const [items, setItems]       = useState(variantNames.map(v => ({ variant_name: v, qty_returned: '', qty_damaged: '' })));
+  const [items, setItems]       = useState(variantNames.map(v => ({ variant_name: v, qty_returned: '', qty_damaged: '', qty_carry_forward: '' })));
   const [err, setErr]           = useState('');
   const [unload, { isLoading }] = useUnloadTripMutation();
 
@@ -279,8 +279,8 @@ function UnloadModal({ trip, onClose, onDone }) {
 
   async function handleSubmit(e) {
     e.preventDefault(); setErr('');
-    const valid = items.filter(x => x.qty_returned !== '');
-    if (!valid.length) return setErr('Enter at least one returned quantity');
+    const valid = items.filter(x => x.qty_returned !== '' || x.qty_carry_forward !== '');
+    if (!valid.length) return setErr('Enter at least one returned or carry-forward quantity');
     try {
       await unload({ id: trip.id, date, items: valid }).unwrap();
       onDone();
@@ -289,7 +289,7 @@ function UnloadModal({ trip, onClose, onDone }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md max-h-[90vh] flex flex-col overflow-hidden">
+      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-xl max-h-[90vh] flex flex-col overflow-hidden">
         <div className="bg-gradient-to-r from-red-600 to-rose-500 px-6 py-5 shrink-0">
           <div className="flex items-center justify-between">
             <div>
@@ -306,7 +306,7 @@ function UnloadModal({ trip, onClose, onDone }) {
               <svg className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126z"/>
               </svg>
-              <p className="text-xs text-amber-700">Enter <strong>returned</strong> qty for each variant. This will permanently <strong>close the trip</strong> and unlock the settlement report.</p>
+              <p className="text-xs text-amber-700">Enter <strong>Returned</strong> qty for items going back to warehouse. Use <strong className="text-cyan-700">Keep in Freezer</strong> for items staying in the van for the next trip.</p>
             </div>
             <div>
               <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Unload Date *</label>
@@ -314,19 +314,27 @@ function UnloadModal({ trip, onClose, onDone }) {
                 className="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
             </div>
             <div className="space-y-2">
-              <div className="grid grid-cols-[1fr_110px_110px] gap-3 text-xs font-semibold text-slate-400 uppercase tracking-wide px-1">
-                <span>Variant</span><span className="text-right">Returned</span><span className="text-right text-red-400">Damaged</span>
+              <div className="grid grid-cols-[1fr_90px_90px_100px] gap-2 text-xs font-semibold text-slate-400 uppercase tracking-wide px-1">
+                <span>Variant</span>
+                <span className="text-right">Returned</span>
+                <span className="text-right text-red-400">Damaged</span>
+                <span className="text-right text-cyan-600">🧊 Freezer</span>
               </div>
               {items.map((item, i) => (
-                <div key={i} className="grid grid-cols-[1fr_110px_110px] gap-3 items-center bg-slate-50 rounded-xl px-3 py-2">
-                  <span className="text-sm font-medium text-slate-700">{item.variant_name}</span>
+                <div key={i} className="grid grid-cols-[1fr_90px_90px_100px] gap-2 items-center bg-slate-50 rounded-xl px-3 py-2">
+                  <span className="text-sm font-medium text-slate-700 truncate">{item.variant_name}</span>
                   <input type="number" value={item.qty_returned} onChange={e => setField(i, 'qty_returned', e.target.value)}
-                    min="0" placeholder="0" className="border border-slate-200 rounded-lg px-3 py-1.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none text-right bg-white" />
+                    min="0" placeholder="0" className="border border-slate-200 rounded-lg px-2 py-1.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none text-right bg-white" />
                   <input type="number" value={item.qty_damaged} onChange={e => setField(i, 'qty_damaged', e.target.value)}
-                    min="0" placeholder="0" className="border border-red-100 rounded-lg px-3 py-1.5 text-sm focus:ring-2 focus:ring-red-400 outline-none text-right bg-white text-red-600" />
+                    min="0" placeholder="0" className="border border-red-100 rounded-lg px-2 py-1.5 text-sm focus:ring-2 focus:ring-red-400 outline-none text-right bg-white text-red-600" />
+                  <input type="number" value={item.qty_carry_forward} onChange={e => setField(i, 'qty_carry_forward', e.target.value)}
+                    min="0" placeholder="0" className="border border-cyan-200 rounded-lg px-2 py-1.5 text-sm focus:ring-2 focus:ring-cyan-400 outline-none text-right bg-cyan-50 text-cyan-700 font-semibold" />
                 </div>
               ))}
             </div>
+            <p className="text-[11px] text-cyan-600 bg-cyan-50 border border-cyan-100 rounded-lg px-3 py-2">
+              🧊 Items in <strong>Freezer</strong> will appear in the next trip for this van — no warehouse return.
+            </p>
           </div>
           <div className="px-6 py-4 border-t border-slate-100 flex gap-2 shrink-0">
             <button type="button" onClick={onClose} className="flex-1 px-4 py-2.5 text-sm font-semibold text-slate-600 border border-slate-200 rounded-xl hover:bg-slate-50">Cancel</button>
@@ -343,14 +351,22 @@ function UnloadModal({ trip, onClose, onDone }) {
 
 // ── Tab: Stock ─────────────────────────────────────────────────────────────────
 
-function StockTab({ trip }) {
+function StockTab({ trip, onEditLoad, onDeleteLoad }) {
   const variantMap = {};
   for (const load of trip.loads || []) {
     for (const item of load.items || []) {
       const k = item.variant_name;
-      if (!variantMap[k]) variantMap[k] = { initial: 0, refills: 0, unit_price: Number(item.unit_price) };
-      if (load.type === 'initial') variantMap[k].initial += item.quantity;
-      else variantMap[k].refills += item.quantity;
+      if (!variantMap[k]) variantMap[k] = { initial: 0, refills: 0, transfers_in: 0, from_freezer: 0, unit_price: Number(item.unit_price) };
+      if (load.type === 'initial')         variantMap[k].initial += item.quantity;
+      else if (load.type === 'transfer')   variantMap[k].transfers_in += item.quantity;
+      else if (load.type === 'carry_forward') variantMap[k].from_freezer += item.quantity;
+      else                                 variantMap[k].refills += item.quantity;
+    }
+  }
+  const transferOutMap = {};
+  for (const tr of trip.transfer_outs || []) {
+    for (const item of tr.items || []) {
+      transferOutMap[item.variant_name] = (transferOutMap[item.variant_name] || 0) + item.quantity;
     }
   }
   const returnMap = {};
@@ -360,20 +376,31 @@ function StockTab({ trip }) {
     damageMap[u.variant_name] = (damageMap[u.variant_name] || 0) + (u.qty_damaged || 0);
   }
 
+  const carryFwdMap = {};
+  for (const u of trip.unload_items || []) {
+    if (u.qty_carry_forward) carryFwdMap[u.variant_name] = (carryFwdMap[u.variant_name] || 0) + u.qty_carry_forward;
+  }
+
   const rows = Object.entries(variantMap).map(([name, d]) => {
-    const total    = d.initial + d.refills;
-    const returned = returnMap[name] ?? null;
-    const damaged  = damageMap[name] ?? null;
-    const sold     = returned !== null ? total - returned - (damaged || 0) : null;
-    return { name, initial: d.initial, refills: d.refills, total, returned, damaged, sold, unit_price: d.unit_price };
+    const total          = d.initial + d.refills + d.transfers_in + d.from_freezer;
+    const returned       = returnMap[name] ?? null;
+    const damaged        = damageMap[name] ?? null;
+    const transferred    = transferOutMap[name] || 0;
+    const carried_forward = carryFwdMap[name] || 0;
+    const sold           = returned !== null ? Math.max(0, total - returned - (damaged || 0) - transferred - carried_forward) : null;
+    return { name, initial: d.initial, refills: d.refills, transfers_in: d.transfers_in, from_freezer: d.from_freezer, total, returned, damaged, transferred, carried_forward, sold, unit_price: d.unit_price };
   });
 
+  const totalTransferOut = Object.values(transferOutMap).reduce((s, v) => s + v, 0);
+  const totalCarryFwd    = Object.values(carryFwdMap).reduce((s, v) => s + v, 0);
   const totalSold = rows.reduce((s, r) => s + (r.sold ?? 0), 0);
+  const hasTransfers = (trip.transfer_outs || []).length > 0 || rows.some(r => r.transfers_in > 0);
+  const hasFreezer   = rows.some(r => r.from_freezer > 0 || r.carried_forward > 0);
 
   return (
     <div className="space-y-5">
       {rows.length > 0 && (
-        <div className="grid grid-cols-3 gap-3">
+        <div className={`grid gap-3 grid-cols-2 sm:grid-cols-${hasTransfers || hasFreezer ? '4' : '3'}`}>
           <div className="bg-blue-600 rounded-xl p-3 text-center">
             <div className="text-xl font-bold text-white tabular-nums">{rows.reduce((s, r) => s + r.total, 0)}</div>
             <div className="text-xs text-blue-200 mt-0.5">Total Loaded</div>
@@ -382,6 +409,18 @@ function StockTab({ trip }) {
             <div className="text-xl font-bold text-white tabular-nums">{totalSold || '—'}</div>
             <div className="text-xs text-emerald-100 mt-0.5">Units Sold</div>
           </div>
+          {hasTransfers && (
+            <div className="bg-purple-600 rounded-xl p-3 text-center">
+              <div className="text-xl font-bold text-white tabular-nums">{totalTransferOut || '—'}</div>
+              <div className="text-xs text-purple-200 mt-0.5">Transferred Out</div>
+            </div>
+          )}
+          {hasFreezer && (
+            <div className="bg-cyan-600 rounded-xl p-3 text-center">
+              <div className="text-xl font-bold text-white tabular-nums">{totalCarryFwd || '—'}</div>
+              <div className="text-xs text-cyan-200 mt-0.5">🧊 In Freezer</div>
+            </div>
+          )}
           <div className="bg-slate-700 rounded-xl p-3 text-center">
             <div className="text-xl font-bold text-white tabular-nums">{rows.reduce((s, r) => s + (r.returned ?? 0), 0) || '—'}</div>
             <div className="text-xs text-slate-400 mt-0.5">Returned</div>
@@ -396,7 +435,11 @@ function StockTab({ trip }) {
               <th className="text-left px-4 py-3">Variant</th>
               <th className="text-right px-4 py-3">Initial</th>
               <th className="text-right px-4 py-3">Refills</th>
+              {hasFreezer   && <th className="text-right px-4 py-3 text-cyan-400">🧊 Freezer</th>}
+              {hasTransfers && <th className="text-right px-4 py-3 text-purple-400">Xfr In</th>}
               <th className="text-right px-4 py-3">Total</th>
+              {hasTransfers && <th className="text-right px-4 py-3 text-purple-400">Xfr Out</th>}
+              {hasFreezer   && <th className="text-right px-4 py-3 text-cyan-400">In Freezer</th>}
               <th className="text-right px-4 py-3">Returned</th>
               <th className="text-right px-4 py-3 text-red-400">Damaged</th>
               <th className="text-right px-4 py-3 text-blue-400">Sold</th>
@@ -408,31 +451,60 @@ function StockTab({ trip }) {
                 <td className="px-4 py-3 font-semibold text-slate-800">{r.name}</td>
                 <td className="px-4 py-3 text-right text-slate-500">{r.initial}</td>
                 <td className="px-4 py-3 text-right text-amber-600 font-medium">{r.refills || '—'}</td>
+                {hasFreezer   && <td className="px-4 py-3 text-right text-cyan-600 font-medium">{r.from_freezer || '—'}</td>}
+                {hasTransfers && <td className="px-4 py-3 text-right text-purple-500 font-medium">{r.transfers_in || '—'}</td>}
                 <td className="px-4 py-3 text-right font-bold text-slate-700">{r.total}</td>
+                {hasTransfers && <td className="px-4 py-3 text-right text-purple-600 font-medium">{r.transferred || '—'}</td>}
+                {hasFreezer   && <td className="px-4 py-3 text-right text-cyan-600 font-medium">{r.carried_forward || '—'}</td>}
                 <td className="px-4 py-3 text-right text-slate-400">{r.returned ?? '—'}</td>
                 <td className="px-4 py-3 text-right text-red-500 font-medium">{r.damaged || '—'}</td>
                 <td className="px-4 py-3 text-right font-bold text-blue-600">{r.sold ?? '—'}</td>
               </tr>
             ))}
             {rows.length === 0 && (
-              <tr><td colSpan={6} className="px-4 py-10 text-center text-slate-400 text-xs">No items loaded yet</td></tr>
+              <tr><td colSpan={9} className="px-4 py-10 text-center text-slate-400 text-xs">No items loaded yet</td></tr>
             )}
           </tbody>
         </table>
       </div>
 
-      {(trip.loads || []).length > 1 && (
+      {(trip.loads || []).length > 0 && (
         <div>
           <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-3">Load History</h3>
           <div className="space-y-2">
             {(trip.loads || []).map(load => (
               <div key={load.id} className="border border-slate-100 rounded-xl p-4">
-                <div className="flex items-center gap-2 mb-2.5">
-                  <span className={`text-xs font-bold px-2.5 py-1 rounded-full ${load.type === 'initial' ? 'bg-blue-600 text-white' : 'bg-amber-500 text-white'}`}>
-                    {load.type === 'initial' ? 'Initial Load' : 'Refill'}
-                  </span>
-                  <span className="text-sm text-slate-500">{fmtD(load.date)}</span>
-                  {load.notes && <span className="text-xs text-slate-400 ml-1">{load.notes}</span>}
+                <div className="flex items-center justify-between gap-2 mb-2.5">
+                  <div className="flex items-center gap-2">
+                    <span className={`text-xs font-bold px-2.5 py-1 rounded-full ${
+                      load.type === 'initial'       ? 'bg-blue-600 text-white' :
+                      load.type === 'transfer'      ? 'bg-purple-600 text-white' :
+                      load.type === 'carry_forward' ? 'bg-cyan-600 text-white' :
+                      'bg-amber-500 text-white'
+                    }`}>
+                      {load.type === 'initial' ? 'Initial Load' : load.type === 'transfer' ? 'Transfer In' : load.type === 'carry_forward' ? '🧊 From Freezer' : 'Refill'}
+                    </span>
+                    <span className="text-sm text-slate-500">{fmtD(load.date)}</span>
+                    {load.notes && <span className="text-xs text-slate-400 ml-1">{load.notes}</span>}
+                  </div>
+                  {(onEditLoad || onDeleteLoad) && load.type !== 'transfer' && load.type !== 'carry_forward' && (
+                    <div className="flex items-center gap-1.5">
+                      {onEditLoad && (
+                        <button onClick={() => onEditLoad(load)}
+                          className="flex items-center gap-1.5 text-xs px-3 py-1.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-semibold transition-colors">
+                          <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                          Edit
+                        </button>
+                      )}
+                      {onDeleteLoad && (
+                        <button onClick={() => onDeleteLoad(load)}
+                          className="flex items-center gap-1.5 text-xs px-3 py-1.5 bg-red-500 text-white rounded-lg hover:bg-red-600 font-semibold transition-colors">
+                          <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                          Delete
+                        </button>
+                      )}
+                    </div>
+                  )}
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {(load.items || []).map((item, i) => (
@@ -440,6 +512,32 @@ function StockTab({ trip }) {
                       <span className="font-semibold text-slate-700">{item.variant_name}</span>
                       <span className="text-slate-400 ml-1.5">× {item.quantity}</span>
                       {item.unit_price > 0 && <span className="text-slate-300 ml-1.5">@ Rs.{fmt(item.unit_price)}</span>}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {(trip.transfer_outs || []).length > 0 && (
+        <div>
+          <h3 className="text-xs font-bold text-purple-500 uppercase tracking-wide mb-3">Transferred Out</h3>
+          <div className="space-y-2">
+            {trip.transfer_outs.map(tr => (
+              <div key={tr.id} className="border border-purple-100 bg-purple-50/50 rounded-xl p-4">
+                <div className="flex items-center gap-2 mb-2.5">
+                  <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-purple-600 text-white">Transfer Out</span>
+                  <span className="text-sm text-slate-500">{fmtD(tr.date)}</span>
+                  <span className="text-xs text-slate-400">→ Trip #{tr.to_trip_id}</span>
+                  {tr.notes && <span className="text-xs text-slate-400 ml-1">{tr.notes}</span>}
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {(tr.items || []).map((item, i) => (
+                    <span key={i} className="text-xs bg-white border border-purple-100 rounded-lg px-3 py-1.5">
+                      <span className="font-semibold text-purple-700">{item.variant_name}</span>
+                      <span className="text-purple-400 ml-1.5">× {item.quantity}</span>
                     </span>
                   ))}
                 </div>
@@ -523,7 +621,7 @@ function DailyTab({ trip, onAdd, onEdit }) {
 
       {trip.status === 'active' && (
         <button onClick={onAdd}
-          className="flex items-center gap-2 px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-xl transition-colors w-full justify-center shadow-sm">
+          className="flex items-center gap-2 px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-xl transition-colors w-1/2 justify-center shadow-sm mx-auto">
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4"/></svg>
           Add Daily Record
         </button>
@@ -566,40 +664,47 @@ function SettlementTab({ tripId }) {
       </div>
 
       {/* Variants table */}
-      <div className="overflow-x-auto rounded-xl overflow-hidden border border-slate-200">
-        <table className="w-full text-sm tabular-nums">
-          <thead>
-            <tr className="bg-slate-800 text-xs font-semibold text-slate-300 uppercase tracking-wide">
-              <th className="text-left px-4 py-3">Variant</th>
-              <th className="text-right px-4 py-3">Loaded</th>
-              <th className="text-right px-4 py-3">Returned</th>
-              <th className="text-right px-4 py-3 text-red-400">Damaged</th>
-              <th className="text-right px-4 py-3">Sold</th>
-              <th className="text-right px-4 py-3">Unit Price</th>
-              <th className="text-right px-4 py-3 text-blue-400">Value</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-slate-100 bg-white">
-            {s.variants.map(v => (
-              <tr key={v.name} className="hover:bg-slate-50">
-                <td className="px-4 py-3 font-semibold text-slate-800">{v.name}</td>
-                <td className="px-4 py-3 text-right text-slate-500">{v.loaded}</td>
-                <td className="px-4 py-3 text-right text-slate-400">{v.returned}</td>
-                <td className="px-4 py-3 text-right text-red-500 font-medium">{v.damaged || '—'}</td>
-                <td className="px-4 py-3 text-right font-bold text-blue-600">{v.sold}</td>
-                <td className="px-4 py-3 text-right text-slate-500">{fmt(v.unit_price)}</td>
-                <td className="px-4 py-3 text-right font-bold text-slate-800">{fmt(v.sales_value)}</td>
-              </tr>
-            ))}
-          </tbody>
-          <tfoot>
-            <tr className="bg-slate-100 font-bold text-slate-700 border-t-2 border-slate-200">
-              <td className="px-4 py-3" colSpan={6}>Total</td>
-              <td className="px-4 py-3 text-right text-blue-700">{fmt(s.gross_sales)}</td>
-            </tr>
-          </tfoot>
-        </table>
-      </div>
+      {(() => {
+        const hasCF = s.variants.some(v => v.carried_forward > 0);
+        return (
+          <div className="overflow-x-auto rounded-xl overflow-hidden border border-slate-200">
+            <table className="w-full text-sm tabular-nums">
+              <thead>
+                <tr className="bg-slate-800 text-xs font-semibold text-slate-300 uppercase tracking-wide">
+                  <th className="text-left px-4 py-3">Variant</th>
+                  <th className="text-right px-4 py-3">Loaded</th>
+                  <th className="text-right px-4 py-3">Returned</th>
+                  <th className="text-right px-4 py-3 text-red-400">Damaged</th>
+                  {hasCF && <th className="text-right px-4 py-3 text-cyan-400">🧊 Freezer</th>}
+                  <th className="text-right px-4 py-3">Sold</th>
+                  <th className="text-right px-4 py-3">Unit Price</th>
+                  <th className="text-right px-4 py-3 text-blue-400">Value</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 bg-white">
+                {s.variants.map(v => (
+                  <tr key={v.name} className="hover:bg-slate-50">
+                    <td className="px-4 py-3 font-semibold text-slate-800">{v.name}</td>
+                    <td className="px-4 py-3 text-right text-slate-500">{v.loaded}</td>
+                    <td className="px-4 py-3 text-right text-slate-400">{v.returned}</td>
+                    <td className="px-4 py-3 text-right text-red-500 font-medium">{v.damaged || '—'}</td>
+                    {hasCF && <td className="px-4 py-3 text-right text-cyan-600 font-medium">{v.carried_forward || '—'}</td>}
+                    <td className="px-4 py-3 text-right font-bold text-blue-600">{v.sold}</td>
+                    <td className="px-4 py-3 text-right text-slate-500">{fmt(v.unit_price)}</td>
+                    <td className="px-4 py-3 text-right font-bold text-slate-800">{fmt(v.sales_value)}</td>
+                  </tr>
+                ))}
+              </tbody>
+              <tfoot>
+                <tr className="bg-slate-100 font-bold text-slate-700 border-t-2 border-slate-200">
+                  <td className="px-4 py-3" colSpan={hasCF ? 7 : 6}>Total</td>
+                  <td className="px-4 py-3 text-right text-blue-700">{fmt(s.gross_sales)}</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        );
+      })()}
     </div>
   );
 }
@@ -781,6 +886,275 @@ const TABS = [
   },
 ];
 
+function EditLoadModal({ load, existingItems, onClose, onSave }) {
+  const [date, setDate]   = useState(load.date || today());
+  const [notes, setNotes] = useState(load.notes || '');
+  const [items, setItems] = useState(
+    (load.items || []).length
+      ? load.items.map(i => ({ variant_name: i.variant_name, quantity: String(i.quantity), unit_price: String(i.unit_price || ''), unit_cost: String(i.unit_cost || '') }))
+      : [{ ...EMPTY_ITEM }]
+  );
+  const [err, setErr]   = useState('');
+  const [saving, setSaving] = useState(false);
+  const qtyRefs = useRef([]);
+
+  function setItem(i, k, v) { setItems(prev => prev.map((x, idx) => idx === i ? { ...x, [k]: v } : x)); }
+  function setItemFromProduct(i, p) { setItems(prev => prev.map((x, idx) => idx === i ? { ...x, ...p } : x)); }
+
+  async function handleSubmit(e) {
+    e.preventDefault(); setErr(''); setSaving(true);
+    const valid = items.filter(x => x.variant_name?.trim() && x.quantity);
+    if (!valid.length) { setErr('Add at least one item'); setSaving(false); return; }
+    try { await onSave({ date, notes, items: valid }); onClose(); }
+    catch (ex) { setErr(ex?.data?.error || 'Failed to save'); setSaving(false); }
+  }
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden">
+        <div className="bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-5 shrink-0">
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="font-bold text-white text-lg">Edit {load.type === 'initial' ? 'Initial Load' : 'Refill'}</h2>
+              <p className="text-blue-200 text-xs mt-0.5">Adjust items — stock will be recalculated</p>
+            </div>
+            <button onClick={onClose} className="text-white/70 hover:text-white text-2xl font-bold leading-none w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white/10">&times;</button>
+          </div>
+        </div>
+        <form onSubmit={handleSubmit} className="flex flex-col flex-1 overflow-hidden">
+          <div className="px-6 py-5 space-y-4 overflow-y-auto flex-1">
+            {err && <p className="text-sm text-red-600 bg-red-50 border border-red-100 rounded-xl px-3 py-2">{err}</p>}
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Date *</label>
+                <input type="date" value={date} onChange={e => setDate(e.target.value)} required
+                  className="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Notes</label>
+                <input value={notes} onChange={e => setNotes(e.target.value)} placeholder="Optional…"
+                  className="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+              </div>
+            </div>
+            <div>
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Items</span>
+                <button type="button" onClick={() => setItems(p => [...p, { ...EMPTY_ITEM }])}
+                  className="text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1">
+                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4"/></svg>
+                  Add Row
+                </button>
+              </div>
+              <div className="grid grid-cols-[1fr_90px_130px_28px] gap-2 text-xs font-semibold text-slate-400 uppercase tracking-wide mb-2 px-1">
+                <span>Product / Variant</span><span className="text-right">Qty</span><span className="text-right">Selling Price</span><span></span>
+              </div>
+              <div className="space-y-2">
+                {items.map((item, i) => (
+                  <div key={i} className="grid grid-cols-[1fr_90px_130px_28px] gap-2 items-center">
+                    <ProductPicker value={item.variant_name} onSelect={p => setItemFromProduct(i, p)}
+                      afterSelect={() => qtyRefs.current[i]?.focus()} />
+                    <input ref={el => qtyRefs.current[i] = el}
+                      type="number" value={item.quantity} onChange={e => setItem(i, 'quantity', e.target.value)}
+                      min="0" placeholder="0" className="border border-slate-200 rounded-lg px-2 py-1.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none text-right" />
+                    <input type="number" value={item.unit_price} onChange={e => setItem(i, 'unit_price', e.target.value)}
+                      min="0" step="0.01" placeholder="0.00" className="border border-slate-200 rounded-lg px-2 py-1.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none text-right" />
+                    {items.length > 1
+                      ? <button type="button" onClick={() => setItems(p => p.filter((_, idx) => idx !== i))}
+                          className="text-slate-300 hover:text-red-500 font-bold text-xl leading-none">&times;</button>
+                      : <span />}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+          <div className="px-6 py-4 border-t border-slate-100 flex justify-end gap-2 shrink-0">
+            <button type="button" onClick={onClose} className="px-5 py-2.5 text-sm font-semibold text-slate-600 border border-slate-200 rounded-xl hover:bg-slate-50">Cancel</button>
+            <button type="submit" disabled={saving}
+              className="px-6 py-2.5 bg-blue-600 text-white text-sm font-semibold rounded-xl hover:bg-blue-700 disabled:opacity-60">
+              {saving ? 'Saving…' : 'Save Changes'}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
+
+// ── Transfer Modal ─────────────────────────────────────────────────────────────
+
+function TransferModal({ trip, onClose }) {
+  const { data: allTrips = [] } = useGetVanTripsQuery();
+  const [createTransfer, { isLoading }] = useCreateTransferMutation();
+
+  const destinations = allTrips.filter(t => t.status === 'active' && String(t.id) !== String(trip.id));
+
+  // Build transferable variants from loaded items
+  const variantMap = {};
+  for (const load of trip.loads || []) {
+    if (load.type === 'transfer') continue; // skip transfer-in loads
+    for (const item of load.items || []) {
+      if (!variantMap[item.variant_name]) variantMap[item.variant_name] = { unit_price: Number(item.unit_price) };
+    }
+  }
+  const variants = Object.entries(variantMap).map(([name, d]) => ({ name, unit_price: d.unit_price }));
+
+  const [toTripId, setToTripId] = useState('');
+  const [date, setDate]         = useState(today());
+  const [notes, setNotes]       = useState('');
+  const [qtys, setQtys]         = useState({});
+  const [err, setErr]           = useState('');
+
+  const items = variants.filter(v => Number(qtys[v.name]) > 0).map(v => ({
+    variant_name: v.name, quantity: Number(qtys[v.name]), unit_price: v.unit_price,
+  }));
+
+  async function handleSubmit(e) {
+    e.preventDefault(); setErr('');
+    if (!toTripId) return setErr('Select a destination trip');
+    if (!items.length) return setErr('Enter quantity for at least one item');
+    try {
+      await createTransfer({ from_trip_id: trip.id, to_trip_id: toTripId, date, notes, items }).unwrap();
+      onClose();
+    } catch (ex) { setErr(ex?.data?.error || 'Failed to create transfer'); }
+  }
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden">
+        <div className="px-6 py-5 shrink-0" style={{ background: 'linear-gradient(135deg, #4c1d95 0%, #7c3aed 100%)' }}>
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="font-bold text-white text-lg">Transfer Stock</h2>
+              <p className="text-purple-200 text-xs mt-0.5">Move stock to another active van trip</p>
+            </div>
+            <button onClick={onClose} className="text-white/70 hover:text-white text-2xl font-bold leading-none w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white/10">&times;</button>
+          </div>
+        </div>
+        <form onSubmit={handleSubmit} className="flex flex-col flex-1 overflow-hidden">
+          <div className="px-6 py-5 space-y-4 overflow-y-auto flex-1">
+            {err && <p className="text-sm text-red-600 bg-red-50 border border-red-100 rounded-xl px-3 py-2">{err}</p>}
+
+            <div>
+              <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Destination Trip *</label>
+              {destinations.length === 0 ? (
+                <p className="text-sm text-amber-600 bg-amber-50 border border-amber-100 rounded-xl px-3 py-2">No other active trips available</p>
+              ) : (
+                <select value={toTripId} onChange={e => setToTripId(e.target.value)} required
+                  className="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-purple-500 outline-none">
+                  <option value="">Select destination trip…</option>
+                  {destinations.map(t => (
+                    <option key={t.id} value={t.id}>
+                      {t.driver_name}{t.vehicle_no ? ` (${t.vehicle_no})` : ''} — Trip #{t.id}
+                    </option>
+                  ))}
+                </select>
+              )}
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Date *</label>
+                <input type="date" value={date} onChange={e => setDate(e.target.value)} required
+                  className="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-purple-500 outline-none" />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Notes</label>
+                <input value={notes} onChange={e => setNotes(e.target.value)} placeholder="Optional…"
+                  className="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-purple-500 outline-none" />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">Quantities to Transfer</label>
+              {variants.length === 0 ? (
+                <p className="text-sm text-slate-400 text-center py-4">No items loaded in this trip</p>
+              ) : (
+                <div className="space-y-2">
+                  {variants.map(v => (
+                    <div key={v.name} className="flex items-center gap-3 bg-slate-50 rounded-xl px-4 py-2.5">
+                      <span className="flex-1 text-sm font-medium text-slate-700 truncate">{v.name}</span>
+                      <input
+                        type="number"
+                        value={qtys[v.name] || ''}
+                        onChange={e => setQtys(prev => ({ ...prev, [v.name]: e.target.value }))}
+                        onFocus={e => e.target.select()}
+                        min="0" placeholder="0"
+                        className="w-20 border border-slate-200 rounded-lg px-2 py-1.5 text-sm text-right focus:ring-2 focus:ring-purple-500 outline-none bg-white"
+                      />
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+          <div className="px-6 py-4 border-t border-slate-100 flex gap-2 shrink-0">
+            <button type="button" onClick={onClose} className="flex-1 px-5 py-2.5 text-sm font-semibold text-slate-600 border border-slate-200 rounded-xl hover:bg-slate-50">Cancel</button>
+            <button type="submit" disabled={isLoading || destinations.length === 0}
+              className="flex-1 px-6 py-2.5 text-white text-sm font-semibold rounded-xl disabled:opacity-60 transition-colors"
+              style={{ background: 'linear-gradient(135deg, #4c1d95, #7c3aed)' }}>
+              {isLoading ? 'Transferring…' : 'Confirm Transfer'}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
+
+function EditTripModal({ trip, onClose, onSave }) {
+  const [form, setForm] = useState({ driver_name: trip.driver_name || '', vehicle_no: trip.vehicle_no || '', start_date: trip.start_date || '', notes: trip.notes || '' });
+  const [saving, setSaving] = useState(false);
+  const [err, setErr] = useState('');
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setSaving(true);
+    setErr('');
+    try { await onSave(form); }
+    catch (ex) { setErr(ex?.data?.error || 'Failed to save'); setSaving(false); }
+  }
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
+          <h2 className="text-base font-bold text-slate-800">Edit Trip</h2>
+          <button onClick={onClose} className="text-slate-400 hover:text-slate-600 text-xl font-bold leading-none">&times;</button>
+        </div>
+        <form onSubmit={handleSubmit} className="px-6 py-4 space-y-3">
+          <div>
+            <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-1">Driver Name *</label>
+            <input value={form.driver_name} onChange={e => setForm(f => ({ ...f, driver_name: e.target.value }))} required
+              className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+          </div>
+          <div>
+            <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-1">Vehicle No</label>
+            <input value={form.vehicle_no} onChange={e => setForm(f => ({ ...f, vehicle_no: e.target.value }))}
+              className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+          </div>
+          <div>
+            <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-1">Start Date</label>
+            <input type="date" value={form.start_date} onChange={e => setForm(f => ({ ...f, start_date: e.target.value }))}
+              className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+          </div>
+          <div>
+            <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-1">Notes</label>
+            <textarea value={form.notes} onChange={e => setForm(f => ({ ...f, notes: e.target.value }))} rows={2}
+              className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none resize-none" />
+          </div>
+          {err && <p className="text-xs text-red-600">{err}</p>}
+          <div className="flex gap-2 pt-1">
+            <button type="button" onClick={onClose} className="flex-1 px-4 py-2 text-sm font-semibold text-slate-600 border border-slate-200 rounded-xl hover:bg-slate-50">Cancel</button>
+            <button type="submit" disabled={saving} className="flex-1 px-4 py-2 bg-blue-600 text-white text-sm font-semibold rounded-xl hover:bg-blue-700 disabled:opacity-60">
+              {saving ? 'Saving…' : 'Save'}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
+
 export default function VanSalesShow() {
   const { id }    = useParams();
   const navigate  = useNavigate();
@@ -792,10 +1166,16 @@ export default function VanSalesShow() {
   const [refillModal, setRefillModal] = useState(false);
   const [unloadModal, setUnloadModal] = useState(false);
   const [reopen, { isLoading: reopening }] = useReopenTripMutation();
+  const [updateTrip] = useUpdateVanTripMutation();
+  const [updateLoad] = useUpdateLoadMutation();
+  const [deleteLoad] = useDeleteLoadMutation();
   const [deleteTrip, { isLoading: deleting }] = useDeleteVanTripMutation();
   const [reopenConfirm, setReopenConfirm] = useState(false);
   const [deleteConfirm, setDeleteConfirm] = useState(false);
+  const [editModal, setEditModal] = useState(false);
+  const [editLoad, setEditLoad] = useState(null);
   const [summaryModal, setSummaryModal] = useState(false);
+  const [transferModal, setTransferModal] = useState(false);
 
   if (isLoading) return (
     <div className="flex h-screen items-center justify-center bg-slate-50">
@@ -824,69 +1204,73 @@ export default function VanSalesShow() {
   return (
     <div className="flex h-full min-h-screen bg-slate-100">
       {/* ── Sidebar ── */}
-      <aside className="w-60 shrink-0 bg-white border-r border-slate-100 flex flex-col">
-        {/* Back + branding */}
-        <div className="px-4 pt-4 pb-4 border-b border-slate-100">
+      <aside className="w-60 shrink-0 flex flex-col" style={{ background: 'linear-gradient(180deg, #0f4c5c 0%, #0a3545 100%)' }}>
+        {/* Back button */}
+        <div className="px-4 pt-4 pb-3" style={{ borderBottom: '1px solid rgba(255,255,255,0.12)' }}>
           <button onClick={() => navigate('/van-sales')}
-            className="flex items-center gap-2 px-4 py-2.5 mb-4 bg-slate-200 hover:bg-slate-300 text-slate-700 text-sm font-bold rounded-xl transition-colors w-full">
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}>
+            className="flex items-center gap-2 px-4 py-2.5 text-white text-sm font-bold rounded-xl transition-colors w-full" style={{ background: 'rgba(255,255,255,0.12)' }}
+            onMouseEnter={e => e.currentTarget.style.background='rgba(255,255,255,0.22)'}
+            onMouseLeave={e => e.currentTarget.style.background='rgba(255,255,255,0.12)'}>
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7"/>
             </svg>
             Back
           </button>
+        </div>
 
-          {/* Driver card */}
+        {/* Driver card */}
+        <div className="px-4 py-4" style={{ borderBottom: '1px solid rgba(255,255,255,0.12)' }}>
           <div className="flex items-center gap-3 mb-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white font-bold text-sm shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-blue-500 flex items-center justify-center text-white font-bold text-sm shrink-0 shadow-lg">
               {(trip.driver_name || '?')[0].toUpperCase()}
             </div>
             <div className="min-w-0">
-              <div className="font-bold text-slate-800 text-sm truncate">{trip.driver_name}</div>
-              {trip.vehicle_no && <div className="text-xs text-slate-400 font-medium">{trip.vehicle_no}</div>}
+              <div className="font-bold text-white text-sm truncate">{trip.driver_name}</div>
+              {trip.vehicle_no && <div className="text-xs font-medium" style={{ color: 'rgba(255,255,255,0.5)' }}>{trip.vehicle_no}</div>}
             </div>
           </div>
-
           <div className="flex items-center gap-2">
             <span className={`text-xs font-bold px-2.5 py-1 rounded-full ${
-              isActive ? 'bg-green-100 text-green-700' : 'bg-slate-100 text-slate-500'
+              isActive ? 'bg-green-500 text-white' : 'bg-slate-500 text-white'
             }`}>{trip.status}</span>
-            <span className="text-xs text-slate-400">{fmtD(trip.start_date)}</span>
+            <span className="text-xs text-white/50">{fmtD(trip.start_date)}</span>
           </div>
         </div>
 
         {/* Quick stats */}
-        <div className="px-4 py-3 border-b border-slate-100 grid grid-cols-2 gap-3">
-          <div>
-            <div className="text-xs text-slate-400 mb-0.5">Days</div>
-            <div className="text-xl font-bold text-slate-700 tabular-nums">{totalDays}</div>
+        <div className="px-4 py-3 grid grid-cols-2 gap-3" style={{ borderBottom: '1px solid rgba(255,255,255,0.12)' }}>
+          <div className="rounded-xl p-2.5 text-center" style={{ background: 'rgba(255,255,255,0.08)' }}>
+            <div className="text-xs text-white/50 mb-0.5">Days</div>
+            <div className="text-xl font-bold text-white tabular-nums">{totalDays}</div>
           </div>
-          <div>
-            <div className="text-xs text-slate-400 mb-0.5">Cash In</div>
-            <div className="text-base font-bold text-green-600 tabular-nums">LKR {fmt(totalCash)}</div>
+          <div className="rounded-xl p-2.5 text-center bg-green-600">
+            <div className="text-xs text-green-200 mb-0.5">Cash In</div>
+            <div className="text-sm font-bold text-white tabular-nums">{fmt(totalCash)}</div>
           </div>
         </div>
 
         {/* Tab nav */}
-        <nav className="flex-1 p-3 space-y-1.5">
-          <p className="text-xs font-bold text-slate-400 uppercase tracking-wider px-3 py-1.5">View</p>
+        <nav className="flex-1 p-3 space-y-1">
+          <p className="text-xs font-bold uppercase tracking-wider px-3 py-2" style={{ color: 'rgba(255,255,255,0.35)' }}>View</p>
           {TABS.map(t => {
             const locked = t.key === 'settlement' && !(!isActive);
             return (
               <button key={t.key}
                 onClick={() => !locked && setTab(t.key)}
                 disabled={locked}
-                className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all ${
+                className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all ${
                   tab === t.key
-                    ? 'bg-slate-800 text-white shadow-md'
+                    ? 'bg-blue-500 text-white shadow-md'
                     : locked
-                      ? 'text-slate-300 cursor-not-allowed bg-slate-50'
-                      : 'text-slate-600 bg-slate-100 hover:bg-slate-200 hover:text-slate-900'
-                }`}>
-                <span className={tab === t.key ? 'text-white' : locked ? 'text-slate-300' : 'text-slate-500'}>{t.icon}</span>
+                      ? 'cursor-not-allowed'
+                      : 'text-white hover:bg-white/10'
+                }`}
+                style={{ color: locked ? 'rgba(255,255,255,0.25)' : undefined }}>
+                <span>{t.icon}</span>
                 <span>{t.label}</span>
                 {locked && (
                   <span className="ml-auto">
-                    <svg className="w-3.5 h-3.5 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+                    <svg className="w-3.5 h-3.5" style={{ color: 'rgba(255,255,255,0.25)' }} fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
                     </svg>
                   </span>
@@ -913,10 +1297,21 @@ export default function VanSalesShow() {
 
           {isActive ? (
             <div className="flex items-center gap-2 shrink-0">
+              <button onClick={() => setEditModal(true)}
+                className="flex items-center gap-2 px-4 py-2.5 bg-white border border-slate-200 text-slate-700 text-sm font-semibold rounded-xl hover:bg-slate-50 transition-all shadow-sm">
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                Edit
+              </button>
               <button onClick={() => setDeleteConfirm(true)}
                 className="flex items-center gap-2 px-4 py-2.5 bg-white border border-red-200 text-red-500 text-sm font-semibold rounded-xl hover:bg-red-50 transition-all shadow-sm">
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                 Delete
+              </button>
+              <button onClick={() => setTransferModal(true)}
+                className="flex items-center gap-2 px-4 py-2.5 text-white text-sm font-semibold rounded-xl transition-all shadow-sm"
+                style={{ background: 'linear-gradient(135deg,#4c1d95,#7c3aed)' }}>
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+                Transfer
               </button>
               <button onClick={() => setRefillModal(true)}
                 className="flex items-center gap-2 px-4 py-2.5 bg-amber-500 text-white text-sm font-semibold rounded-xl hover:bg-amber-600 transition-all shadow-sm">
@@ -937,6 +1332,11 @@ export default function VanSalesShow() {
           ) : (
             <div className="flex items-center gap-2 shrink-0">
               <span className="text-xs font-semibold bg-red-100 text-red-600 px-3 py-1.5 rounded-full">Trip Closed</span>
+              <button onClick={() => setEditModal(true)}
+                className="flex items-center gap-2 px-4 py-2.5 bg-white border border-slate-200 text-slate-700 text-sm font-semibold rounded-xl hover:bg-slate-50 transition-all shadow-sm">
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                Edit
+              </button>
               <button onClick={() => setSummaryModal(true)}
                 className="flex items-center gap-2 px-4 py-2.5 bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold rounded-xl transition-all shadow-sm">
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
@@ -956,15 +1356,16 @@ export default function VanSalesShow() {
         </div>
 
         <div className="p-6">
-          {tab === 'stock'      && <StockTab trip={trip} />}
+          {tab === 'stock'      && <StockTab trip={trip} onEditLoad={setEditLoad} onDeleteLoad={async load => { if (confirm(`Delete this ${load.type === 'initial' ? 'initial load' : 'refill'}? Stock will be restored.`)) { try { await deleteLoad(load.id).unwrap(); } catch (ex) { alert(ex?.data?.error || 'Failed to delete'); } } }} />}
           {tab === 'daily'      && <DailyTab trip={trip} onAdd={() => setDailyModal(true)} onEdit={r => setEditRecord(r)} />}
           {tab === 'settlement' && !isActive && <SettlementTab tripId={id} />}
         </div>
       </main>
 
-      {dailyModal  && <DailyModal tripId={id} onClose={() => setDailyModal(false)} />}
-      {editRecord  && <DailyModal tripId={id} existing={editRecord} onClose={() => setEditRecord(null)} />}
-      {refillModal && <RefillModal tripId={id} existingItems={existingItems} onClose={() => setRefillModal(false)} />}
+      {dailyModal    && <DailyModal tripId={id} onClose={() => setDailyModal(false)} />}
+      {editRecord    && <DailyModal tripId={id} existing={editRecord} onClose={() => setEditRecord(null)} />}
+      {refillModal   && <RefillModal tripId={id} existingItems={existingItems} onClose={() => setRefillModal(false)} />}
+      {transferModal && <TransferModal trip={trip} onClose={() => setTransferModal(false)} />}
       {unloadModal && <UnloadModal trip={trip} onClose={() => setUnloadModal(false)} onDone={() => { setUnloadModal(false); setTab('settlement'); setSummaryModal(true); }} />}
       {summaryModal && <TripSummaryModal trip={trip} onClose={() => setSummaryModal(false)} />}
 
@@ -1000,6 +1401,16 @@ export default function VanSalesShow() {
             </div>
           </div>
         </div>,
+        document.body
+      )}
+
+      {editModal && createPortal(
+        <EditTripModal trip={trip} onClose={() => setEditModal(false)} onSave={async body => { await updateTrip({ id: trip.id, ...body }).unwrap(); setEditModal(false); }} />,
+        document.body
+      )}
+
+      {editLoad && createPortal(
+        <EditLoadModal load={editLoad} onClose={() => setEditLoad(null)} onSave={body => updateLoad({ id: editLoad.id, ...body }).unwrap()} />,
         document.body
       )}
 

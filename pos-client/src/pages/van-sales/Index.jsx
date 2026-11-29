@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useNavigate } from 'react-router-dom';
-import { useGetVanTripsQuery, useCreateVanTripMutation, useDeleteVanTripMutation, useGetVansQuery, useCreateVanMutation, useUpdateVanMutation, useDeleteVanMutation } from '../../features/van-sales/vanSalesApi';
+import { useGetVanTripsQuery, useGetVanTripQuery, useCreateVanTripMutation, useDeleteVanTripMutation, useGetVansQuery, useCreateVanMutation, useUpdateVanMutation, useDeleteVanMutation, useGetTransfersQuery, useCreateTransferMutation, useDeleteTransferMutation, useGetVanStockQuery, useGetCarryForwardQuery } from '../../features/van-sales/vanSalesApi';
 import { useGetProductsQuery } from '../../features/products/productsApi';
 import { useGetEmployeesQuery } from '../../features/employees/employeesApi';
 import { useGetCategoriesQuery } from '../../features/categories/categoriesApi';
@@ -250,13 +250,15 @@ function CreateModal({ onClose }) {
   const [date, setDate]         = useState(today);
   const [notes, setNotes]       = useState('');
   const [items, setItems]       = useState([]);
-  const [markup, setMarkup]     = useState(10);
-  const [err, setErr]           = useState('');
+  const [markup, setMarkup]       = useState(10);
+  const [err, setErr]             = useState('');
   const [catFilter, setCatFilter] = useState('all');
-  const [search, setSearch]     = useState('');
-  const [create, { isLoading }] = useCreateVanTripMutation();
+  const [search, setSearch]       = useState('');
+  const [selectedCfIds, setSelectedCfIds] = useState([]);
+  const [create, { isLoading }]   = useCreateVanTripMutation();
 
   const { data: productsData } = useGetProductsQuery({ active: 1, limit: 500 });
+  const { data: cfItems = [] }  = useGetCarryForwardQuery(vehicle, { skip: !vehicle.trim() });
   const { data: categories = [] } = useGetCategoriesQuery();
   const products = productsData?.data || [];
 
@@ -274,6 +276,9 @@ function CreateModal({ onClose }) {
       return [{ variant_name: p.name, quantity: '1', base_price: base, unit_price: String(base + (parseFloat(markup) || 0)), unit_cost: String(p.cost_price || 0) }, ...prev];
     });
   }
+
+  // Auto-select all carry-forward items when vehicle changes and items load
+  useMemo(() => { setSelectedCfIds(cfItems.map(r => r.id)); }, [cfItems]);
 
   function handleMarkupChange(val) {
     setMarkup(val);
@@ -295,7 +300,9 @@ function CreateModal({ onClose }) {
     const validItems = items.filter(x => x.variant_name && Number(x.quantity) > 0);
     if (!validItems.length) return setErr('Select at least one product with quantity > 0');
     try {
-      const trip = await create({ driver_name: driver, vehicle_no: vehicle, start_date: date, notes, items: validItems }).unwrap();
+      const payload = { driver_name: driver, vehicle_no: vehicle, start_date: date, notes, items: validItems };
+      if (selectedCfIds.length > 0) payload.carry_forward_ids = selectedCfIds;
+      const trip = await create(payload).unwrap();
       onClose();
       navigate(`/van-sales/${trip.id}`);
     } catch (ex) {
@@ -401,6 +408,39 @@ function CreateModal({ onClose }) {
                 <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Vehicle</label>
                 <VanPicker value={vehicle} onChange={setVehicle} />
               </div>
+
+              {/* Van Freezer carry-forward items */}
+              {cfItems.length > 0 && (
+                <div className="bg-cyan-50 border border-cyan-200 rounded-xl p-3 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-cyan-700 uppercase tracking-wide">🧊 Items in Van Freezer</span>
+                    <span className="text-[10px] text-cyan-500 font-medium">{selectedCfIds.length} of {cfItems.length} selected</span>
+                  </div>
+                  <p className="text-[11px] text-cyan-600">These were kept from the previous trip. Select items to include in this trip (no warehouse deduction).</p>
+                  <div className="space-y-1">
+                    {cfItems.map(r => {
+                      const checked = selectedCfIds.includes(r.id);
+                      return (
+                        <label key={r.id} className={`flex items-center gap-2.5 px-3 py-2 rounded-lg cursor-pointer transition-colors ${checked ? 'bg-cyan-100 border border-cyan-300' : 'bg-white border border-slate-200'}`}>
+                          <input type="checkbox" checked={checked}
+                            onChange={() => setSelectedCfIds(prev => checked ? prev.filter(x => x !== r.id) : [...prev, r.id])}
+                            className="accent-cyan-600 w-3.5 h-3.5 shrink-0" />
+                          <span className="text-xs font-semibold text-slate-700 flex-1 truncate">{r.variant_name}</span>
+                          <span className="text-xs font-bold text-cyan-700 tabular-nums shrink-0">{r.quantity} units</span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                  <div className="flex gap-2 pt-1">
+                    <button type="button" onClick={() => setSelectedCfIds(cfItems.map(r => r.id))}
+                      className="text-[11px] font-semibold text-cyan-700 hover:text-cyan-900">Select All</button>
+                    <span className="text-slate-300">·</span>
+                    <button type="button" onClick={() => setSelectedCfIds([])}
+                      className="text-[11px] font-semibold text-slate-400 hover:text-slate-600">Clear</button>
+                  </div>
+                </div>
+              )}
+
               <div className="grid grid-cols-2 gap-2">
                 <div>
                   <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Start Date *</label>
@@ -494,8 +534,10 @@ function CreateModal({ onClose }) {
 // ── Sidebar nav ────────────────────────────────────────────────────────────────
 
 const NAV_ITEMS = [
-  { key: 'trips', label: 'Trips', icon: <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg> },
-  { key: 'vans',  label: 'Vans',  icon: <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"/><path strokeLinecap="round" strokeLinejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10l2.25 0M13 16H9m4 0h5m-9-5h9M5 11V7h7v4"/></svg> },
+  { key: 'trips',     label: 'Trips',     icon: <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg> },
+  { key: 'stock',     label: 'Stock',     icon: <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10"/></svg> },
+  { key: 'transfers', label: 'Transfers', icon: <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg> },
+  { key: 'vans',      label: 'Vans',      icon: <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"/><path strokeLinecap="round" strokeLinejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10l2.25 0M13 16H9m4 0h5m-9-5h9M5 11V7h7v4"/></svg> },
 ];
 
 // ── Trips list ─────────────────────────────────────────────────────────────────
@@ -570,42 +612,42 @@ function TripsSection({ onNew }) {
   return (
     <div className="space-y-5">
       {/* Filter bar */}
-      <div className="flex flex-wrap items-center gap-3 bg-white border border-slate-200 rounded-2xl px-4 py-3 shadow-sm">
-        <div className="w-7 h-7 rounded-lg bg-blue-100 flex items-center justify-center shrink-0">
-          <svg className="w-3.5 h-3.5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+      <div className="flex flex-wrap items-center gap-3 rounded-2xl px-5 py-3.5 shadow-sm" style={{ background: 'linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%)' }}>
+        <div className="w-7 h-7 rounded-lg bg-white/20 flex items-center justify-center shrink-0">
+          <svg className="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
           </svg>
         </div>
-        <span className="text-xs font-bold text-slate-500 shrink-0">From</span>
+        <span className="text-xs font-bold text-blue-200 shrink-0">From</span>
         <input type="date" value={from} onChange={e => setFrom(e.target.value)}
-          className="border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs focus:ring-2 focus:ring-blue-500 outline-none" />
-        <span className="text-xs font-bold text-slate-400 shrink-0">To</span>
+          className="rounded-lg px-2.5 py-1.5 text-xs outline-none bg-white/15 text-white border border-white/20 focus:bg-white/25 placeholder-white/50" />
+        <span className="text-xs font-bold text-blue-200 shrink-0">To</span>
         <input type="date" value={to} onChange={e => setTo(e.target.value)}
-          className="border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs focus:ring-2 focus:ring-blue-500 outline-none" />
+          className="rounded-lg px-2.5 py-1.5 text-xs outline-none bg-white/15 text-white border border-white/20 focus:bg-white/25" />
 
         {drivers.length > 0 && (
           <select value={driverFilter} onChange={e => setDriverFilter(e.target.value)}
-            className="border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs focus:ring-2 focus:ring-blue-500 outline-none bg-white text-slate-700">
-            <option value="">All Drivers</option>
-            {drivers.map(d => <option key={d} value={d}>{d}</option>)}
+            className="rounded-lg px-2.5 py-1.5 text-xs outline-none bg-white/15 text-white border border-white/20 focus:bg-white/25">
+            <option value="" className="text-slate-800">All Drivers</option>
+            {drivers.map(d => <option key={d} value={d} className="text-slate-800">{d}</option>)}
           </select>
         )}
         {vans.length > 0 && (
           <select value={vanFilter} onChange={e => setVanFilter(e.target.value)}
-            className="border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs focus:ring-2 focus:ring-blue-500 outline-none bg-white text-slate-700">
-            <option value="">All Vans</option>
-            {vans.map(v => <option key={v} value={v}>{v}</option>)}
+            className="rounded-lg px-2.5 py-1.5 text-xs outline-none bg-white/15 text-white border border-white/20 focus:bg-white/25">
+            <option value="" className="text-slate-800">All Vans</option>
+            {vans.map(v => <option key={v} value={v} className="text-slate-800">{v}</option>)}
           </select>
         )}
 
         {(from !== defaultFrom || to || driverFilter || vanFilter) && (
           <button onClick={() => { setFrom(defaultFrom); setTo(''); setDriverFilter(''); setVanFilter(''); }}
-            className="text-xs text-red-400 hover:text-red-600 font-bold flex items-center gap-1 px-2 py-1 rounded-lg hover:bg-red-50 transition-colors">
+            className="text-xs text-red-300 hover:text-white font-bold flex items-center gap-1 px-2 py-1 rounded-lg hover:bg-white/10 transition-colors">
             <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
             Clear
           </button>
         )}
-        <span className={`ml-auto text-xs font-bold px-2.5 py-1 rounded-full tabular-nums ${total > 0 ? 'bg-blue-100 text-blue-700' : 'bg-slate-100 text-slate-500'}`}>
+        <span className="ml-auto text-xs font-bold px-2.5 py-1 rounded-full tabular-nums bg-white/20 text-white">
           {total} trip{total !== 1 ? 's' : ''}
         </span>
       </div>
@@ -617,7 +659,7 @@ function TripsSection({ onNew }) {
             <h3 className="text-sm font-bold text-slate-700">Active Trips</h3>
             <span className="text-xs font-bold bg-green-100 text-green-700 px-2 py-0.5 rounded-full">{active.length}</span>
           </div>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-3">
             {active.map(t => <TripCard key={t.id} t={t} onDelete={setConfirmDelete} />)}
           </div>
         </div>
@@ -629,7 +671,7 @@ function TripsSection({ onNew }) {
             <h3 className="text-sm font-bold text-slate-700">Closed Trips</h3>
             <span className="text-xs font-bold bg-slate-200 text-slate-600 px-2 py-0.5 rounded-full">{closed.length}</span>
           </div>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-3">
             {closed.map(t => <TripCard key={t.id} t={t} onDelete={setConfirmDelete} />)}
           </div>
         </div>
@@ -690,9 +732,6 @@ function TripCard({ t, onDelete }) {
             <span className={`text-xs font-semibold px-2.5 py-1 rounded-lg tabular-nums ${isActive ? 'bg-white/15 text-white' : 'bg-slate-100 text-slate-600'}`}>
               {t.summary?.days || 0} days
             </span>
-            <span className={`text-xs font-semibold px-2.5 py-1 rounded-lg tabular-nums ${isActive ? 'bg-amber-400/30 text-amber-100' : 'bg-amber-50 text-amber-700'}`}>
-              Adv Rs.{fmt(t.summary?.total_advance)}
-            </span>
             <span className={`text-xs font-semibold px-2.5 py-1 rounded-lg tabular-nums ${isActive ? 'bg-green-400/30 text-green-100' : 'bg-green-50 text-green-700'}`}>
               Cash Rs.{fmt(t.summary?.total_cash)}
             </span>
@@ -715,6 +754,478 @@ function TripCard({ t, onDelete }) {
         </div>
       </div>
     </Link>
+  );
+}
+
+// ── Stock Overview ─────────────────────────────────────────────────────────────
+
+function StockOverviewSection() {
+  const { data, isLoading, refetch } = useGetVanStockQuery();
+  const [search, setSearch]           = useState('');
+  const [showVanDetail, setShowVanDetail] = useState(false);
+
+  if (isLoading) return <div className="text-center py-16 text-slate-400 text-sm">Loading stock…</div>;
+  if (!data) return null;
+
+  const { warehouse, vans } = data;
+
+  const warehouseMap = Object.fromEntries(warehouse.map(p => [p.name, p.stock_qty]));
+  const allNames = [...new Set([...warehouse.map(p => p.name), ...vans.flatMap(v => Object.keys(v.stock))])].sort();
+
+  const rows = allNames
+    .filter(name => !search || name.toLowerCase().includes(search.toLowerCase()))
+    .map(name => {
+      const wh      = warehouseMap[name] || 0;
+      const vanQtys = vans.map(v => v.stock[name] || 0);
+      const inVans  = vanQtys.reduce((s, q) => s + q, 0);
+      return { name, wh, vanQtys, inVans, grand: wh + inVans };
+    })
+    .filter(r => r.grand > 0);
+
+  const totWh    = rows.reduce((s, r) => s + r.wh, 0);
+  const totVans  = rows.reduce((s, r) => s + r.inVans, 0);
+  const totGrand = totWh + totVans;
+
+  return (
+    <div className="space-y-4">
+      {/* Header bar */}
+      <div className="flex flex-wrap items-center gap-3 rounded-2xl px-5 py-3.5 shadow-sm" style={{ background: 'linear-gradient(135deg, #0f4c5c 0%, #0a3545 100%)' }}>
+        <svg className="w-4 h-4 text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10"/></svg>
+        <span className="text-sm font-bold text-white">Stock Overview</span>
+        <span className="text-xs text-teal-200">{vans.length} active van{vans.length !== 1 ? 's' : ''}</span>
+        <input value={search} onChange={e => setSearch(e.target.value)}
+          placeholder="Search product…"
+          className="ml-auto rounded-lg px-2.5 py-1.5 text-xs outline-none bg-white/15 text-white border border-white/20 focus:bg-white/25 placeholder-white/50 w-44" />
+        <button onClick={refetch} title="Refresh"
+          className="p-1.5 rounded-lg hover:bg-white/15 transition-colors text-white/70 hover:text-white">
+          <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        </button>
+      </div>
+
+      {/* Summary cards */}
+      <div className="grid grid-cols-3 gap-3">
+        <div className="rounded-2xl p-4 text-center border-2 border-green-100 bg-green-50">
+          <div className="text-2xl font-bold text-green-700 tabular-nums">{totWh.toLocaleString()}</div>
+          <div className="text-xs text-green-500 mt-0.5 font-semibold uppercase tracking-wide">In Warehouse</div>
+        </div>
+        <button onClick={() => setShowVanDetail(true)}
+          className="rounded-2xl p-4 text-center border-2 border-blue-100 bg-blue-50 hover:border-blue-400 hover:bg-blue-100 transition-all group cursor-pointer text-left w-full">
+          <div className="text-2xl font-bold text-blue-700 tabular-nums">{totVans.toLocaleString()}</div>
+          <div className="text-xs text-blue-500 mt-0.5 font-semibold uppercase tracking-wide">In Vans</div>
+          <div className="text-[10px] text-blue-400 mt-1 group-hover:text-blue-600 transition-colors">↗ Click to view per-van breakdown</div>
+        </button>
+        <div className="rounded-2xl p-4 text-center bg-slate-800">
+          <div className="text-2xl font-bold text-white tabular-nums">{totGrand.toLocaleString()}</div>
+          <div className="text-xs text-slate-400 mt-0.5 font-semibold uppercase tracking-wide">Grand Total</div>
+        </div>
+      </div>
+
+      {/* Table */}
+      {rows.length === 0 ? (
+        <div className="text-center py-20 text-slate-400">
+          <svg className="w-10 h-10 mx-auto mb-3 text-slate-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10"/></svg>
+          <p className="font-semibold text-slate-500">{search ? 'No products match your search' : 'No stock data available'}</p>
+        </div>
+      ) : (
+        <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-sm">
+          <table className="w-full text-sm tabular-nums min-w-max">
+            <thead>
+              <tr className="bg-slate-800 text-xs font-semibold text-slate-300 uppercase tracking-wide">
+                <th className="text-left px-4 py-3 sticky left-0 bg-slate-800 min-w-[180px]">Product</th>
+                <th className="text-right px-4 py-3 text-green-400 min-w-[110px]">
+                  <div>Warehouse</div>
+                  <div className="font-normal normal-case text-green-500 text-[10px]">Store stock</div>
+                </th>
+                {vans.map(v => (
+                  <th key={v.trip_id} className="text-right px-4 py-3 text-blue-300 min-w-[110px]">
+                    <div className="truncate max-w-[100px]">{v.driver_name}</div>
+                    <div className="font-normal normal-case text-blue-400 text-[10px]">{v.vehicle_no || `Trip #${v.trip_id}`}</div>
+                  </th>
+                ))}
+                <th className="text-right px-4 py-3 text-purple-300 min-w-[110px]">Total in Vans</th>
+                <th className="text-right px-4 py-3 text-white min-w-[110px]">Grand Total</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 bg-white">
+              {rows.map(r => (
+                <tr key={r.name} className="hover:bg-slate-50">
+                  <td className="px-4 py-3 font-semibold text-slate-800 sticky left-0 bg-white hover:bg-slate-50 border-r border-slate-100">{r.name}</td>
+                  <td className="px-4 py-3 text-right">
+                    <span className={`font-semibold ${r.wh > 0 ? 'text-green-600' : 'text-slate-300'}`}>
+                      {r.wh > 0 ? r.wh.toLocaleString() : '—'}
+                    </span>
+                  </td>
+                  {r.vanQtys.map((q, i) => (
+                    <td key={i} className="px-4 py-3 text-right">
+                      <span className={`font-semibold ${q > 0 ? 'text-blue-600' : 'text-slate-300'}`}>
+                        {q > 0 ? q.toLocaleString() : '—'}
+                      </span>
+                    </td>
+                  ))}
+                  <td className="px-4 py-3 text-right font-bold text-purple-600">{r.inVans > 0 ? r.inVans.toLocaleString() : '—'}</td>
+                  <td className="px-4 py-3 text-right font-bold text-slate-800 bg-slate-50">{r.grand.toLocaleString()}</td>
+                </tr>
+              ))}
+            </tbody>
+            <tfoot>
+              <tr className="bg-slate-100 font-bold text-slate-700 border-t-2 border-slate-300 text-sm">
+                <td className="px-4 py-3 sticky left-0 bg-slate-100">Total ({rows.length} products)</td>
+                <td className="px-4 py-3 text-right text-green-700">{totWh.toLocaleString()}</td>
+                {vans.map((v, i) => (
+                  <td key={i} className="px-4 py-3 text-right text-blue-700">
+                    {rows.reduce((s, r) => s + r.vanQtys[i], 0).toLocaleString()}
+                  </td>
+                ))}
+                <td className="px-4 py-3 text-right text-purple-700">{totVans.toLocaleString()}</td>
+                <td className="px-4 py-3 text-right text-slate-800 bg-slate-200">{totGrand.toLocaleString()}</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      )}
+
+      {showVanDetail && createPortal(
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-xl max-h-[85vh] flex flex-col overflow-hidden">
+            {/* Modal header */}
+            <div className="px-6 py-5 shrink-0 flex items-center justify-between" style={{ background: 'linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%)' }}>
+              <div>
+                <h2 className="font-bold text-white text-lg">Stock in Active Vans</h2>
+                <p className="text-blue-200 text-xs mt-0.5">
+                  {vans.length} van{vans.length !== 1 ? 's' : ''} · {totVans.toLocaleString()} units total
+                </p>
+              </div>
+              <button onClick={() => setShowVanDetail(false)}
+                className="text-white/70 hover:text-white text-2xl font-bold leading-none w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white/10">&times;</button>
+            </div>
+
+            {/* Van cards */}
+            <div className="overflow-y-auto flex-1 p-5 space-y-3">
+              {vans.length === 0 ? (
+                <div className="text-center py-12 text-slate-400 text-sm">No active vans</div>
+              ) : vans.map(van => {
+                const items = Object.entries(van.stock).sort(([a], [b]) => a.localeCompare(b));
+                const vanTotal = items.reduce((s, [, q]) => s + q, 0);
+                return (
+                  <div key={van.trip_id} className="border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                    {/* Van header */}
+                    <div className="flex items-center gap-3 px-4 py-3 bg-slate-800">
+                      <div className="w-9 h-9 rounded-xl bg-blue-500 flex items-center justify-center text-white font-bold text-sm shrink-0 shadow">
+                        {(van.driver_name || '?')[0].toUpperCase()}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="font-bold text-white text-sm">{van.driver_name}</div>
+                        <div className="text-xs text-slate-400">{van.vehicle_no || `Trip #${van.trip_id}`}</div>
+                      </div>
+                      <div className="text-right shrink-0">
+                        <div className="text-lg font-bold text-blue-400 tabular-nums">{vanTotal.toLocaleString()}</div>
+                        <div className="text-[10px] text-slate-500 uppercase tracking-wide">units</div>
+                      </div>
+                    </div>
+                    {/* Items */}
+                    {items.length === 0 ? (
+                      <div className="px-4 py-4 text-xs text-slate-400 text-center bg-white">No stock loaded</div>
+                    ) : (
+                      <div className="bg-white">
+                        {items.map(([name, qty], i) => (
+                          <div key={name} className={`flex items-center justify-between px-4 py-2.5 ${i < items.length - 1 ? 'border-b border-slate-100' : ''}`}>
+                            <span className="text-sm text-slate-700 font-medium truncate pr-4">{name}</span>
+                            <span className="text-sm font-bold text-blue-600 tabular-nums shrink-0">{qty.toLocaleString()}</span>
+                          </div>
+                        ))}
+                        <div className="flex items-center justify-between px-4 py-2 bg-blue-50 border-t border-blue-100">
+                          <span className="text-xs font-bold text-blue-600 uppercase tracking-wide">Total</span>
+                          <span className="text-sm font-bold text-blue-700 tabular-nums">{vanTotal.toLocaleString()}</span>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="px-6 py-4 border-t border-slate-100 shrink-0">
+              <button onClick={() => setShowVanDetail(false)}
+                className="w-full px-4 py-2.5 text-sm font-semibold text-slate-600 border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors">
+                Close
+              </button>
+            </div>
+          </div>
+        </div>,
+        document.body
+      )}
+    </div>
+  );
+}
+
+// ── Transfers ──────────────────────────────────────────────────────────────────
+
+function CreateTransferModal({ onClose }) {
+  const todayStr = new Date().toISOString().slice(0, 10);
+  const [fromTripId, setFromTripId] = useState('');
+  const [toTripId, setToTripId]     = useState('');
+  const [date, setDate]             = useState(todayStr);
+  const [notes, setNotes]           = useState('');
+  const [qtys, setQtys]             = useState({});
+  const [err, setErr]               = useState('');
+
+  const { data: allTrips = [] }  = useGetVanTripsQuery();
+  const { data: fromTrip }       = useGetVanTripQuery(fromTripId, { skip: !fromTripId });
+  const [createTransfer, { isLoading }] = useCreateTransferMutation();
+
+  const activeTrips = allTrips.filter(t => t.status === 'active');
+  const toTrips     = activeTrips.filter(t => String(t.id) !== String(fromTripId));
+
+  const variants = useMemo(() => {
+    if (!fromTrip) return [];
+    const vm = {};
+    for (const load of fromTrip.loads || []) {
+      if (load.type === 'transfer') continue;
+      for (const item of load.items || []) {
+        if (!vm[item.variant_name]) vm[item.variant_name] = { unit_price: Number(item.unit_price), total: 0 };
+        vm[item.variant_name].total += item.quantity;
+      }
+    }
+    for (const tr of fromTrip.transfer_outs || []) {
+      for (const item of tr.items || []) {
+        if (vm[item.variant_name]) vm[item.variant_name].total -= item.quantity;
+      }
+    }
+    return Object.entries(vm).filter(([, d]) => d.total > 0).map(([name, d]) => ({ name, unit_price: d.unit_price, available: d.total }));
+  }, [fromTrip]);
+
+  useEffect(() => setQtys({}), [fromTripId]);
+
+  const items = variants
+    .filter(v => Number(qtys[v.name]) > 0)
+    .map(v => ({ variant_name: v.name, quantity: Number(qtys[v.name]), unit_price: v.unit_price }));
+
+  async function handleSubmit(e) {
+    e.preventDefault(); setErr('');
+    if (!fromTripId) return setErr('Select a source trip');
+    if (!toTripId)   return setErr('Select a destination trip');
+    if (!items.length) return setErr('Enter quantity for at least one item');
+    for (const item of items) {
+      const v = variants.find(x => x.name === item.variant_name);
+      if (v && item.quantity > v.available) return setErr(`${item.variant_name}: only ${v.available} available`);
+    }
+    try {
+      await createTransfer({ from_trip_id: fromTripId, to_trip_id: toTripId, date, notes, items }).unwrap();
+      onClose();
+    } catch (ex) { setErr(ex?.data?.error || 'Failed to create transfer'); }
+  }
+
+  const fromLabel = t => `${t.driver_name}${t.vehicle_no ? ` (${t.vehicle_no})` : ''} — Trip #${t.id}`;
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+        <div className="px-6 py-5 shrink-0" style={{ background: 'linear-gradient(135deg, #4c1d95 0%, #7c3aed 100%)' }}>
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="font-bold text-white text-lg">New Transfer</h2>
+              <p className="text-purple-200 text-xs mt-0.5">Move stock between active van trips — no warehouse movement</p>
+            </div>
+            <button onClick={onClose} className="text-white/70 hover:text-white text-2xl font-bold leading-none w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white/10">&times;</button>
+          </div>
+        </div>
+
+        <form onSubmit={handleSubmit} className="flex flex-col flex-1 overflow-hidden">
+          <div className="px-6 py-5 space-y-4 overflow-y-auto flex-1">
+            {err && <p className="text-sm text-red-600 bg-red-50 border border-red-100 rounded-xl px-3 py-2">{err}</p>}
+
+            {/* From → To */}
+            <div className="grid grid-cols-[1fr_40px_1fr] gap-2 items-end">
+              <div>
+                <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">From Trip *</label>
+                <select value={fromTripId} onChange={e => { setFromTripId(e.target.value); setToTripId(''); }} required
+                  className="w-full border-2 border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-purple-500 focus:border-purple-400 outline-none">
+                  <option value="">Select source trip…</option>
+                  {activeTrips.map(t => <option key={t.id} value={t.id}>{fromLabel(t)}</option>)}
+                </select>
+              </div>
+              <div className="flex items-center justify-center pb-1">
+                <div className="w-8 h-8 rounded-full flex items-center justify-center" style={{ background: 'linear-gradient(135deg,#4c1d95,#7c3aed)' }}>
+                  <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </div>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">To Trip *</label>
+                <select value={toTripId} onChange={e => setToTripId(e.target.value)} required
+                  className="w-full border-2 border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-purple-500 focus:border-purple-400 outline-none">
+                  <option value="">Select destination trip…</option>
+                  {toTrips.map(t => <option key={t.id} value={t.id}>{fromLabel(t)}</option>)}
+                </select>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Date *</label>
+                <input type="date" value={date} onChange={e => setDate(e.target.value)} required
+                  className="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-purple-500 outline-none" />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Notes</label>
+                <input value={notes} onChange={e => setNotes(e.target.value)} placeholder="Optional…"
+                  className="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-purple-500 outline-none" />
+              </div>
+            </div>
+
+            {/* Stock table */}
+            {fromTripId && (
+              <div>
+                <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">
+                  Source Van Stock
+                  {fromTrip && <span className="ml-2 normal-case font-normal text-slate-400">— enter qty to transfer</span>}
+                </label>
+                {!fromTrip ? (
+                  <div className="text-center py-8 text-slate-400 text-sm">Loading stock…</div>
+                ) : variants.length === 0 ? (
+                  <div className="text-center py-8 bg-slate-50 rounded-xl border border-dashed border-slate-200 text-slate-400 text-sm">No transferable stock in this trip</div>
+                ) : (
+                  <div className="rounded-xl overflow-hidden border border-slate-200">
+                    <div className="grid grid-cols-[1fr_90px_110px] text-xs font-semibold text-slate-400 uppercase tracking-wide px-4 py-2.5 bg-slate-50 border-b border-slate-100">
+                      <span>Product</span>
+                      <span className="text-right">Available</span>
+                      <span className="text-right pr-1">Transfer Qty</span>
+                    </div>
+                    <div className="divide-y divide-slate-100 bg-white">
+                      {variants.map(v => {
+                        const qty = Number(qtys[v.name] || 0);
+                        const over = qty > v.available;
+                        return (
+                          <div key={v.name} className={`grid grid-cols-[1fr_90px_110px] items-center px-4 py-2.5 ${over ? 'bg-red-50' : ''}`}>
+                            <span className="text-sm font-medium text-slate-700 truncate pr-2">{v.name}</span>
+                            <span className={`text-sm text-right tabular-nums font-semibold ${over ? 'text-red-500' : 'text-slate-500'}`}>{v.available}</span>
+                            <div className="flex justify-end">
+                              <input
+                                type="number"
+                                value={qtys[v.name] || ''}
+                                onChange={e => setQtys(prev => ({ ...prev, [v.name]: e.target.value }))}
+                                onFocus={e => e.target.select()}
+                                min="0" max={v.available} placeholder="0"
+                                className={`w-20 border rounded-lg px-2 py-1.5 text-sm text-right outline-none focus:ring-2 ${over ? 'border-red-300 focus:ring-red-400 bg-red-50' : 'border-slate-200 focus:ring-purple-400'}`}
+                              />
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                    {items.length > 0 && (
+                      <div className="px-4 py-2.5 bg-purple-50 border-t border-purple-100 flex items-center justify-between">
+                        <span className="text-xs text-purple-600 font-semibold">{items.length} item{items.length > 1 ? 's' : ''} selected</span>
+                        <span className="text-xs text-purple-500">{items.reduce((s, i) => s + i.quantity, 0)} units total</span>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+
+          <div className="px-6 py-4 border-t border-slate-100 flex gap-2 shrink-0">
+            <button type="button" onClick={onClose}
+              className="flex-1 px-5 py-2.5 text-sm font-semibold text-slate-600 border border-slate-200 rounded-xl hover:bg-slate-50">Cancel</button>
+            <button type="submit" disabled={isLoading}
+              className="flex-1 px-6 py-2.5 text-white text-sm font-semibold rounded-xl disabled:opacity-60"
+              style={{ background: 'linear-gradient(135deg, #4c1d95, #7c3aed)' }}>
+              {isLoading ? 'Transferring…' : 'Confirm Transfer'}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
+
+function TransfersSection() {
+  const { data: transfers = [], isLoading } = useGetTransfersQuery();
+  const [deleteTransfer, { isLoading: isDeleting }] = useDeleteTransferMutation();
+  const [showCreate, setShowCreate] = useState(false);
+
+  async function handleDelete(tr) {
+    if (!confirm('Delete this transfer? The stock will be removed from the destination trip.')) return;
+    try { await deleteTransfer(tr.id).unwrap(); } catch (ex) { alert(ex?.data?.error || 'Failed'); }
+  }
+
+  if (isLoading) return <div className="text-center py-16 text-slate-400 text-sm">Loading…</div>;
+
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center gap-3 rounded-2xl px-5 py-3.5 shadow-sm" style={{ background: 'linear-gradient(135deg, #4c1d95 0%, #7c3aed 100%)' }}>
+        <svg className="w-4 h-4 text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+        <span className="text-sm font-bold text-white">Van-to-Van Transfers</span>
+        <span className="ml-2 text-xs font-bold px-2.5 py-1 rounded-full bg-white/20 text-white tabular-nums">{transfers.length} record{transfers.length !== 1 ? 's' : ''}</span>
+        <button onClick={() => setShowCreate(true)}
+          className="ml-auto flex items-center gap-1.5 px-4 py-2 text-xs font-bold bg-white text-purple-700 rounded-xl hover:bg-purple-50 transition-colors shadow-sm">
+          <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4"/></svg>
+          New Transfer
+        </button>
+      </div>
+
+      {transfers.length === 0 ? (
+        <div className="text-center py-24">
+          <div className="w-16 h-16 rounded-3xl mx-auto mb-4 flex items-center justify-center" style={{ background: 'linear-gradient(135deg,#ede9fe,#ddd6fe)' }}>
+            <svg className="w-8 h-8 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+          </div>
+          <p className="text-base font-bold text-slate-700 mb-1">No transfers yet</p>
+          <p className="text-sm text-slate-400 mb-4">Move stock directly between active van trips</p>
+          <button onClick={() => setShowCreate(true)}
+            className="px-5 py-2.5 text-sm font-bold rounded-xl text-white shadow-sm"
+            style={{ background: 'linear-gradient(135deg,#4c1d95,#7c3aed)' }}>
+            + New Transfer
+          </button>
+        </div>
+      ) : (
+        <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+          <table className="w-full text-sm">
+            <thead>
+              <tr style={{ background: '#4c1d95' }}>
+                <th className="text-left px-4 py-3 font-semibold text-white text-xs uppercase tracking-wide">Date</th>
+                <th className="text-left px-4 py-3 font-semibold text-white text-xs uppercase tracking-wide">From</th>
+                <th className="text-left px-4 py-3 font-semibold text-white text-xs uppercase tracking-wide">To</th>
+                <th className="text-left px-4 py-3 font-semibold text-white text-xs uppercase tracking-wide">Items</th>
+                <th className="px-4 py-3"></th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {transfers.map(tr => (
+                <tr key={tr.id} className="hover:bg-slate-50">
+                  <td className="px-4 py-3 text-slate-500 text-xs">{fmtD(tr.date)}</td>
+                  <td className="px-4 py-3">
+                    <div className="font-semibold text-slate-800 text-xs">{tr.from_trip?.driver_name || `Trip #${tr.from_trip_id}`}</div>
+                    {tr.from_trip?.vehicle_no && <div className="text-slate-400 text-[11px]">{tr.from_trip.vehicle_no}</div>}
+                  </td>
+                  <td className="px-4 py-3">
+                    <div className="font-semibold text-slate-800 text-xs">{tr.to_trip?.driver_name || `Trip #${tr.to_trip_id}`}</div>
+                    {tr.to_trip?.vehicle_no && <div className="text-slate-400 text-[11px]">{tr.to_trip.vehicle_no}</div>}
+                  </td>
+                  <td className="px-4 py-3">
+                    <div className="flex flex-wrap gap-1">
+                      {(tr.items || []).map((item, i) => (
+                        <span key={i} className="text-[11px] bg-purple-50 border border-purple-100 text-purple-700 font-medium px-2 py-0.5 rounded-full">
+                          {item.variant_name} ×{item.quantity}
+                        </span>
+                      ))}
+                    </div>
+                  </td>
+                  <td className="px-4 py-3">
+                    <button onClick={() => handleDelete(tr)} disabled={isDeleting}
+                      className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-red-500 text-white hover:bg-red-600 rounded-lg transition-colors disabled:opacity-60">
+                      <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                      Delete
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {showCreate && <CreateTransferModal onClose={() => setShowCreate(false)} />}
+    </div>
   );
 }
 
@@ -791,11 +1302,13 @@ function VansSection() {
                   <td className="px-4 py-3">
                     <div className="flex items-center justify-end gap-2">
                       <button onClick={() => setModal({ mode: 'edit', van })}
-                        className="px-3 py-1.5 text-xs font-semibold bg-blue-600 text-white hover:bg-blue-700 rounded-lg transition-colors">
+                        className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-blue-600 text-white hover:bg-blue-700 rounded-lg transition-colors">
+                        <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                         Edit
                       </button>
                       <button onClick={() => handleDelete(van)}
-                        className="px-3 py-1.5 text-xs font-semibold bg-red-500 text-white hover:bg-red-600 rounded-lg transition-colors">
+                        className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-red-500 text-white hover:bg-red-600 rounded-lg transition-colors">
+                        <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                         Remove
                       </button>
                     </div>
@@ -892,10 +1405,10 @@ export default function VanSalesIndex() {
           <div className="flex items-center justify-between">
             <div>
               <h1 className="text-xl font-bold text-slate-800 dark:text-white">
-                {section === 'vans' ? 'Van Management' : 'Van Trips'}
+                {section === 'vans' ? 'Van Management' : section === 'transfers' ? 'Van Transfers' : section === 'stock' ? 'Stock Overview' : 'Van Trips'}
               </h1>
               <p className="text-slate-400 text-xs mt-0.5">
-                {section === 'vans' ? 'Register and manage your fleet' : 'Track loads, refills and settlements'}
+                {section === 'vans' ? 'Register and manage your fleet' : section === 'transfers' ? 'Stock moved directly between active vans' : section === 'stock' ? 'Warehouse and active van stock in one view' : 'Track loads, refills and settlements'}
               </p>
             </div>
             {section === 'trips' && (
@@ -911,8 +1424,10 @@ export default function VanSalesIndex() {
         </div>
 
         <div className="flex-1 p-6">
-          {section === 'trips' && <TripsSection onNew={() => setShowCreate(true)} />}
-          {section === 'vans'  && <VansSection />}
+          {section === 'trips'     && <TripsSection onNew={() => setShowCreate(true)} />}
+          {section === 'stock'     && <StockOverviewSection />}
+          {section === 'transfers' && <TransfersSection />}
+          {section === 'vans'      && <VansSection />}
         </div>
       </main>
 

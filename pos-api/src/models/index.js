@@ -369,7 +369,7 @@ function getModels(sequelize) {
     id:      { type: DataTypes.BIGINT.UNSIGNED, primaryKey: true, autoIncrement: true },
     trip_id: { type: DataTypes.BIGINT.UNSIGNED, allowNull: false },
     date:    { type: DataTypes.DATEONLY, allowNull: false },
-    type:    { type: DataTypes.ENUM('initial', 'refill'), defaultValue: 'initial' },
+    type:    { type: DataTypes.ENUM('initial', 'refill', 'transfer', 'carry_forward'), defaultValue: 'initial' },
     notes:   { type: DataTypes.TEXT, allowNull: true },
   }, { tableName: 'van_loads' });
 
@@ -396,9 +396,27 @@ function getModels(sequelize) {
     trip_id:      { type: DataTypes.BIGINT.UNSIGNED, allowNull: false },
     date:         { type: DataTypes.DATEONLY, allowNull: false },
     variant_name: { type: DataTypes.STRING(191), allowNull: false },
-    qty_returned: { type: DataTypes.INTEGER.UNSIGNED, defaultValue: 0 },
-    qty_damaged:  { type: DataTypes.INTEGER.UNSIGNED, defaultValue: 0 },
+    qty_returned:      { type: DataTypes.INTEGER.UNSIGNED, defaultValue: 0 },
+    qty_damaged:       { type: DataTypes.INTEGER.UNSIGNED, defaultValue: 0 },
+    qty_carry_forward: { type: DataTypes.INTEGER.UNSIGNED, defaultValue: 0 },
   }, { tableName: 'van_unload_items', timestamps: false });
+
+  const VanTransfer = sequelize.define('VanTransfer', {
+    id:           { type: DataTypes.BIGINT.UNSIGNED, primaryKey: true, autoIncrement: true },
+    from_trip_id: { type: DataTypes.BIGINT.UNSIGNED, allowNull: false },
+    to_trip_id:   { type: DataTypes.BIGINT.UNSIGNED, allowNull: false },
+    dest_load_id: { type: DataTypes.BIGINT.UNSIGNED, allowNull: true },
+    date:         { type: DataTypes.DATEONLY, allowNull: false },
+    notes:        { type: DataTypes.TEXT, allowNull: true },
+  }, { tableName: 'van_transfers' });
+
+  const VanTransferItem = sequelize.define('VanTransferItem', {
+    id:           { type: DataTypes.BIGINT.UNSIGNED, primaryKey: true, autoIncrement: true },
+    transfer_id:  { type: DataTypes.BIGINT.UNSIGNED, allowNull: false },
+    variant_name: { type: DataTypes.STRING(191), allowNull: false },
+    quantity:     { type: DataTypes.INTEGER.UNSIGNED, defaultValue: 0 },
+    unit_price:   { type: DataTypes.DECIMAL(10, 2), defaultValue: 0 },
+  }, { tableName: 'van_transfer_items', timestamps: false });
 
   VanTrip.hasMany(VanLoad,        { foreignKey: 'trip_id', as: 'loads' });
   VanLoad.belongsTo(VanTrip,      { foreignKey: 'trip_id', as: 'trip' });
@@ -408,6 +426,8 @@ function getModels(sequelize) {
   VanDailyRecord.belongsTo(VanTrip, { foreignKey: 'trip_id', as: 'trip' });
   VanTrip.hasMany(VanUnloadItem,  { foreignKey: 'trip_id', as: 'unloadItems' });
   VanUnloadItem.belongsTo(VanTrip, { foreignKey: 'trip_id', as: 'trip' });
+  VanTransfer.hasMany(VanTransferItem, { foreignKey: 'transfer_id', as: 'items' });
+  VanTransferItem.belongsTo(VanTransfer, { foreignKey: 'transfer_id', as: 'transfer' });
 
   const SmsConfig = sequelize.define('SmsConfig', {
     id:               { type: DataTypes.BIGINT.UNSIGNED, primaryKey: true, autoIncrement: true },
@@ -546,7 +566,7 @@ function getModels(sequelize) {
     LoadingSheet, LoadingSheetItem,
     CoopStore, CoopStockTransfer, CoopStockTransferItem,
     SmsConfig, SmsLog,
-    VanTrip, VanLoad, VanLoadItem, VanDailyRecord, VanUnloadItem,
+    VanTrip, VanLoad, VanLoadItem, VanDailyRecord, VanUnloadItem, VanTransfer, VanTransferItem,
     SupplierReturn, SupplierReturnItem,
   };
 }

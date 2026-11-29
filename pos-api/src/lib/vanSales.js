@@ -83,6 +83,74 @@ async function ensureVanSalesTables(sequelize) {
       `ALTER TABLE \`van_unload_items\` ADD COLUMN \`qty_damaged\` INT UNSIGNED NOT NULL DEFAULT 0`
     );
   }
+
+  // Van-to-van transfer tables
+  await sequelize.query(`
+    CREATE TABLE IF NOT EXISTS \`van_transfers\` (
+      \`id\`           BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+      \`from_trip_id\` BIGINT UNSIGNED NOT NULL,
+      \`to_trip_id\`   BIGINT UNSIGNED NOT NULL,
+      \`dest_load_id\` BIGINT UNSIGNED NULL,
+      \`date\`         DATE            NOT NULL,
+      \`notes\`        TEXT            NULL,
+      \`created_at\`   DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      \`updated_at\`   DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+      KEY \`idx_van_transfers_from\` (\`from_trip_id\`),
+      KEY \`idx_van_transfers_to\` (\`to_trip_id\`)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+  `);
+  await sequelize.query(`
+    CREATE TABLE IF NOT EXISTS \`van_transfer_items\` (
+      \`id\`           BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+      \`transfer_id\`  BIGINT UNSIGNED NOT NULL,
+      \`variant_name\` VARCHAR(191)    NOT NULL,
+      \`quantity\`     INT UNSIGNED    NOT NULL DEFAULT 0,
+      \`unit_price\`   DECIMAL(10,2)   NOT NULL DEFAULT 0.00,
+      KEY \`idx_van_transfer_items_transfer\` (\`transfer_id\`)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+  `);
+
+  // Extend van_loads.type ENUM to include 'transfer' and 'carry_forward' (idempotent)
+  const [[enumRow]] = await sequelize.query(
+    `SELECT COLUMN_TYPE FROM information_schema.COLUMNS
+     WHERE TABLE_SCHEMA = DATABASE()
+       AND TABLE_NAME   = 'van_loads'
+       AND COLUMN_NAME  = 'type'`
+  );
+  if (enumRow && !enumRow.COLUMN_TYPE.includes('carry_forward')) {
+    await sequelize.query(
+      `ALTER TABLE \`van_loads\` MODIFY COLUMN \`type\` ENUM('initial','refill','transfer','carry_forward') NOT NULL DEFAULT 'initial'`
+    );
+  }
+
+  // Add qty_carry_forward to van_unload_items (idempotent)
+  const [[{ cfcnt }]] = await sequelize.query(
+    `SELECT COUNT(*) AS cfcnt FROM information_schema.COLUMNS
+     WHERE TABLE_SCHEMA = DATABASE()
+       AND TABLE_NAME   = 'van_unload_items'
+       AND COLUMN_NAME  = 'qty_carry_forward'`
+  );
+  if (!Number(cfcnt)) {
+    await sequelize.query(
+      `ALTER TABLE \`van_unload_items\` ADD COLUMN \`qty_carry_forward\` INT UNSIGNED NOT NULL DEFAULT 0`
+    );
+  }
+
+  // Van freezer carry-forward table
+  await sequelize.query(`
+    CREATE TABLE IF NOT EXISTS \`van_carry_forward\` (
+      \`id\`           BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+      \`from_trip_id\` BIGINT UNSIGNED NOT NULL,
+      \`vehicle_no\`   VARCHAR(100)    NOT NULL DEFAULT '',
+      \`variant_name\` VARCHAR(191)    NOT NULL,
+      \`quantity\`     INT UNSIGNED    NOT NULL DEFAULT 0,
+      \`unit_price\`   DECIMAL(10,2)   NOT NULL DEFAULT 0.00,
+      \`consumed\`     TINYINT(1)      NOT NULL DEFAULT 0,
+      \`created_at\`   DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      KEY \`idx_vcf_vehicle\` (\`vehicle_no\`),
+      KEY \`idx_vcf_trip\` (\`from_trip_id\`)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+  `);
 }
 
 module.exports = { ensureVanSalesTables };
