@@ -5,6 +5,7 @@ async function ensureAttendanceTables(sequelize) {
     `ALTER TABLE \`employees\` ADD COLUMN \`salary_calculation\` ENUM('daily_rate','deduction','manual','hourly_rate') NOT NULL DEFAULT 'manual' AFTER \`device_employee_id\``,
     `ALTER TABLE \`employees\` MODIFY COLUMN \`salary_calculation\` ENUM('daily_rate','deduction','manual','hourly_rate') NOT NULL DEFAULT 'manual'`,
     `ALTER TABLE \`employees\` ADD COLUMN \`hourly_rate\` DECIMAL(10,2) NOT NULL DEFAULT 150.00 AFTER \`salary_calculation\``,
+    `ALTER TABLE \`employees\` ADD COLUMN \`daily_rate\` DECIMAL(10,2) NOT NULL DEFAULT 1500.00 AFTER \`hourly_rate\``,
   ]) {
     try { await sequelize.query(sql); }
     catch (e) { if (!e.message.includes('Duplicate column name') && !e.message.includes('already exists')) throw e; }

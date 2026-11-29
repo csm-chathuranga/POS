@@ -252,12 +252,15 @@ function SalaryModal({ employee, onClose }) {
       const hrs  = total_hours || 0;
       return { amount: +(rate * hrs).toFixed(2), total_hours: hrs, rate, present_days, working_days, absent_days };
     }
+    if (method === 'daily_rate') {
+      const dailyRate = parseFloat(employee.daily_rate) || 1500;
+      return { amount: +(dailyRate * present_days).toFixed(2), present_days, working_days, dailyRate, absent_days };
+    }
     if (!working_days) return null;
     const dailyRate = basic / working_days;
-    if (method === 'daily_rate') return { amount: +(dailyRate * present_days).toFixed(2), present_days, working_days, dailyRate, absent_days };
     if (method === 'deduction')  return { amount: +(basic - dailyRate * absent_days).toFixed(2), present_days, working_days, dailyRate, absent_days };
     return null;
-  }, [attSummary, method, employee.basic_salary, employee.hourly_rate, skipSummary]);
+  }, [attSummary, method, employee.basic_salary, employee.hourly_rate, employee.daily_rate, skipSummary]);
 
   useEffect(() => {
     if (suggested) setForm(f => ({ ...f, amount: String(suggested.amount) }));
@@ -361,7 +364,7 @@ function SalaryModal({ employee, onClose }) {
                           </div>
                           <p className="text-slate-600 font-mono bg-white rounded p-1.5 border border-blue-100 text-xs leading-relaxed">
                             {method === 'daily_rate'
-                              ? `${suggested.working_days} days ÷ basic × ${suggested.present_days} = `
+                              ? `${suggested.present_days} days × Rs. ${fmt(suggested.dailyRate)}/day = `
                               : `basic − (${suggested.absent_days} absent) = `}
                             <span className="font-bold text-blue-700">Rs. {fmt(suggested.amount)}</span>
                           </p>
@@ -476,12 +479,12 @@ function SalaryModal({ employee, onClose }) {
 
 const CALC_METHODS = [
   { value: 'manual',      label: 'Manual — manager enters amount each time' },
-  { value: 'daily_rate',  label: 'Daily Rate — basic ÷ working days × present days' },
+  { value: 'daily_rate',  label: 'Daily Rate — daily rate × present days' },
   { value: 'deduction',   label: 'Deduction — basic − (absent days × daily rate)' },
   { value: 'hourly_rate', label: 'Hourly Rate — total hours × hourly rate (Rs./hr)' },
 ];
 
-const emptyEmp = { name: '', position: '', phone: '', address: '', basic_salary: '', hired_date: '', device_employee_id: '', salary_calculation: 'manual', hourly_rate: '150' };
+const emptyEmp = { name: '', position: '', phone: '', address: '', basic_salary: '', hired_date: '', device_employee_id: '', salary_calculation: 'manual', hourly_rate: '150', daily_rate: '1500' };
 
 function EmployeeModal({ initial, onClose, onSaved }) {
   const [createEmployee] = useCreateEmployeeMutation();
@@ -497,6 +500,7 @@ function EmployeeModal({ initial, onClose, onSaved }) {
     device_employee_id: initial.device_employee_id || '',
     salary_calculation: initial.salary_calculation || 'manual',
     hourly_rate:        initial.hourly_rate || '150',
+    daily_rate:         initial.daily_rate  || '1500',
   } : emptyEmp);
   const [err, setErr]       = useState('');
   const [saving, setSaving] = useState(false);
@@ -565,6 +569,14 @@ function EmployeeModal({ initial, onClose, onSaved }) {
             <label className="block text-xs font-semibold text-slate-600 mb-1">Hourly Rate (Rs./hr)</label>
             <input type="number" min="0" step="0.01" value={form.hourly_rate}
               onChange={e => setForm(f => ({ ...f, hourly_rate: e.target.value }))}
+              className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+          </div>
+        )}
+        {form.salary_calculation === 'daily_rate' && (
+          <div>
+            <label className="block text-xs font-semibold text-slate-600 mb-1">Daily Rate (Rs./day)</label>
+            <input type="number" min="0" step="0.01" value={form.daily_rate}
+              onChange={e => setForm(f => ({ ...f, daily_rate: e.target.value }))}
               className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
           </div>
         )}

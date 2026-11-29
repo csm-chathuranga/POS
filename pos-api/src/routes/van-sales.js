@@ -160,7 +160,7 @@ router.get('/vans', async (req, res) => {
   res.json(rows);
 });
 
-router.post('/vans', role('admin'), async (req, res) => {
+router.post('/vans', async (req, res) => {
   const { name, vehicle_no } = req.body;
   if (!name?.trim()) return res.status(422).json({ error: 'name is required' });
   const [id] = await req.db.query(
@@ -171,7 +171,7 @@ router.post('/vans', role('admin'), async (req, res) => {
   res.status(201).json(van);
 });
 
-router.put('/vans/:id', role('admin'), async (req, res) => {
+router.put('/vans/:id', async (req, res) => {
   const { name, vehicle_no } = req.body;
   if (!name?.trim()) return res.status(422).json({ error: 'name is required' });
   await req.db.query(
@@ -183,7 +183,7 @@ router.put('/vans/:id', role('admin'), async (req, res) => {
   res.json(van);
 });
 
-router.delete('/vans/:id', role('admin'), async (req, res) => {
+router.delete('/vans/:id', async (req, res) => {
   await req.db.query('UPDATE vans SET active = 0, updated_at = NOW() WHERE id = ?',
     { replacements: [req.params.id], type: req.db.QueryTypes.UPDATE });
   res.json({ ok: true });
