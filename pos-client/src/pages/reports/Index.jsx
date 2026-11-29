@@ -617,16 +617,56 @@ function LowStock() {
   const { data, isLoading } = useGetReportLowStockQuery();
   if (isLoading) return <Spin />;
   const products = data?.products || [];
+
+  function handlePrint() {
+    const rows = products.map((p, i) => `
+      <tr style="background:${i % 2 === 0 ? '#fff' : '#f8fafc'}">
+        <td style="padding:8px 12px;border-bottom:1px solid #e2e8f0">${i + 1}</td>
+        <td style="padding:8px 12px;border-bottom:1px solid #e2e8f0;font-weight:600">${p.name}</td>
+        <td style="padding:8px 12px;border-bottom:1px solid #e2e8f0;color:#64748b">${p.category?.name || '—'}</td>
+        <td style="padding:8px 12px;border-bottom:1px solid #e2e8f0;text-align:right;font-weight:700;color:${parseFloat(p.stock_qty) <= 0 ? '#dc2626' : '#f97316'}">${p.stock_qty} pcs</td>
+        <td style="padding:8px 12px;border-bottom:1px solid #e2e8f0;text-align:right;color:#94a3b8">${p.alert_qty} pcs</td>
+      </tr>`).join('');
+
+    const win = window.open('', '_blank');
+    win.document.write(`<!DOCTYPE html><html><head><title>Low Stock Report</title>
+      <style>body{font-family:Arial,sans-serif;padding:20px;color:#1e293b}
+      h2{margin:0 0 4px}p{margin:0 0 16px;color:#64748b;font-size:13px}
+      table{width:100%;border-collapse:collapse;font-size:13px}
+      th{background:#1e293b;color:#fff;padding:10px 12px;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+      th:last-child,th:nth-last-child(2){text-align:right}
+      @media print{button{display:none}}</style></head>
+      <body>
+        <h2>Low Stock Report</h2>
+        <p>Printed on ${new Date().toLocaleDateString('en-LK', { weekday:'long', year:'numeric', month:'long', day:'numeric' })} &nbsp;·&nbsp; ${products.length} item(s)</p>
+        <table>
+          <thead><tr><th>#</th><th>Product</th><th>Category</th><th style="text-align:right">Current Stock</th><th style="text-align:right">Alert Qty</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+        <script>window.onload=()=>{window.print();}<\/script>
+      </body></html>`);
+    win.document.close();
+  }
+
   return (
     <div className="space-y-4">
-      {products.length > 0 && (
-        <div className="flex items-center gap-2 px-4 py-3 bg-orange-50 border border-orange-200 rounded-xl text-sm text-orange-700 font-semibold">
-          <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+      <div className="flex items-center justify-between">
+        {products.length > 0 ? (
+          <div className="flex items-center gap-2 px-4 py-3 bg-orange-50 border border-orange-200 rounded-xl text-sm text-orange-700 font-semibold">
+            <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+            </svg>
+            {products.length} {t('rep.low_stock_title')}
+          </div>
+        ) : <div />}
+        <button onClick={handlePrint} disabled={!products.length}
+          className="flex items-center gap-2 px-4 py-2 bg-slate-800 text-white text-sm font-semibold rounded-lg hover:bg-slate-700 disabled:opacity-40 transition-colors">
+          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/>
           </svg>
-          {products.length} {t('rep.low_stock_title')}
-        </div>
-      )}
+          Print
+        </button>
+      </div>
       <TableWrap>
         <table className="w-full text-sm">
           <thead className="bg-slate-50 text-xs text-slate-500 uppercase tracking-wider">
