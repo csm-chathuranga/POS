@@ -278,7 +278,7 @@ function CreateModal({ onClose }) {
   }
 
   // Auto-select all carry-forward items when vehicle changes and items load
-  useMemo(() => { setSelectedCfIds(cfItems.map(r => r.id)); }, [cfItems]);
+  useEffect(() => { setSelectedCfIds(cfItems.map(r => r.id)); }, [cfItems]);
 
   function handleMarkupChange(val) {
     setMarkup(val);
