@@ -802,7 +802,11 @@ export default function SalesCreate() {
         return prev.map((i, j) => j === idx ? recalc(applyTierDiscount({ ...i, qty: newQ })) : i);
       }
       const ws    = parseFloat(product.wholesale_price) || 0;
-      const promo = (product.promo_price ? parseFloat(product.promo_price) : null) ?? (product.our_price ? parseFloat(product.our_price) : null);
+      const today = new Date().toISOString().slice(0, 10);
+      const promoActive = product.promo_price
+        && (!product.promo_start_date || product.promo_start_date <= today)
+        && (!product.promo_end_date   || product.promo_end_date   >= today);
+      const promo = (promoActive ? parseFloat(product.promo_price) : null) ?? (product.our_price ? parseFloat(product.our_price) : null);
       const base  = promo ?? (parseFloat(product.selling_price) || 0);
       const price = priceMode === 'wholesale' && ws > 0 ? ws : base;
       flash(key);

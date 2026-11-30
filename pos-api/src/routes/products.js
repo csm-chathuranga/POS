@@ -7,11 +7,6 @@ const NodeCache = require('node-cache');
 const cache = new NodeCache({ stdTTL: 300 });
 
 function productToItem(p) {
-  const today = new Date().toISOString().slice(0, 10);
-  const promoActive = p.promo_price
-    && p.promo_start_date <= today
-    && p.promo_end_date   >= today;
-
   return {
     id:              p.id,
     name:            p.name,
@@ -25,7 +20,9 @@ function productToItem(p) {
     cost_price:      parseFloat(p.cost_price),
     stock_qty:       parseFloat(p.stock_qty),
     unit:            p.unit ?? 'pcs',
-    promo_price:     promoActive ? parseFloat(p.promo_price) : null,
+    promo_price:     p.promo_price ? parseFloat(p.promo_price) : null,
+    promo_start_date: p.promo_start_date || null,
+    promo_end_date:   p.promo_end_date   || null,
     our_price:       p.our_price ? parseFloat(p.our_price) : null,
     is_fast_moving: !!p.is_fast_moving,
     sizes: (p.variants || []).map(v => ({
