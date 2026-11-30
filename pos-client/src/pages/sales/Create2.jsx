@@ -232,7 +232,10 @@ function CartRow({ item, onChange, onRemove, onZoom, onEnter, onArrow, highlight
     <div className={`grid items-center gap-2 px-4 py-1.5 text-sm transition-all duration-700 border-b border-slate-200 ${highlight ? 'bg-red-100 ring-2 ring-red-200' : overStock ? 'bg-orange-50' : 'bg-slate-100 hover:bg-slate-200'}`}
       style={{ gridTemplateColumns: 'minmax(0,1fr) 60px 88px 88px 72px 92px 24px' }}>
       <button type="button" onClick={onZoom} className="min-w-0 text-left">
-        <p className="font-semibold text-slate-800 truncate leading-tight">{isSinhala && item.name_si ? item.name_si : item.name}</p>
+        <p className="font-semibold text-slate-800 leading-tight flex items-center gap-1.5">
+          <span className="truncate">{isSinhala && item.name_si ? item.name_si : item.name}</span>
+          {item.promo_price && <span className="shrink-0 text-xs font-bold bg-orange-500 text-white px-1.5 py-0.5 rounded">PROMO</span>}
+        </p>
         {overStock && <p className="text-xs text-orange-500 font-semibold leading-tight">⚠ Exceeds stock ({stockQty})</p>}
       </button>
       <input ref={qtyRef} type="number" min="0.001" step="0.001" value={qtyStr}

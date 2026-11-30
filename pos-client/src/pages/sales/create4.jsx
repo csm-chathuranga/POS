@@ -308,7 +308,10 @@ function CartRow({ item, onChange, onRemove, onZoom, onEnter, onArrow, highlight
       style={{ gridTemplateColumns: 'minmax(0,1fr) 112px 88px 88px 72px 92px 32px' }}
       onClick={onZoom}>
       <div className="min-w-0">
-        <p className="font-semibold text-slate-800 truncate leading-tight">{isSinhala && item.name_si ? item.name_si : item.name}</p>
+        <p className="font-semibold text-slate-800 leading-tight flex items-center gap-1.5">
+          <span className="truncate">{isSinhala && item.name_si ? item.name_si : item.name}</span>
+          {item.promo_price && <span className="shrink-0 text-xs font-bold bg-orange-500 text-white px-1.5 py-0.5 rounded">PROMO</span>}
+        </p>
         {overStock && <p className="text-xs text-orange-500 font-semibold leading-tight">⚠ Exceeds stock ({stockQty})</p>}
       </div>
       {/* Qty with +/− steppers */}

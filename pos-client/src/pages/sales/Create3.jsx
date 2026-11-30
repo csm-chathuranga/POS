@@ -233,7 +233,7 @@ export default function SalesCreate3() {
     setRows(prev => {
       const idx = prev.findIndex(r => r.product_id === curProduct.id);
       if (idx >= 0) { const u = [...prev]; u[idx] = recalc({ ...u[idx], qty: u[idx].qty + qty, unit_price: unitPrice, discount: lineDsc }); return u; }
-      return [...prev, recalc({ product_id: curProduct.id, product_name: curProduct.name, unit_price: unitPrice, qty, discount: lineDsc })];
+      return [...prev, recalc({ product_id: curProduct.id, product_name: curProduct.name, unit_price: unitPrice, qty, discount: lineDsc, is_promo: unitPrice === getPrice(curProduct) && !!curProduct.promo_price })];
     });
     setCurSearch(''); setCurProduct(null); setCurQty('1'); setCurPrice(''); setCurLineDsc('');
     setSuggestions([]); setShowSug(false);
@@ -388,7 +388,10 @@ export default function SalesCreate3() {
                 className={`grid px-5 py-3.5 cursor-pointer transition-colors border-b items-center ${selectedRow === idx ? T.rowSel : T.row}`}
                 style={{ gridTemplateColumns: cols, columnGap: '14px' }}>
                 <div className="min-w-0">
-                  <p className={`text-base font-semibold truncate ${selectedRow === idx ? T.rowTxtSel : T.rowTxt}`}>{row.product_name}</p>
+                  <p className={`text-base font-semibold flex items-center gap-1.5 ${selectedRow === idx ? T.rowTxtSel : T.rowTxt}`}>
+                    <span className="truncate">{row.product_name}</span>
+                    {row.is_promo && <span className="shrink-0 text-xs font-bold bg-orange-500 text-white px-1.5 py-0.5 rounded">PROMO</span>}
+                  </p>
                 </div>
                 <div className="flex items-center justify-center gap-1" onClick={e => e.stopPropagation()}>
                   <button onClick={() => changeQty(idx, -1)} className={`w-7 h-7 rounded text-sm font-bold flex items-center justify-center ${T.qtyBtn}`}>−</button>

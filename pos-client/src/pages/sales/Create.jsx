@@ -233,6 +233,7 @@ function CartRow({ item, onChange, onRemove, onZoom, onEnter, onArrow, highlight
       <button type="button" onClick={onZoom} className="min-w-0 text-left">
         <p className="font-semibold text-slate-800 truncate leading-tight flex items-center gap-1.5">
           <span className="truncate">{isSinhala && item.name_si ? item.name_si : item.name}</span>
+          {item.promo_price && <span className="shrink-0 text-xs font-bold bg-orange-500 text-white px-1.5 py-0.5 rounded">PROMO</span>}
           {showCostPrice && item.cost_price > 0 && (
             <span className="shrink-0 px-1.5 py-0.5 rounded text-xs font-bold bg-yellow-300 text-yellow-900">
               {Number(item.cost_price).toFixed(2)}
