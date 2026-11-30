@@ -21,7 +21,13 @@ const posApi = api.injectEndpoints({
 });
 
 const fmt      = n => Number(n || 0).toLocaleString('en-LK', { minimumFractionDigits: 2 });
-const getPrice = p => p.our_price ?? p.promo_price ?? p.selling_price ?? 0;
+const getPrice = p => {
+  const today = new Date().toISOString().slice(0, 10);
+  const promoActive = p.promo_price
+    && (!p.promo_start_date || p.promo_start_date <= today)
+    && (!p.promo_end_date   || p.promo_end_date   >= today);
+  return (promoActive ? parseFloat(p.promo_price) : null) ?? p.our_price ?? p.selling_price ?? 0;
+};
 function recalc(i) { return { ...i, total: Math.max(0, i.qty * i.unit_price - (i.discount || 0)) }; }
 
 // ── Theme tokens ──────────────────────────────────────────────────────────────
