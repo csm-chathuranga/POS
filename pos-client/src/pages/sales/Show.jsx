@@ -135,43 +135,45 @@ export default function SaleShow() {
   <style>
     * { margin:0; padding:0; box-sizing:border-box; }
     html, body {
-      font-family: ${isSinhala ? "'Noto Sans Sinhala', sans-serif" : "'Courier New', Courier, monospace"};
-      font-size: ${is80 ? '13px' : '15px'};
-      font-weight: 900;
+      font-family: ${isSinhala ? "'Noto Sans Sinhala', sans-serif" : "Arial, Helvetica, sans-serif"};
+      font-size: ${is80 ? '11px' : '13px'};
+      font-weight: 500;
       width: ${is80 ? '72mm' : '210mm'};
       max-width: ${is80 ? '72mm' : '210mm'};
       color: #000;
       word-break: break-word;
       overflow-wrap: break-word;
     }
-    body { padding: ${is80 ? '5mm 4mm' : '15mm 20mm'}; }
+    body { padding: ${is80 ? '4mm 2mm' : '15mm 10mm'}; }
     .center { text-align:center; }
     .logo { width:${is80 ? '80px' : '100px'}; height:${is80 ? '80px' : '100px'}; object-fit:contain; margin:0 auto 8px; display:block; border-radius:50%; }
-    .shop-name { font-size:${is80 ? '16px' : '22px'}; font-weight:900; text-align:center; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:3px; color:#000; word-break:break-word; }
-    .shop-meta { font-size:${is80 ? '12px' : '14px'}; font-weight:900; text-align:center; color:#000; line-height:1.6; word-break:break-word; }
+    .shop-name { font-size:${is80 ? '18px' : '22px'}; font-weight:600; text-align:center; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:3px; color:#000; word-break:break-word; }
+    .shop-meta { font-size:${is80 ? '13px' : '15px'}; font-weight:500; text-align:center; color:#000; line-height:1.6; word-break:break-word; }
     .divider { border:none; border-top:2px solid #000; margin:8px 0; }
-    .row { display:flex; justify-content:space-between; gap:6px; padding:3px 0; font-size:${is80 ? '12px' : '14px'}; color:#000; }
-    .row .label { color:#000; font-weight:900; flex-shrink:0; }
-    .row .value { font-weight:900; color:#000; text-align:right; min-width:0; word-break:break-word; }
-    .col-header { display:grid; grid-template-columns: repeat(5, 1fr); gap:4px; font-weight:900; padding:4px 0 3px; border-top:2px solid #000; border-bottom:2px solid #000; margin:6px 0; font-size:${is80 ? '12px' : '14px'}; color:#000; text-align:center; line-height:1.3; }
+    .row { display:flex; justify-content:space-between; gap:6px; padding:3px 0; font-size:${is80 ? '11px' : '13px'}; color:#000; }
+    .row .label { color:#000; font-weight:500; flex-shrink:0; }
+    .row .value { font-weight:500; color:#000; text-align:right; min-width:0; word-break:break-word; }
+    .col-header { display:grid; grid-template-columns: repeat(5, 1fr); gap:4px; font-weight:600; padding:4px 0 3px; border-top:2px solid #000; border-bottom:2px solid #000; margin:6px 0; font-size:${is80 ? '10.5px' : '12px'}; color:#000; text-align:center; line-height:1.3; align-items:center; }
     .col-header span { word-break:break-word; }
-    .item-row { display:flex; justify-content:space-between; align-items:flex-start; gap:6px; font-weight:900; padding-top:5px; font-size:${is80 ? '13px' : '15px'}; color:#000; }
+    .item-row { display:flex; justify-content:space-between; align-items:flex-start; gap:6px; font-weight:500; padding-top:5px; color:#000; }
     .item-name { flex:1; min-width:0; word-break:break-word; overflow-wrap:break-word; }
-    .item-data { display:grid; grid-template-columns: repeat(5, 1fr); gap:4px; text-align:right; padding:2px 0 5px; font-size:${is80 ? '11px' : '12px'}; font-weight:900; color:#000; }
+    .item-data { display:grid; grid-template-columns: repeat(5, 1fr); gap:4px; text-align:right; padding:2px 0 5px; font-size:${is80 ? '10.5px' : '12px'}; font-weight:500; color:#000; border-bottom: 1px dotted #999; margin-bottom:3px; }
     .qty-col, .orig-col, .our-col, .disc-col, .line-col { text-align:right; white-space:nowrap; }
-    .orig-light { font-weight: 600; }
-    .disc-box { border:2px solid #000; border-radius:4px; padding:3px 8px; display:flex; justify-content:space-between; gap:6px; margin:5px 0; }
-    .disc-label { color:#000; font-weight:900; flex-shrink:0; }
-    .disc-val { color:#000; font-weight:900; }
-    .total-row { display:flex; justify-content:space-between; align-items:baseline; gap:6px; font-weight:900; font-size:${is80 ? '15px' : '20px'}; padding:6px 0 4px; border-top:2px solid #000; margin-top:4px; color:#000; }
+    .orig-light { font-weight: 500; }
+    .disc-box { border:1px solid #000; border-radius:4px; padding:3px 8px; display:flex; justify-content:space-between; gap:6px; margin:5px 0; }
+    .disc-label { color:#000; font-weight:600; flex-shrink:0; }
+    .disc-val { color:#000; font-weight:600; }
+    .total-row { display:flex; justify-content:space-between; align-items:baseline; gap:6px; font-weight:700; font-size:${is80 ? '15px' : '20px'}; padding:6px 0 4px; border-top:2px solid #000; margin-top:4px; color:#000; }
     .total-val { color:#000; flex-shrink:0; }
-    .paid-row { display:flex; justify-content:space-between; gap:6px; padding:3px 0; font-weight:900; font-size:${is80 ? '12px' : '14px'}; color:#000; }
-    .change-row { display:flex; justify-content:space-between; gap:6px; font-weight:900; color:#000; padding:3px 0; font-size:${is80 ? '13px' : '15px'}; }
-    .footer { text-align:center; margin-top:10px; font-size:${is80 ? '12px' : '14px'}; color:#000; font-weight:900; line-height:1.8; word-break:break-word; }
+    .paid-row { display:flex; justify-content:space-between; gap:6px; padding:3px 0; font-weight:500; font-size:${is80 ? '11px' : '13px'}; color:#000; }
+    .change-row { display:flex; justify-content:space-between; gap:6px; font-weight:500; color:#000; padding:3px 0; font-size:${is80 ? '11px' : '13px'}; }
+    .footer { text-align:center; margin-top:10px; font-size:${is80 ? '10px' : '12px'}; color:#000; font-weight:500; line-height:1.8; word-break:break-word; }
+    .powered-by { font-size:${is80 ? '9px' : '11px'}; font-weight:500; }
     @media print {
-      html, body { overflow: visible !important; height: auto !important; }
+      html, body { overflow: visible !important; height: auto !important; font-size: ${is80 ? '9pt' : '11pt'} !important; font-weight: 500 !important; }
       @page { margin: 0; size: ${is80 ? '72mm auto' : 'A4'}; }
-      body { padding: ${is80 ? '3mm 4mm' : '10mm'}; width: ${is80 ? '72mm' : '210mm'} !important; }
+      body { padding: ${is80 ? '2mm 1mm' : '10mm 8mm'}; width: ${is80 ? '72mm' : '210mm'} !important; }
+      .total-row { font-size: ${is80 ? '13pt' : '16pt'} !important; font-weight: 900 !important; }
     }
   </style>
 </head>
@@ -204,7 +206,7 @@ export default function SaleShow() {
   <hr class="divider">
   <div class="footer">
     ${shopInfo.receipt_footer || 'Thank you for shopping with us!'}
-    <br>Powered by lumac.lk
+    <br><span class="powered-by">Powered by lumac.lk</span>
   </div>
   <script>
     if (typeof JsBarcode !== 'undefined') {
@@ -332,22 +334,18 @@ export default function SaleShow() {
       </button>
 
       {/* ── Scrollable receipt area ──────────────────────────────────────── */}
-      <div className="flex-1 overflow-y-auto py-6 sm:py-8 px-3 sm:px-4 flex flex-col items-center pb-20">
+      <div className="flex-1 overflow-y-auto py-3 sm:py-4 px-3 sm:px-4 flex flex-col items-center pb-20">
 
         {/* Receipt card */}
         <div id="receipt"
-          className="bg-white rounded-2xl shadow-md border border-slate-100 w-full max-w-sm px-8 py-7"
+          className="bg-white rounded-2xl shadow-md border border-slate-100 w-full max-w-sm px-5 py-4"
           style={{ fontFamily: "'Outfit', 'Noto Sans Sinhala', sans-serif" }}>
 
           {/* Shop header */}
-          <div className="text-center mb-5">
-            {shopInfo.shop_logo ? (
+          <div className="text-center mb-3">
+            {shopInfo.shop_logo && (
               <img src={shopInfo.shop_logo} alt="logo"
                 className="w-36 h-36 object-contain mx-auto mb-3 rounded-full" />
-            ) : (
-              <div className="w-36 h-36 bg-slate-100 rounded-full mx-auto mb-3 flex items-center justify-center text-slate-400 text-5xl font-semibold">
-                {(shopInfo.shop_name || 'L')[0]}
-              </div>
             )}
             <p className="font-semibold text-black text-xl tracking-wide uppercase">
               {shopInfo.shop_name || 'LMUC POS'}
@@ -386,14 +384,14 @@ export default function SaleShow() {
               const reducedLineTotal = Math.max(0, originalLineTotal - lineDiscount);
               const ourUnit = qty > 0 ? Math.max(0, reducedLineTotal / qty) : unit;
               return (
-              <div key={item.id} className="mb-3 min-w-0">
-                <div className="text-sm font-semibold text-black break-words" style={{ overflowWrap: 'anywhere' }}>{idx + 1}) {item.product_name}</div>
-                <div className="grid grid-cols-5 gap-1 text-xs text-black font-semibold mt-0.5 min-w-0 items-center">
+              <div key={item.id} className="mb-0 min-w-0 border-b border-slate-100 pb-1.5 mb-1.5">
+                <div className="text-xs font-medium text-black break-words" style={{ overflowWrap: 'anywhere' }}>{idx + 1}) {item.product_name}</div>
+                <div className="grid grid-cols-5 gap-1 text-[10px] text-black font-medium mt-0.5 min-w-0 items-center">
                   <span className="text-right min-w-0">{fmt(origPrice)}</span>
                   <span className="text-right text-black min-w-0">{fmt(ourUnit)}</span>
                   <span className="text-center min-w-0">{lineDiscount > 0 ? fmt(lineDiscount) : '-'}</span>
                   <span className="text-center min-w-0">{qty}</span>
-                  <span className="text-right min-w-0 text-xs font-semibold">{fmt(reducedLineTotal)}</span>
+                  <span className="text-right min-w-0 text-[10px] font-medium">{fmt(reducedLineTotal)}</span>
                 </div>
               </div>
             );
@@ -419,8 +417,8 @@ export default function SaleShow() {
             )}
 
             <div className="flex justify-between items-baseline pt-1 border-t border-slate-100">
-              <span className="text-base font-semibold text-black">{t('lbl.grand_total')}</span>
-              <span className="text-xl font-semibold text-black">{currency} {fmt(sale.total)}</span>
+              <span className="text-sm font-semibold text-black">{t('lbl.grand_total')}</span>
+              <span className="text-base font-semibold text-black">{currency} {fmt(sale.total)}</span>
             </div>
 
             {paidCash   > 0 && (
@@ -457,8 +455,8 @@ export default function SaleShow() {
               }, 0);
               return saved > 0 ? (
                 <div className="flex justify-between items-center border-2 border-black rounded-lg px-3 py-2 mt-1">
-                  <span className="text-black font-semibold text-lg">{t('lbl.you_saved')}</span>
-                  <span className="text-black font-semibold text-2xl">{fmt(saved)}</span>
+                  <span className="text-black font-semibold text-sm">{t('lbl.you_saved')}</span>
+                  <span className="text-black font-semibold text-base">{fmt(saved)}</span>
                 </div>
               ) : null;
             })()}

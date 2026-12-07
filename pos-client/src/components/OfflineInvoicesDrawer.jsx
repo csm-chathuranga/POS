@@ -25,56 +25,78 @@ function buildPrintHtml(item, settings, user) {
   const p = item.payload || {};
   const items = p.items || [];
   const currency = settings?.currency || 'Rs.';
-  const rows = items.map((it, idx) => `
-    <div class="item-row">
-      <span class="item-name">${idx + 1} ${it.product_name || it.name}</span>
-      <span class="item-total">${fmt(it.total)}</span>
-    </div>
-    <div style="display:flex;justify-content:space-between;padding-left:10px;font-weight:900;padding-bottom:4px;font-size:12px;">
-      <span>${Number(it.qty)} × ${fmt(it.unit_price)}</span>
-      ${parseFloat(it.discount) > 0 ? `<span>- ${fmt(it.discount)}</span>` : ''}
-    </div>
-  `).join('');
+
+  const rows = items.map((it, idx) => {
+    const qty = Number(it.qty || 0);
+    const unit = parseFloat(it.unit_price || 0);
+    const origPrice = parseFloat(it.original_price || 0) || unit;
+    const lineDiscount = parseFloat(it.discount || 0);
+    const originalLineTotal = qty * unit;
+    const reducedLineTotal = Math.max(0, originalLineTotal - lineDiscount);
+    const ourUnit = qty > 0 ? Math.max(0, reducedLineTotal / qty) : unit;
+    return `
+      <div class="item-row">
+        <div class="item-name">${idx + 1}) ${it.product_name || it.name}</div>
+      </div>
+      <div class="item-data">
+        <span class="orig-col orig-light">${fmt(origPrice)}</span>
+        <span class="our-col">${fmt(ourUnit)}</span>
+        <span class="disc-col">${lineDiscount > 0 ? fmt(lineDiscount) : '-'}</span>
+        <span class="qty-col">${qty}</span>
+        <span class="line-col">${fmt(reducedLineTotal)}</span>
+      </div>
+    `;
+  }).join('');
 
   return `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${invoiceNo(item)}</title>
   <style>
     * { margin:0; padding:0; box-sizing:border-box; }
-    html, body { overflow-x:hidden; }
-    html, body { font-family:'Courier New', Courier, monospace; font-size:13px; font-weight:900; width:80mm; max-width:80mm; color:#000; word-break:break-word; overflow-wrap:break-word; }
-    body { padding:5mm 4mm; }
-    .logo { width:96px; height:96px; object-fit:contain; margin:0 auto 6px; display:block; border-radius:50%; }
-    .shop-name { font-size:16px; font-weight:900; text-align:center; text-transform:uppercase; margin-bottom:3px; word-break:break-word; }
-    .shop-meta { font-size:12px; font-weight:900; text-align:center; line-height:1.6; word-break:break-word; }
+    html, body { font-family:Arial, Helvetica, sans-serif; font-size:11px; font-weight:500; width:72mm; max-width:72mm; color:#000; word-break:break-word; overflow-wrap:break-word; }
+    body { padding:4mm 2mm; }
+    .shop-name { font-size:18px; font-weight:600; text-align:center; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:3px; color:#000; word-break:break-word; }
+    .shop-meta { font-size:13px; font-weight:500; text-align:center; color:#000; line-height:1.6; word-break:break-word; }
     .divider { border:none; border-top:2px solid #000; margin:8px 0; }
-    .row { display:flex; justify-content:space-between; gap:6px; padding:3px 0; font-size:12px; }
-    .row span:first-child { flex-shrink:0; }
-    .row span:last-child { text-align:right; min-width:0; word-break:break-word; }
-    .item-row { display:flex; justify-content:space-between; align-items:flex-start; gap:6px; font-weight:900; padding-top:5px; font-size:13px; }
+    .row { display:flex; justify-content:space-between; gap:6px; padding:3px 0; font-size:11px; color:#000; }
+    .row .label { color:#000; font-weight:500; flex-shrink:0; }
+    .row .value { font-weight:500; color:#000; text-align:right; min-width:0; word-break:break-word; }
+    .col-header { display:grid; grid-template-columns:repeat(5,1fr); gap:4px; font-weight:600; padding:4px 0 3px; border-top:2px solid #000; border-bottom:2px solid #000; margin:6px 0; font-size:10.5px; color:#000; text-align:center; line-height:1.3; align-items:center; }
+    .col-header span { word-break:break-word; }
+    .item-row { display:flex; justify-content:space-between; align-items:flex-start; gap:6px; font-weight:500; padding-top:5px; color:#000; }
     .item-name { flex:1; min-width:0; word-break:break-word; overflow-wrap:break-word; }
-    .item-total { flex-shrink:0; text-align:right; }
-    .total-row { display:flex; justify-content:space-between; gap:6px; font-weight:900; font-size:15px; padding:6px 0 4px; border-top:2px solid #000; margin-top:4px; }
+    .item-data { display:grid; grid-template-columns:repeat(5,1fr); gap:4px; text-align:right; padding:2px 0 5px; font-size:10.5px; font-weight:500; color:#000; border-bottom:1px dotted #999; margin-bottom:3px; }
+    .qty-col,.orig-col,.our-col,.disc-col,.line-col { text-align:right; white-space:nowrap; }
+    .orig-light { font-weight:500; }
+    .total-row { display:flex; justify-content:space-between; align-items:baseline; gap:6px; font-weight:700; font-size:15px; padding:6px 0 4px; border-top:2px solid #000; margin-top:4px; color:#000; }
+    .total-val { color:#000; flex-shrink:0; }
+    .paid-row { display:flex; justify-content:space-between; gap:6px; padding:3px 0; font-weight:500; font-size:11px; color:#000; }
+    .footer { text-align:center; margin-top:10px; font-size:10px; color:#000; font-weight:500; line-height:1.8; word-break:break-word; }
+    .powered-by { font-size:9px; font-weight:500; }
     @media print {
-      html, body { overflow: visible !important; height: auto !important; }
-      @page { margin: 0; size: 80mm auto; }
-      body { padding: 3mm; width: 80mm !important; }
+      html, body { overflow:visible !important; height:auto !important; font-size:9pt !important; font-weight:500 !important; }
+      @page { margin:0; size:72mm auto; }
+      body { padding:2mm 1mm; width:72mm !important; }
+      .total-row { font-size:13pt !important; font-weight:900 !important; }
     }
   </style></head>
   <body>
-    ${settings?.shop_logo ? `<img class="logo" src="${settings.shop_logo}" alt="logo">` : ''}
+    ${settings?.shop_logo ? `<img class="logo" src="${settings.shop_logo}" alt="logo" style="width:80px;height:80px;object-fit:contain;margin:0 auto 8px;display:block;border-radius:50%;">` : ''}
     <div class="shop-name">${settings?.shop_name || 'LMUC POS'}</div>
     ${(settings?.address || settings?.phone) ? `<div class="shop-meta">${settings.address ? settings.address + '<br>' : ''}${settings.phone || ''}</div>` : ''}
     <hr class="divider">
-    <div class="row"><span>Invoice</span><span>${invoiceNo(item)}</span></div>
-    <div class="row"><span>Date</span><span>${fmtDateTime(item.created_at)}</span></div>
-    <div class="row"><span>Cashier</span><span>${user?.name || '—'}</span></div>
-    <hr class="divider">
+    <div class="row"><span class="label">Invoice</span><span class="value">${invoiceNo(item)}</span></div>
+    <div class="row"><span class="label">Date</span><span class="value">${fmtDateTime(item.created_at)}</span></div>
+    <div class="row"><span class="label">Cashier</span><span class="value">${user?.name || '—'}</span></div>
+    <div class="col-header"><span>RETAIL<br>PRICE</span><span>OUR<br>PRICE</span><span>DISC</span><span>QTY</span><span>TOTAL</span></div>
     ${rows}
     <hr class="divider">
-    <div class="row"><span>Subtotal</span><span>${fmt(p.subtotal)}</span></div>
-    ${parseFloat(p.discount) > 0 ? `<div class="row"><span>Discount</span><span>- ${fmt(p.discount)}</span></div>` : ''}
-    <div class="total-row"><span>Grand Total</span><span>${currency} ${fmt(p.total)}</span></div>
+    ${parseFloat(p.discount) > 0 ? `<div class="row"><span class="label">Discount</span><span class="value">- ${fmt(p.discount)}</span></div>` : ''}
+    <div class="total-row"><span>Grand Total</span><span class="total-val">${currency} ${fmt(p.total)}</span></div>
+    ${parseFloat(p.paid) > 0 ? `<div class="paid-row"><span>Cash Paid</span><span>${fmt(p.paid)}</span></div>` : ''}
     <hr class="divider">
-    <div style="text-align:center;margin-top:10px;font-size:11px;">Offline invoice — pending sync</div>
+    <div class="footer">
+      ${settings?.receipt_footer || 'Thank you for shopping with us!'}
+      <br><span class="powered-by">Powered by lumac.lk</span>
+    </div>
   </body></html>`;
 }
 

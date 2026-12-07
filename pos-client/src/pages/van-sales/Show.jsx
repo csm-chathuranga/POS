@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 import { useParams, useNavigate } from 'react-router-dom';
 import { printVanTripSummary } from '../../lib/buildReceiptHtml';
@@ -185,8 +185,21 @@ function RefillModal({ tripId, existingItems: seedItems, onClose }) {
   const [save, { isLoading }] = useAddRefillMutation();
   const qtyRefs = useRef([]);
 
+  const { data: productsData } = useGetProductsQuery({ active: 1, limit: 500 });
+  const stockMap = useMemo(() => {
+    const m = {};
+    for (const p of productsData?.data || []) m[p.name] = parseFloat(p.stock_qty) || 0;
+    return m;
+  }, [productsData]);
+
   function setItem(i, k, v) { setItems(prev => prev.map((x, idx) => idx === i ? { ...x, [k]: v } : x)); }
   function setItemFromProduct(i, p) { setItems(prev => prev.map((x, idx) => idx === i ? { ...x, ...p } : x)); }
+
+  const overStockItems = items.filter(x => {
+    if (!x.variant_name?.trim() || !x.quantity) return false;
+    const avail = stockMap[x.variant_name];
+    return avail !== undefined && Number(x.quantity) > avail;
+  });
 
   async function handleSubmit(e) {
     e.preventDefault(); setErr('');
@@ -213,6 +226,16 @@ function RefillModal({ tripId, existingItems: seedItems, onClose }) {
         <form onSubmit={handleSubmit} className="flex flex-col flex-1 overflow-hidden">
           <div className="px-6 py-5 space-y-4 overflow-y-auto flex-1">
             {err && <p className="text-sm text-red-600 bg-red-50 border border-red-100 rounded-xl px-3 py-2">{err}</p>}
+            {overStockItems.length > 0 && (
+              <div className="bg-red-50 border border-red-200 rounded-xl px-4 py-3">
+                <p className="text-xs font-bold text-red-600 mb-1">⚠ Insufficient warehouse stock:</p>
+                {overStockItems.map(x => (
+                  <p key={x.variant_name} className="text-xs text-red-500">
+                    {x.variant_name}: requested <strong>{x.quantity}</strong>, available <strong>{stockMap[x.variant_name] ?? 0}</strong>
+                  </p>
+                ))}
+              </div>
+            )}
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Date *</label>
@@ -233,25 +256,37 @@ function RefillModal({ tripId, existingItems: seedItems, onClose }) {
                   Add Row
                 </button>
               </div>
-              <div className="grid grid-cols-[1fr_90px_130px_28px] gap-2 text-xs font-semibold text-slate-400 uppercase tracking-wide mb-2 px-1">
-                <span>Product / Variant</span><span className="text-right">Qty</span><span className="text-right">Selling Price</span><span></span>
+              <div className="grid grid-cols-[1fr_110px_120px_28px] gap-2 text-xs font-semibold text-slate-400 uppercase tracking-wide mb-2 px-1">
+                <span>Product / Variant</span><span className="text-right">Qty (Avail)</span><span className="text-right">Selling Price</span><span></span>
               </div>
               <div className="space-y-2">
-                {items.map((item, i) => (
-                  <div key={i} className="grid grid-cols-[1fr_90px_130px_28px] gap-2 items-center">
-                    <ProductPicker value={item.variant_name} onSelect={p => setItemFromProduct(i, p)}
-                      afterSelect={() => qtyRefs.current[i]?.focus()} />
-                    <input ref={el => qtyRefs.current[i] = el}
-                      type="number" value={item.quantity} onChange={e => setItem(i, 'quantity', e.target.value)}
-                      min="0" placeholder="0" className="border border-slate-200 rounded-lg px-2 py-1.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none text-right" />
-                    <input type="number" value={item.unit_price} onChange={e => setItem(i, 'unit_price', e.target.value)}
-                      min="0" step="0.01" placeholder="0.00" className="border border-slate-200 rounded-lg px-2 py-1.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none text-right" />
-                    {items.length > 1
-                      ? <button type="button" onClick={() => setItems(p => p.filter((_, idx) => idx !== i))}
-                          className="text-slate-300 hover:text-red-500 font-bold text-xl leading-none">&times;</button>
-                      : <span />}
-                  </div>
-                ))}
+                {items.map((item, i) => {
+                  const avail = item.variant_name ? stockMap[item.variant_name] : undefined;
+                  const over  = avail !== undefined && Number(item.quantity) > avail;
+                  return (
+                    <div key={i} className={`grid grid-cols-[1fr_110px_120px_28px] gap-2 items-center rounded-xl px-2 py-1 ${over ? 'bg-red-50' : ''}`}>
+                      <ProductPicker value={item.variant_name} onSelect={p => setItemFromProduct(i, p)}
+                        afterSelect={() => qtyRefs.current[i]?.focus()} />
+                      <div className="flex flex-col items-end gap-0.5">
+                        <input ref={el => qtyRefs.current[i] = el}
+                          type="number" value={item.quantity} onChange={e => setItem(i, 'quantity', e.target.value)}
+                          min="0" placeholder="0"
+                          className={`w-full border rounded-lg px-2 py-1.5 text-sm focus:ring-2 outline-none text-right ${over ? 'border-red-400 focus:ring-red-400 bg-red-50 text-red-700' : 'border-slate-200 focus:ring-blue-500'}`} />
+                        {avail !== undefined && (
+                          <span className={`text-[10px] tabular-nums font-medium ${over ? 'text-red-500' : 'text-slate-400'}`}>
+                            avail: {avail}
+                          </span>
+                        )}
+                      </div>
+                      <input type="number" value={item.unit_price} onChange={e => setItem(i, 'unit_price', e.target.value)}
+                        min="0" step="0.01" placeholder="0.00" className="border border-slate-200 rounded-lg px-2 py-1.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none text-right" />
+                      {items.length > 1
+                        ? <button type="button" onClick={() => setItems(p => p.filter((_, idx) => idx !== i))}
+                            className="text-slate-300 hover:text-red-500 font-bold text-xl leading-none">&times;</button>
+                        : <span />}
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>
