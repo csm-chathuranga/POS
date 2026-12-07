@@ -4,6 +4,8 @@ import { useCreatePurchaseMutation } from '../../features/purchases/purchasesApi
 import { useGetSuppliersQuery } from '../../features/suppliers/suppliersApi';
 import { api } from '../../app/baseApi';
 import { useLocale } from '../../contexts/LocaleContext';
+import { useTheme } from '../../contexts/ThemeContext';
+import DatePicker from '../../components/DatePicker';
 
 const searchApi = api.injectEndpoints({
   endpoints: build => ({
@@ -112,61 +114,61 @@ export default function PurchaseCreate() {
   }
 
   const set = f => e => setForm(p => ({ ...p, [f]: e.target.value }));
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
 
   return (
     <div className="p-3 sm:p-6 max-w-4xl mx-auto space-y-5">
-      <h1 className="text-xl font-bold text-slate-800">{t('pur.grn')}</h1>
+      <h1 className={`text-xl font-bold ${isDark ? 'text-white' : 'text-slate-800'}`}>{t('pur.grn')}</h1>
       {err && <p className="text-sm text-red-600 bg-red-50 rounded-lg px-4 py-2">{err}</p>}
 
       {/* Header */}
-      <div className="bg-white rounded-xl p-5 shadow-sm border border-slate-100 grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div className={`rounded-xl p-5 shadow-sm border grid grid-cols-2 md:grid-cols-4 gap-4 ${isDark ? 'bg-[#141414] border-[#2a2a2a]' : 'bg-white border-slate-100'}`}>
         <div>
-          <label className="block text-xs font-semibold text-slate-600 mb-1">{t('pur.supplier')}</label>
+          <label className={`block text-xs font-semibold mb-1 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>{t('pur.supplier')}</label>
           <select value={form.supplier_id} onChange={set('supplier_id')}
-            className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500">
+            className={`w-full rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500 ${isDark ? 'bg-[#1f1f1f] border-[#2a2a2a] text-white' : 'border-slate-200'}`}>
             <option value="">{t('pur.select_supplier')}</option>
             {suppliers.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
           </select>
         </div>
         <div>
-          <label className="block text-xs font-semibold text-slate-600 mb-1">{t('th.date')}</label>
-          <input type="date" value={form.purchase_date} onChange={set('purchase_date')}
-            className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+          <label className={`block text-xs font-semibold mb-1 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>{t('th.date')}</label>
+          <DatePicker value={form.purchase_date} onChange={v => setForm(p => ({ ...p, purchase_date: v }))} isDark={isDark} />
         </div>
         <div>
-          <label className="block text-xs font-semibold text-slate-600 mb-1">{t('th.status')}</label>
+          <label className={`block text-xs font-semibold mb-1 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>{t('th.status')}</label>
           <select value={form.status} onChange={set('status')}
-            className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500">
+            className={`w-full rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500 ${isDark ? 'bg-[#1f1f1f] border-[#2a2a2a] text-white' : 'border-slate-200'}`}>
             <option value="received">Received</option>
             <option value="pending">{t('lbl.pending')}</option>
             <option value="partial">Partial</option>
           </select>
         </div>
         <div>
-          <label className="block text-xs font-semibold text-slate-600 mb-1">{t('th.paid')}</label>
+          <label className={`block text-xs font-semibold mb-1 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>{t('th.paid')}</label>
           <input type="number" min="0" step="0.01" value={form.paid} onChange={set('paid')} placeholder="0.00"
-            className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+            className={`w-full rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500 ${isDark ? 'bg-[#1f1f1f] border-[#2a2a2a] text-white' : 'border-slate-200'}`} />
         </div>
         <div>
-          <label className="block text-xs font-semibold text-slate-600 mb-1">{t('pur.due_date')}</label>
-          <input type="date" value={form.due_date} onChange={set('due_date')}
-            className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+          <label className={`block text-xs font-semibold mb-1 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>{t('pur.due_date')}</label>
+          <DatePicker value={form.due_date} onChange={v => setForm(p => ({ ...p, due_date: v }))} isDark={isDark} />
         </div>
         <div className="col-span-2 md:col-span-4">
-          <label className="block text-xs font-semibold text-slate-600 mb-1">{t('lbl.note')}</label>
+          <label className={`block text-xs font-semibold mb-1 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>{t('lbl.note')}</label>
           <input value={form.note} onChange={set('note')} placeholder={t('pur.optional_note')}
-            className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+            className={`w-full rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500 ${isDark ? 'bg-[#1f1f1f] border-[#2a2a2a] text-white placeholder-slate-600' : 'border-slate-200'}`} />
         </div>
       </div>
 
       {/* Product search */}
-      <div className="bg-white rounded-xl p-5 shadow-sm border border-slate-100 space-y-3">
-        <h2 className="text-sm font-bold text-slate-700">{t('pur.items_title')}</h2>
+      <div className={`rounded-xl p-5 shadow-sm border space-y-3 ${isDark ? 'bg-[#141414] border-[#2a2a2a]' : 'bg-white border-slate-100'}`}>
+        <h2 className={`text-sm font-bold ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>{t('pur.items_title')}</h2>
         <div className="relative">
           <input ref={searchRef} value={search}
             onChange={e => { setSearch(e.target.value); doSearch(e.target.value); }}
             placeholder={t('pos.search_product')}
-            className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-500"
+            className={`w-full rounded-lg border px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-500 ${isDark ? 'bg-[#1f1f1f] border-[#2a2a2a] text-white placeholder-slate-600' : 'border-slate-200'}`}
             onKeyDown={e => {
               if (!results.length) return;
               if (e.key === 'ArrowDown') { e.preventDefault(); setActiveIdx(i => Math.min(i + 1, results.length - 1)); }
@@ -175,11 +177,11 @@ export default function PurchaseCreate() {
               else if (e.key === 'Escape') { setResults([]); setActiveIdx(-1); }
             }} />
           {results.length > 0 && (
-            <div className="absolute z-20 left-0 right-0 mt-1 bg-white rounded-xl shadow-lg border border-slate-200 max-h-60 overflow-y-auto">
+            <div className={`absolute z-20 left-0 right-0 mt-1 rounded-xl shadow-lg border max-h-60 overflow-y-auto ${isDark ? 'bg-[#141414] border-[#2a2a2a]' : 'bg-white border-slate-200'}`}>
               {results.map((p, idx) => (
                 <button key={p.id} type="button" onClick={() => addProduct(p)}
-                  className={`w-full text-left px-4 py-2.5 border-b border-slate-100 last:border-0 ${idx === activeIdx ? 'bg-blue-50' : 'hover:bg-blue-50'}`}>
-                  <p className="font-medium text-slate-800 text-sm">{p.name}</p>
+                  className={`w-full text-left px-4 py-2.5 border-b last:border-0 ${isDark ? 'border-[#2a2a2a] hover:bg-[#1f1f1f]' : 'border-slate-100 hover:bg-blue-50'} ${idx === activeIdx ? (isDark ? 'bg-[#1f1f1f]' : 'bg-blue-50') : ''}`}>
+                  <p className={`font-medium text-sm ${isDark ? 'text-slate-200' : 'text-slate-800'}`}>{p.name}</p>
                   <p className="text-xs text-slate-400">Cost: Rs.{parseFloat(p.cost_price).toFixed(2)} | Stock: {p.stock_qty}</p>
                 </button>
               ))}
@@ -191,7 +193,7 @@ export default function PurchaseCreate() {
         {items.length > 0 && (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="text-xs text-slate-500 uppercase tracking-wider">
+              <thead className={`text-xs uppercase tracking-wider ${isDark ? 'text-slate-500' : 'text-slate-500'}`}>
                 <tr>
                   <th className="text-left py-2 px-2 font-semibold">{t('th.product')}</th>
                   <th className="text-right py-2 px-2 font-semibold w-24">{t('th.qty')}</th>
@@ -202,17 +204,17 @@ export default function PurchaseCreate() {
                   <th className="w-8"></th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className={`divide-y ${isDark ? 'divide-[#2a2a2a]' : 'divide-slate-100'}`}>
                 {items.map((item, i) => (
                   <tr key={i}>
-                    <td className="py-2 pr-3 font-medium text-slate-800">{item.product_name}</td>
+                    <td className={`py-2 pr-3 font-medium ${isDark ? 'text-slate-200' : 'text-slate-800'}`}>{item.product_name}</td>
                     <td className="py-2 pr-2">
                       <input type="number" min="0.001" step="0.001" value={item.qty}
                         ref={el => { if (el) qtyRefs.current[item.product_id] = el; }}
                         onChange={e => updateItem(i, 'qty', e.target.value)}
                         onFocus={e => e.target.select()}
                         onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); searchRef.current?.focus(); } }}
-                        className="w-full rounded border border-slate-200 px-2 py-1 text-sm text-right outline-none focus:ring-1 focus:ring-blue-500" />
+                        className={`w-full rounded border px-2 py-1 text-sm text-right outline-none focus:ring-1 focus:ring-blue-500 ${isDark ? 'bg-[#1f1f1f] border-[#2a2a2a] text-white' : 'border-slate-200'}`} />
                     </td>
                     <td className="py-2 pr-2">
                       <input type="number" min="0" step="0.001" value={item.free_qty}
@@ -224,15 +226,15 @@ export default function PurchaseCreate() {
                       <input type="number" min="0" step="0.01" value={item.cost_price}
                         onChange={e => updateItem(i, 'cost_price', e.target.value)}
                         onFocus={e => e.target.select()}
-                        className="w-full rounded border border-slate-200 px-2 py-1 text-sm text-right outline-none focus:ring-1 focus:ring-blue-500" />
+                        className={`w-full rounded border px-2 py-1 text-sm text-right outline-none focus:ring-1 focus:ring-blue-500 ${isDark ? 'bg-[#1f1f1f] border-[#2a2a2a] text-white' : 'border-slate-200'}`} />
                     </td>
                     <td className="py-2 pr-2">
                       <input type="number" min="0" step="0.01" value={item.selling_price}
                         onChange={e => updateItem(i, 'selling_price', e.target.value)}
                         onFocus={e => e.target.select()}
-                        className="w-full rounded border border-slate-200 px-2 py-1 text-sm text-right outline-none focus:ring-1 focus:ring-blue-500" />
+                        className={`w-full rounded border px-2 py-1 text-sm text-right outline-none focus:ring-1 focus:ring-blue-500 ${isDark ? 'bg-[#1f1f1f] border-[#2a2a2a] text-white' : 'border-slate-200'}`} />
                     </td>
-                    <td className="py-2 text-right font-semibold text-slate-700 pr-2">
+                    <td className={`py-2 text-right font-semibold pr-2 ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
                       {fmt((parseFloat(item.cost_price) || 0) * (parseFloat(item.qty) || 0))}
                     </td>
                     <td className="py-2">
@@ -245,9 +247,9 @@ export default function PurchaseCreate() {
                 ))}
               </tbody>
               <tfoot>
-                <tr className="border-t-2 border-slate-200">
-                  <td colSpan={5} className="pt-3 text-right text-sm text-slate-500 pr-2">{t('lbl.subtotal')}</td>
-                  <td className="pt-3 text-right text-sm font-semibold text-slate-700 pr-2">Rs. {fmt(subtotal)}</td>
+                <tr className={`border-t-2 ${isDark ? 'border-[#2a2a2a]' : 'border-slate-200'}`}>
+                  <td colSpan={5} className={`pt-3 text-right text-sm pr-2 ${isDark ? 'text-slate-500' : 'text-slate-500'}`}>{t('lbl.subtotal')}</td>
+                  <td className={`pt-3 text-right text-sm font-semibold pr-2 ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>Rs. {fmt(subtotal)}</td>
                   <td></td>
                 </tr>
                 <tr>
@@ -256,7 +258,7 @@ export default function PurchaseCreate() {
                     <input type="number" min="0" step="0.01" value={form.discount}
                       onChange={set('discount')} placeholder="0.00"
                       onFocus={e => e.target.select()}
-                      className="w-full rounded border border-slate-200 px-2 py-1 text-sm text-right outline-none focus:ring-1 focus:ring-blue-500" />
+                      className={`w-full rounded border px-2 py-1 text-sm text-right outline-none focus:ring-1 focus:ring-blue-500 ${isDark ? 'bg-[#1f1f1f] border-[#2a2a2a] text-white' : 'border-slate-200'}`} />
                   </td>
                   <td></td>
                 </tr>
@@ -385,7 +387,7 @@ export default function PurchaseCreate() {
 
       <div className="flex justify-end gap-3">
         <button type="button" onClick={() => navigate('/purchases')}
-          className="px-5 py-2 rounded-lg border border-slate-200 text-sm font-medium text-slate-600 hover:bg-slate-50 transition-colors">
+          className={`px-5 py-2 rounded-lg border text-sm font-medium transition-colors ${isDark ? 'border-[#2a2a2a] text-slate-400 hover:bg-[#1f1f1f]' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}`}>
           {t('btn.cancel')}
         </button>
         <button type="button" disabled={isLoading || !items.length} onClick={handleSubmit}

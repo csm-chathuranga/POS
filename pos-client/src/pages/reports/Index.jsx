@@ -1,6 +1,8 @@
 ﻿import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useLocale } from '../../contexts/LocaleContext';
+import { useTheme } from '../../contexts/ThemeContext';
+import DatePicker from '../../components/DatePicker';
 import {
   useGetReportTodayQuery,
   useGetReportDayEndQuery,
@@ -39,31 +41,35 @@ function Spin() {
 }
 
 function SummaryCard({ label, value, sub, color }) {
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   return (
-    <div className="bg-white rounded-xl border border-slate-100 shadow-sm px-4 py-3">
-      <p className="text-xs font-semibold uppercase tracking-wide text-slate-400 mb-1">{label}</p>
-      <p className={`text-xl font-bold ${color || 'text-slate-800'}`}>{value}</p>
-      {sub && <p className="text-xs text-slate-400 mt-0.5">{sub}</p>}
+    <div className={`rounded-xl border shadow-sm px-4 py-3 ${isDark ? 'bg-[#141414] border-[#2a2a2a]' : 'bg-white border-slate-100'}`}>
+      <p className={`text-xs font-semibold uppercase tracking-wide mb-1 ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>{label}</p>
+      <p className={`text-xl font-bold ${color || (isDark ? 'text-white' : 'text-slate-800')}`}>{value}</p>
+      {sub && <p className={`text-xs mt-0.5 ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>{sub}</p>}
     </div>
   );
 }
 
 function DateRange({ from, to, onFrom, onTo }) {
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   return (
     <div className="flex items-center gap-2 flex-wrap">
-      <input type="date" value={from} onChange={e => onFrom(e.target.value)}
-        className="px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
-      <span className="text-slate-400 text-sm">to</span>
-      <input type="date" value={to} onChange={e => onTo(e.target.value)}
-        className="px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+      <DatePicker value={from} onChange={onFrom} isDark={isDark} />
+      <span className={`text-sm ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>to</span>
+      <DatePicker value={to} onChange={onTo} isDark={isDark} />
     </div>
   );
 }
 
 function TableWrap({ title, children, footer }) {
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   return (
-    <div className="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden">
-      {title && <div className="px-4 py-3 border-b border-slate-100 font-semibold text-sm text-slate-700">{title}</div>}
+    <div className={`rounded-xl border shadow-sm overflow-hidden ${isDark ? 'bg-[#141414] border-[#2a2a2a]' : 'bg-white border-slate-100'}`}>
+      {title && <div className={`px-4 py-3 border-b font-semibold text-sm ${isDark ? 'border-[#2a2a2a] text-slate-300' : 'border-slate-100 text-slate-700'}`}>{title}</div>}
       <div className="overflow-x-auto">{children}</div>
       {footer}
     </div>
@@ -77,6 +83,8 @@ function Th({ children, right }) {
 // ─── Tab: Today's Sales ────────────────────────────────────────────────────────
 function SalesToday() {
   const { t, locale } = useLocale();
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   const [date, setDate] = useState(todayStr());
   const [printing, setPrinting] = useState(false);
   const { data, isLoading } = useGetReportDayEndQuery(date);
@@ -238,8 +246,7 @@ function SalesToday() {
     <div className="space-y-4">
       {/* Date picker + Print */}
       <div className="flex items-center gap-3 flex-wrap">
-        <input type="date" value={date} max={todayStr()} onChange={e => setDate(e.target.value)}
-          className="px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        <DatePicker value={date} onChange={v => setDate(v)} isDark={isDark} />
         {!isToday && (
           <button onClick={() => setDate(todayStr())}
             className="px-3 py-1.5 text-xs font-semibold text-blue-600 bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors">
@@ -279,34 +286,34 @@ function SalesToday() {
 
           <TableWrap title={t('rep.by_method')}>
             <table className="w-full text-sm">
-              <thead className="bg-slate-50 text-xs text-slate-500 uppercase tracking-wider">
+              <thead className={`text-xs uppercase tracking-wider ${isDark ? 'bg-[#1a1a1a] text-slate-500' : 'bg-slate-50 text-slate-500'}`}>
                 <tr><Th>{t('th.method')}</Th><Th right>{t('th.sales_count')}</Th><Th right>{t('th.amount')}</Th></tr>
               </thead>
-              <tbody className="divide-y divide-slate-50">
+              <tbody className={`divide-y ${isDark ? 'divide-[#1f1f1f]' : 'divide-slate-50'}`}>
                 {byPayment.map(r => (
-                  <tr key={r.method} className="hover:bg-slate-50">
-                    <td className="px-4 py-2.5 capitalize font-medium text-slate-700">{methodLabel(r.method, locale)}</td>
-                    <td className="px-4 py-2.5 text-right text-slate-500">{r.count}</td>
-                    <td className="px-4 py-2.5 text-right font-semibold text-slate-800">{fmt(r.total)}</td>
+                  <tr key={r.method} className={isDark ? 'hover:bg-[#1a1a1a]' : 'hover:bg-slate-50'}>
+                    <td className={`px-4 py-2.5 capitalize font-medium ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>{methodLabel(r.method, locale)}</td>
+                    <td className={`px-4 py-2.5 text-right ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>{r.count}</td>
+                    <td className={`px-4 py-2.5 text-right font-semibold ${isDark ? 'text-white' : 'text-slate-800'}`}>{fmt(r.total)}</td>
                   </tr>
                 ))}
-                {!byPayment.length && <tr><td colSpan={3} className="px-4 py-8 text-center text-slate-400">{t('rep.no_sales')}</td></tr>}
+                {!byPayment.length && <tr><td colSpan={3} className={`px-4 py-8 text-center ${isDark ? 'text-slate-600' : 'text-slate-400'}`}>{t('rep.no_sales')}</td></tr>}
               </tbody>
             </table>
           </TableWrap>
 
           <TableWrap title={`${t('nav.sales')} (${sales.length})`}>
             <table className="w-full text-sm">
-              <thead className="bg-slate-50 text-xs text-slate-500 uppercase tracking-wider">
+              <thead className={`text-xs uppercase tracking-wider ${isDark ? 'bg-[#1a1a1a] text-slate-500' : 'bg-slate-50 text-slate-500'}`}>
                 <tr><Th>{t('th.invoice')}</Th><Th>{t('th.cashier')}</Th><Th right>{t('th.total')}</Th><Th right>{t('th.cost')}</Th><Th right>{t('th.paid')}</Th><Th right>{t('th.balance')}</Th><Th right>{t('th.profit')}</Th></tr>
               </thead>
-              <tbody className="divide-y divide-slate-50">
+              <tbody className={`divide-y ${isDark ? 'divide-[#1f1f1f]' : 'divide-slate-50'}`}>
                 {sales.map(s => {
                   const profit = parseFloat(s.total) - parseFloat(s.cost || 0);
                   return (
-                    <tr key={s.id} className="hover:bg-slate-50">
-                      <td className="px-4 py-2.5 font-mono text-blue-600">{s.invoice_no}</td>
-                      <td className="px-4 py-2.5 text-slate-500">{s.user_name}</td>
+                    <tr key={s.id} className={isDark ? 'hover:bg-[#1a1a1a]' : 'hover:bg-slate-50'}>
+                      <td className="px-4 py-2.5 font-mono text-blue-500">{s.invoice_no}</td>
+                      <td className={`px-4 py-2.5 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>{s.user_name}</td>
                       <td className="px-4 py-2.5 text-right">{fmt(s.total)}</td>
                       <td className="px-4 py-2.5 text-right text-red-500">{fmt(s.cost)}</td>
                       <td className="px-4 py-2.5 text-right">{fmt(s.paid)}</td>
@@ -315,7 +322,7 @@ function SalesToday() {
                     </tr>
                   );
                 })}
-                {!sales.length && <tr><td colSpan={7} className="px-4 py-8 text-center text-slate-400">{t('rep.no_sales')}</td></tr>}
+                {!sales.length && <tr><td colSpan={7} className={`px-4 py-8 text-center ${isDark ? 'text-slate-600' : 'text-slate-400'}`}>{t('rep.no_sales')}</td></tr>}
               </tbody>
             </table>
           </TableWrap>
@@ -328,13 +335,14 @@ function SalesToday() {
 // ─── Tab: Day End ──────────────────────────────────────────────────────────────
 function DayEnd() {
   const { t, locale } = useLocale();
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   const [date, setDate] = useState(todayStr());
   const { data, isLoading } = useGetReportDayEndQuery(date);
   const { summary = {}, byPayment = [], sales = [] } = data || {};
   return (
     <div className="space-y-4">
-      <input type="date" value={date} onChange={e => setDate(e.target.value)}
-        className="px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+      <DatePicker value={date} onChange={v => setDate(v)} isDark={isDark} />
 
       {isLoading ? <Spin /> : (
         <>
@@ -348,34 +356,34 @@ function DayEnd() {
 
           <TableWrap title={t('rep.by_method')}>
             <table className="w-full text-sm">
-              <thead className="bg-slate-50 text-xs text-slate-500 uppercase tracking-wider">
+              <thead className={`text-xs uppercase tracking-wider ${isDark ? 'bg-[#1a1a1a] text-slate-500' : 'bg-slate-50 text-slate-500'}`}>
                 <tr><Th>{t('th.method')}</Th><Th right>{t('th.sales_count')}</Th><Th right>{t('th.amount')}</Th></tr>
               </thead>
-              <tbody className="divide-y divide-slate-50">
+              <tbody className={`divide-y ${isDark ? 'divide-[#1f1f1f]' : 'divide-slate-50'}`}>
                 {byPayment.map(r => (
-                  <tr key={r.method} className="hover:bg-slate-50">
-                    <td className="px-4 py-2.5 capitalize font-medium">{methodLabel(r.method, locale)}</td>
+                  <tr key={r.method} className={isDark ? 'hover:bg-[#1a1a1a]' : 'hover:bg-slate-50'}>
+                    <td className={`px-4 py-2.5 capitalize font-medium ${isDark ? 'text-slate-300' : ''}`}>{methodLabel(r.method, locale)}</td>
                     <td className="px-4 py-2.5 text-right">{r.count}</td>
                     <td className="px-4 py-2.5 text-right font-semibold">{fmt(r.total)}</td>
                   </tr>
                 ))}
-                {!byPayment.length && <tr><td colSpan={3} className="px-4 py-6 text-center text-slate-400">{t('rep.no_sales')}</td></tr>}
+                {!byPayment.length && <tr><td colSpan={3} className={`px-4 py-6 text-center ${isDark ? 'text-slate-600' : 'text-slate-400'}`}>{t('rep.no_sales')}</td></tr>}
               </tbody>
             </table>
           </TableWrap>
 
           <TableWrap title={`${t('nav.sales')} (${sales.length})`}>
             <table className="w-full text-sm">
-              <thead className="bg-slate-50 text-xs text-slate-500 uppercase tracking-wider">
+              <thead className={`text-xs uppercase tracking-wider ${isDark ? 'bg-[#1a1a1a] text-slate-500' : 'bg-slate-50 text-slate-500'}`}>
                 <tr><Th>{t('th.invoice')}</Th><Th>{t('th.cashier')}</Th><Th right>{t('th.total')}</Th><Th right>{t('th.cost')}</Th><Th right>{t('th.paid')}</Th><Th right>{t('th.balance')}</Th><Th right>{t('th.profit')}</Th></tr>
               </thead>
-              <tbody className="divide-y divide-slate-50">
+              <tbody className={`divide-y ${isDark ? 'divide-[#1f1f1f]' : 'divide-slate-50'}`}>
                 {sales.map(s => {
                   const profit = parseFloat(s.total) - parseFloat(s.cost || 0);
                   return (
-                    <tr key={s.id} className="hover:bg-slate-50">
-                      <td className="px-4 py-2.5 font-mono text-blue-600">{s.invoice_no}</td>
-                      <td className="px-4 py-2.5 text-slate-500">{s.user_name}</td>
+                    <tr key={s.id} className={isDark ? 'hover:bg-[#1a1a1a]' : 'hover:bg-slate-50'}>
+                      <td className="px-4 py-2.5 font-mono text-blue-500">{s.invoice_no}</td>
+                      <td className={`px-4 py-2.5 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>{s.user_name}</td>
                       <td className="px-4 py-2.5 text-right">{fmt(s.total)}</td>
                       <td className="px-4 py-2.5 text-right text-red-500">{fmt(s.cost)}</td>
                       <td className="px-4 py-2.5 text-right">{fmt(s.paid)}</td>
@@ -384,7 +392,7 @@ function DayEnd() {
                     </tr>
                   );
                 })}
-                {!sales.length && <tr><td colSpan={7} className="px-4 py-8 text-center text-slate-400">{t('rep.no_sales')}</td></tr>}
+                {!sales.length && <tr><td colSpan={7} className={`px-4 py-8 text-center ${isDark ? 'text-slate-600' : 'text-slate-400'}`}>{t('rep.no_sales')}</td></tr>}
               </tbody>
             </table>
           </TableWrap>
@@ -397,6 +405,8 @@ function DayEnd() {
 // ─── Tab: Monthly Summary ──────────────────────────────────────────────────────
 function Monthly() {
   const { t } = useLocale();
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   const [month, setMonth] = useState(monthStr());
   const { data, isLoading } = useGetReportMonthlyQuery(month);
   const { byDay = [], summary = {} } = data || {};
@@ -404,7 +414,7 @@ function Monthly() {
   return (
     <div className="space-y-4">
       <input type="month" value={month} onChange={e => setMonth(e.target.value)}
-        className="px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        className={`px-3 py-2 text-sm border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 ${isDark ? 'bg-[#1f1f1f] border-[#2a2a2a] text-white' : 'border-slate-200 text-slate-700'}`} />
 
       {isLoading ? <Spin /> : (
         <>
@@ -416,27 +426,27 @@ function Monthly() {
 
           <TableWrap title={t('rep.monthly')}>
             <table className="w-full text-sm">
-              <thead className="bg-slate-50 text-xs text-slate-500 uppercase tracking-wider">
+              <thead className={`text-xs uppercase tracking-wider ${isDark ? 'bg-[#1a1a1a] text-slate-500' : 'bg-slate-50 text-slate-500'}`}>
                 <tr><Th>{t('th.date')}</Th><Th right>{t('th.sales_count')}</Th><Th right>{t('lbl.discount')}</Th><Th right>{t('th.revenue')}</Th></tr>
               </thead>
-              <tbody className="divide-y divide-slate-50">
+              <tbody className={`divide-y ${isDark ? 'divide-[#1f1f1f]' : 'divide-slate-50'}`}>
                 {byDay.map(r => (
-                  <tr key={r.date} className="hover:bg-slate-50">
-                    <td className="px-4 py-2.5">{fmtDate(r.date)}</td>
-                    <td className="px-4 py-2.5 text-right text-slate-500">{r.count}</td>
+                  <tr key={r.date} className={isDark ? 'hover:bg-[#1a1a1a]' : 'hover:bg-slate-50'}>
+                    <td className={`px-4 py-2.5 ${isDark ? 'text-slate-300' : ''}`}>{fmtDate(r.date)}</td>
+                    <td className={`px-4 py-2.5 text-right ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>{r.count}</td>
                     <td className="px-4 py-2.5 text-right text-orange-500">{parseFloat(r.discount) > 0 ? fmt(r.discount) : '—'}</td>
-                    <td className="px-4 py-2.5 text-right font-semibold">{fmt(r.total)}</td>
+                    <td className={`px-4 py-2.5 text-right font-semibold ${isDark ? 'text-white' : ''}`}>{fmt(r.total)}</td>
                   </tr>
                 ))}
-                {!byDay.length && <tr><td colSpan={4} className="px-4 py-8 text-center text-slate-400">{t('rep.no_sales')}</td></tr>}
+                {!byDay.length && <tr><td colSpan={4} className={`px-4 py-8 text-center ${isDark ? 'text-slate-600' : 'text-slate-400'}`}>{t('rep.no_sales')}</td></tr>}
               </tbody>
               {byDay.length > 0 && (
-                <tfoot className="bg-slate-50 border-t border-slate-200 text-sm font-semibold">
+                <tfoot className={`border-t text-sm font-semibold ${isDark ? 'bg-[#1a1a1a] border-[#2a2a2a]' : 'bg-slate-50 border-slate-200'}`}>
                   <tr>
-                    <td className="px-4 py-2.5 text-slate-600">{t('lbl.total')}</td>
-                    <td className="px-4 py-2.5 text-right text-slate-600">{byDay.reduce((a, r) => a + Number(r.count), 0)}</td>
+                    <td className={`px-4 py-2.5 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>{t('lbl.total')}</td>
+                    <td className={`px-4 py-2.5 text-right ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>{byDay.reduce((a, r) => a + Number(r.count), 0)}</td>
                     <td className="px-4 py-2.5 text-right text-orange-500">{fmt(byDay.reduce((a, r) => a + parseFloat(r.discount || 0), 0))}</td>
-                    <td className="px-4 py-2.5 text-right text-green-700">{fmt(summary.total_revenue)}</td>
+                    <td className="px-4 py-2.5 text-right text-green-600">{fmt(summary.total_revenue)}</td>
                   </tr>
                 </tfoot>
               )}
@@ -451,6 +461,8 @@ function Monthly() {
 // ─── Tab: Revenue ──────────────────────────────────────────────────────────────
 function Revenue() {
   const { t, locale } = useLocale();
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   const [from, setFrom] = useState(monthStart());
   const [to, setTo]     = useState(todayStr());
   const { data, isLoading } = useGetReportRevenueQuery({ from, to });
@@ -468,21 +480,21 @@ function Revenue() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             <SummaryCard label={t('rep.total_revenue')} value={fmt(totRevenue)} color="text-green-600" />
             <SummaryCard label={t('th.cost')}           value={fmt(totCost)} color="text-red-500" />
-            <SummaryCard label={t('th.profit')}         value={fmt(totProfit)} color="text-blue-600" />
+            <SummaryCard label={t('th.profit')}         value={fmt(totProfit)} color="text-blue-500" />
             <SummaryCard label="Margin"                  value={margin} />
           </div>
 
           {byPayment.length > 0 && (
             <TableWrap title={t('rep.by_method')}>
               <table className="w-full text-sm">
-                <thead className="bg-slate-50 text-xs text-slate-500 uppercase tracking-wider">
+                <thead className={`text-xs uppercase tracking-wider ${isDark ? 'bg-[#1a1a1a] text-slate-500' : 'bg-slate-50 text-slate-500'}`}>
                   <tr><Th>{t('th.method')}</Th><Th right>{t('th.amount')}</Th></tr>
                 </thead>
-                <tbody className="divide-y divide-slate-50">
+                <tbody className={`divide-y ${isDark ? 'divide-[#1f1f1f]' : 'divide-slate-50'}`}>
                   {byPayment.map(r => (
-                    <tr key={r.method} className="hover:bg-slate-50">
-                      <td className="px-4 py-2.5 capitalize font-medium">{methodLabel(r.method, locale)}</td>
-                      <td className="px-4 py-2.5 text-right font-semibold">{fmt(r.total)}</td>
+                    <tr key={r.method} className={isDark ? 'hover:bg-[#1a1a1a]' : 'hover:bg-slate-50'}>
+                      <td className={`px-4 py-2.5 capitalize font-medium ${isDark ? 'text-slate-300' : ''}`}>{methodLabel(r.method, locale)}</td>
+                      <td className={`px-4 py-2.5 text-right font-semibold ${isDark ? 'text-white' : ''}`}>{fmt(r.total)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -492,29 +504,29 @@ function Revenue() {
 
           <TableWrap title={t('rep.revenue')}>
             <table className="w-full text-sm">
-              <thead className="bg-slate-50 text-xs text-slate-500 uppercase tracking-wider">
+              <thead className={`text-xs uppercase tracking-wider ${isDark ? 'bg-[#1a1a1a] text-slate-500' : 'bg-slate-50 text-slate-500'}`}>
                 <tr><Th>{t('th.date')}</Th><Th right>{t('th.sales_count')}</Th><Th right>{t('th.revenue')}</Th><Th right>{t('th.cost')}</Th><Th right>{t('th.profit')}</Th></tr>
               </thead>
-              <tbody className="divide-y divide-slate-50">
+              <tbody className={`divide-y ${isDark ? 'divide-[#1f1f1f]' : 'divide-slate-50'}`}>
                 {byDay.map(r => (
-                  <tr key={r.date} className="hover:bg-slate-50">
-                    <td className="px-4 py-2.5">{fmtDate(r.date)}</td>
-                    <td className="px-4 py-2.5 text-right text-slate-500">{r.total_bills}</td>
+                  <tr key={r.date} className={isDark ? 'hover:bg-[#1a1a1a]' : 'hover:bg-slate-50'}>
+                    <td className={`px-4 py-2.5 ${isDark ? 'text-slate-300' : ''}`}>{fmtDate(r.date)}</td>
+                    <td className={`px-4 py-2.5 text-right ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>{r.total_bills}</td>
                     <td className="px-4 py-2.5 text-right">{fmt(r.net_revenue)}</td>
                     <td className="px-4 py-2.5 text-right text-red-400">{fmt(r.total_cost)}</td>
                     <td className="px-4 py-2.5 text-right font-semibold text-green-600">{fmt(r.net_profit)}</td>
                   </tr>
                 ))}
-                {!byDay.length && <tr><td colSpan={5} className="px-4 py-8 text-center text-slate-400">{t('lbl.no_data')}</td></tr>}
+                {!byDay.length && <tr><td colSpan={5} className={`px-4 py-8 text-center ${isDark ? 'text-slate-600' : 'text-slate-400'}`}>{t('lbl.no_data')}</td></tr>}
               </tbody>
               {byDay.length > 0 && (
-                <tfoot className="bg-slate-50 border-t border-slate-200 text-sm font-semibold">
+                <tfoot className={`border-t text-sm font-semibold ${isDark ? 'bg-[#1a1a1a] border-[#2a2a2a]' : 'bg-slate-50 border-slate-200'}`}>
                   <tr>
-                    <td className="px-4 py-2.5 text-slate-600">{t('lbl.total')}</td>
-                    <td className="px-4 py-2.5 text-right text-slate-600">{byDay.reduce((a, r) => a + Number(r.total_bills), 0)}</td>
+                    <td className={`px-4 py-2.5 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>{t('lbl.total')}</td>
+                    <td className={`px-4 py-2.5 text-right ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>{byDay.reduce((a, r) => a + Number(r.total_bills), 0)}</td>
                     <td className="px-4 py-2.5 text-right">{fmt(totRevenue)}</td>
                     <td className="px-4 py-2.5 text-right text-red-400">{fmt(totCost)}</td>
-                    <td className="px-4 py-2.5 text-right text-green-700">{fmt(totProfit)}</td>
+                    <td className="px-4 py-2.5 text-right text-green-600">{fmt(totProfit)}</td>
                   </tr>
                 </tfoot>
               )}
@@ -529,6 +541,8 @@ function Revenue() {
 // ─── Tab: Profit ───────────────────────────────────────────────────────────────
 function Profit() {
   const { t } = useLocale();
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   const [from, setFrom] = useState(monthStart());
   const [to, setTo]     = useState(todayStr());
   const { data, isLoading } = useGetReportProfitQuery({ from, to });
@@ -545,29 +559,29 @@ function Profit() {
             <SummaryCard label={t('rep.total_sales')}   value={summary.total_bills ?? 0} />
             <SummaryCard label={t('rep.total_revenue')} value={fmt(summary.net_revenue)} color="text-green-600" />
             <SummaryCard label={t('th.cost')}           value={fmt(summary.total_cost)} color="text-red-500" />
-            <SummaryCard label={t('th.profit')}         value={fmt(summary.net_profit)} color="text-blue-600" sub={`Margin: ${marginPct}`} />
+            <SummaryCard label={t('th.profit')}         value={fmt(summary.net_profit)} color="text-blue-500" sub={`Margin: ${marginPct}`} />
           </div>
 
           <TableWrap title={t('rep.profit')}>
             <table className="w-full text-sm">
-              <thead className="bg-slate-50 text-xs text-slate-500 uppercase tracking-wider">
+              <thead className={`text-xs uppercase tracking-wider ${isDark ? 'bg-[#1a1a1a] text-slate-500' : 'bg-slate-50 text-slate-500'}`}>
                 <tr><Th>{t('th.product')}</Th><Th right>{t('th.qty')}</Th><Th right>{t('th.revenue')}</Th><Th right>{t('th.cost')}</Th><Th right>{t('th.profit')}</Th><Th right>එකක ලාභය</Th></tr>
               </thead>
-              <tbody className="divide-y divide-slate-50">
+              <tbody className={`divide-y ${isDark ? 'divide-[#1f1f1f]' : 'divide-slate-50'}`}>
                 {items.map((item, i) => {
                   const perUnit = parseFloat(item.total_qty) > 0 ? parseFloat(item.gross_profit) / parseFloat(item.total_qty) : 0;
                   return (
-                  <tr key={i} className="hover:bg-slate-50">
-                    <td className="px-4 py-2.5 font-medium text-slate-800">{item.product_name}</td>
-                    <td className="px-4 py-2.5 text-right text-slate-500">{fmtQty(item.total_qty)}</td>
+                  <tr key={i} className={isDark ? 'hover:bg-[#1a1a1a]' : 'hover:bg-slate-50'}>
+                    <td className={`px-4 py-2.5 font-medium ${isDark ? 'text-slate-300' : 'text-slate-800'}`}>{item.product_name}</td>
+                    <td className={`px-4 py-2.5 text-right ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>{fmtQty(item.total_qty)}</td>
                     <td className="px-4 py-2.5 text-right">{fmt(item.net_revenue)}</td>
                     <td className="px-4 py-2.5 text-right text-red-400">{fmt(item.total_cost)}</td>
                     <td className="px-4 py-2.5 text-right font-semibold text-green-600">{fmt(item.gross_profit)}</td>
-                    <td className="px-4 py-2.5 text-right text-blue-600">{fmt(perUnit)}</td>
+                    <td className="px-4 py-2.5 text-right text-blue-500">{fmt(perUnit)}</td>
                   </tr>
                   );
                 })}
-                {!items.length && <tr><td colSpan={6} className="px-4 py-8 text-center text-slate-400">{t('lbl.no_data')}</td></tr>}
+                {!items.length && <tr><td colSpan={6} className={`px-4 py-8 text-center ${isDark ? 'text-slate-600' : 'text-slate-400'}`}>{t('lbl.no_data')}</td></tr>}
               </tbody>
             </table>
           </TableWrap>
@@ -580,30 +594,32 @@ function Profit() {
 // ─── Tab: Top Products ─────────────────────────────────────────────────────────
 function TopProducts() {
   const { t } = useLocale();
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   const { data, isLoading } = useGetReportTopProductsQuery();
   if (isLoading) return <Spin />;
   const { topProducts = [], from, to } = data || {};
   return (
     <div className="space-y-4">
-      <p className="text-sm text-slate-500">
+      <p className={`text-sm ${isDark ? 'text-slate-500' : 'text-slate-500'}`}>
         {fmtDate(from)} — {fmtDate(to)}
       </p>
       <TableWrap>
         <table className="w-full text-sm">
-          <thead className="bg-slate-50 text-xs text-slate-500 uppercase tracking-wider">
+          <thead className={`text-xs uppercase tracking-wider ${isDark ? 'bg-[#1a1a1a] text-slate-500' : 'bg-slate-50 text-slate-500'}`}>
             <tr><Th>{t('th.rank')}</Th><Th>{t('th.product')}</Th><Th right>{t('th.qty')}</Th><Th right>{t('th.sales_count')}</Th><Th right>{t('th.revenue')}</Th></tr>
           </thead>
-          <tbody className="divide-y divide-slate-50">
+          <tbody className={`divide-y ${isDark ? 'divide-[#1f1f1f]' : 'divide-slate-50'}`}>
             {topProducts.map((p, i) => (
-              <tr key={p.product_id} className="hover:bg-slate-50">
-                <td className="px-4 py-2.5 text-slate-400 font-semibold w-10">{i + 1}</td>
-                <td className="px-4 py-2.5 font-medium text-slate-800">{p.product_name}</td>
-                <td className="px-4 py-2.5 text-right font-semibold text-blue-600">{fmtQty(p.total_qty)}</td>
-                <td className="px-4 py-2.5 text-right text-slate-500">{p.sale_count}</td>
+              <tr key={p.product_id} className={isDark ? 'hover:bg-[#1a1a1a]' : 'hover:bg-slate-50'}>
+                <td className={`px-4 py-2.5 font-semibold w-10 ${isDark ? 'text-slate-600' : 'text-slate-400'}`}>{i + 1}</td>
+                <td className={`px-4 py-2.5 font-medium ${isDark ? 'text-slate-300' : 'text-slate-800'}`}>{p.product_name}</td>
+                <td className="px-4 py-2.5 text-right font-semibold text-blue-500">{fmtQty(p.total_qty)}</td>
+                <td className={`px-4 py-2.5 text-right ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>{p.sale_count}</td>
                 <td className="px-4 py-2.5 text-right">{fmt(p.total_revenue)}</td>
               </tr>
             ))}
-            {!topProducts.length && <tr><td colSpan={5} className="px-4 py-8 text-center text-slate-400">{t('rep.no_items')}</td></tr>}
+            {!topProducts.length && <tr><td colSpan={5} className={`px-4 py-8 text-center ${isDark ? 'text-slate-600' : 'text-slate-400'}`}>{t('rep.no_items')}</td></tr>}
           </tbody>
         </table>
       </TableWrap>
@@ -614,6 +630,8 @@ function TopProducts() {
 // ─── Tab: Low Stock ────────────────────────────────────────────────────────────
 function LowStock() {
   const { t } = useLocale();
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   const { data, isLoading } = useGetReportLowStockQuery();
   if (isLoading) return <Spin />;
   const products = data?.products || [];
@@ -669,18 +687,18 @@ function LowStock() {
       </div>
       <TableWrap>
         <table className="w-full text-sm">
-          <thead className="bg-slate-50 text-xs text-slate-500 uppercase tracking-wider">
+          <thead className={`text-xs uppercase tracking-wider ${isDark ? 'bg-[#1a1a1a] text-slate-500' : 'bg-slate-50 text-slate-500'}`}>
             <tr><Th>{t('th.product')}</Th><Th>{t('th.category')}</Th><Th right>{t('rep.current_stock')}</Th><Th right>{t('rep.alert_qty')}</Th></tr>
           </thead>
-          <tbody className="divide-y divide-slate-50">
+          <tbody className={`divide-y ${isDark ? 'divide-[#1f1f1f]' : 'divide-slate-50'}`}>
             {products.map(p => (
-              <tr key={p.id} className="hover:bg-slate-50">
-                <td className="px-4 py-2.5 font-medium text-slate-800">{p.name}</td>
-                <td className="px-4 py-2.5 text-slate-500">{p.category?.name || '—'}</td>
+              <tr key={p.id} className={isDark ? 'hover:bg-[#1a1a1a]' : 'hover:bg-slate-50'}>
+                <td className={`px-4 py-2.5 font-medium ${isDark ? 'text-slate-300' : 'text-slate-800'}`}>{p.name}</td>
+                <td className={`px-4 py-2.5 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>{p.category?.name || '—'}</td>
                 <td className={`px-4 py-2.5 text-right font-bold ${parseFloat(p.stock_qty) <= 0 ? 'text-red-600' : 'text-orange-500'}`}>
                   {fmtQty(p.stock_qty)}
                 </td>
-                <td className="px-4 py-2.5 text-right text-slate-400">{fmtQty(p.alert_qty)}</td>
+                <td className={`px-4 py-2.5 text-right ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>{fmtQty(p.alert_qty)}</td>
               </tr>
             ))}
             {!products.length && (
@@ -696,6 +714,8 @@ function LowStock() {
 // ─── Tab: Stock Summary ────────────────────────────────────────────────────────
 function StockSummary() {
   const { t } = useLocale();
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   const [search, setSearch]   = useState('');
   const [applied, setApplied] = useState('');
   const [page, setPage]       = useState(1);
@@ -732,9 +752,15 @@ function StockSummary() {
         <input value={search} onChange={e => setSearch(e.target.value)}
           disabled={!viewAll}
           placeholder={viewAll ? t('lbl.search') : '—'}
-          className={`flex-1 min-w-0 px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 ${!viewAll ? 'opacity-40 cursor-not-allowed bg-slate-50' : ''}`} />
+          className={`flex-1 min-w-0 px-3 py-2 text-sm border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+            isDark
+              ? `bg-[#1f1f1f] border-[#2a2a2a] text-white placeholder-slate-600 ${!viewAll ? 'opacity-40 cursor-not-allowed' : ''}`
+              : `border-slate-200 ${!viewAll ? 'opacity-40 cursor-not-allowed bg-slate-50' : ''}`
+          }`} />
         <button onClick={toggleViewAll}
-          className={`flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-lg border transition-colors ${viewAll ? 'bg-slate-800 text-white border-slate-800 hover:bg-slate-700' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}`}>
+          className={`flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-lg border transition-colors ${viewAll
+            ? 'bg-slate-700 text-white border-slate-600 hover:bg-slate-600'
+            : isDark ? 'bg-[#1f1f1f] text-slate-300 border-[#2a2a2a] hover:bg-[#2a2a2a]' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}`}>
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 10h16M4 14h16M4 18h16" />
           </svg>
@@ -751,45 +777,45 @@ function StockSummary() {
 
       <TableWrap footer={
         !viewAll && meta.last_page > 1 ? (
-          <div className="flex items-center justify-between px-4 py-3 border-t border-slate-100 text-sm text-slate-500">
+          <div className={`flex items-center justify-between px-4 py-3 border-t text-sm ${isDark ? 'border-[#2a2a2a] text-slate-500' : 'border-slate-100 text-slate-500'}`}>
             <span>{meta.total} {t('nav.products')}</span>
             <div className="flex gap-2">
               <button disabled={page <= 1} onClick={() => setPage(p => p - 1)}
-                className="px-3 py-1 rounded border border-slate-200 disabled:opacity-40 hover:bg-slate-50">‹</button>
+                className={`px-3 py-1 rounded border disabled:opacity-40 ${isDark ? 'border-[#2a2a2a] hover:bg-[#1a1a1a] text-slate-400' : 'border-slate-200 hover:bg-slate-50'}`}>‹</button>
               <span className="px-2 py-1">{page} / {meta.last_page}</span>
               <button disabled={page >= meta.last_page} onClick={() => setPage(p => p + 1)}
-                className="px-3 py-1 rounded border border-slate-200 disabled:opacity-40 hover:bg-slate-50">›</button>
+                className={`px-3 py-1 rounded border disabled:opacity-40 ${isDark ? 'border-[#2a2a2a] hover:bg-[#1a1a1a] text-slate-400' : 'border-slate-200 hover:bg-slate-50'}`}>›</button>
             </div>
           </div>
         ) : viewAll && products.length > 0 ? (
-          <div className="px-4 py-2.5 border-t border-slate-100 text-xs text-slate-400 text-right">
+          <div className={`px-4 py-2.5 border-t text-xs text-right ${isDark ? 'border-[#2a2a2a] text-slate-600' : 'border-slate-100 text-slate-400'}`}>
             {products.length} {t('nav.products')}
           </div>
         ) : null
       }>
         {isLoading ? <Spin /> : (
           <table className="w-full text-sm">
-            <thead className="bg-slate-50 text-xs text-slate-500 uppercase tracking-wider">
+            <thead className={`text-xs uppercase tracking-wider ${isDark ? 'bg-[#1a1a1a] text-slate-500' : 'bg-slate-50 text-slate-500'}`}>
               <tr>
                 <Th>{t('th.product')}</Th><Th>{t('th.category')}</Th>
                 <Th right>{t('th.stock')}</Th><Th right>{t('th.cost')}</Th>
                 <Th right>{t('th.sell_price')}</Th><Th right>{t('th.cost')} Value</Th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-50">
+            <tbody className={`divide-y ${isDark ? 'divide-[#1f1f1f]' : 'divide-slate-50'}`}>
               {products.map(p => (
-                <tr key={p.id} className="hover:bg-slate-50">
-                  <td className="px-4 py-2.5 font-medium text-slate-800">{p.name}</td>
-                  <td className="px-4 py-2.5 text-slate-500">{p.category?.name || '—'}</td>
-                  <td className={`px-4 py-2.5 text-right font-semibold ${parseFloat(p.stock_qty) <= parseFloat(p.alert_qty) ? 'text-orange-500' : 'text-slate-800'}`}>
+                <tr key={p.id} className={isDark ? 'hover:bg-[#1a1a1a]' : 'hover:bg-slate-50'}>
+                  <td className={`px-4 py-2.5 font-medium ${isDark ? 'text-slate-300' : 'text-slate-800'}`}>{p.name}</td>
+                  <td className={`px-4 py-2.5 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>{p.category?.name || '—'}</td>
+                  <td className={`px-4 py-2.5 text-right font-semibold ${parseFloat(p.stock_qty) <= parseFloat(p.alert_qty) ? 'text-orange-500' : isDark ? 'text-slate-300' : 'text-slate-800'}`}>
                     {fmtQty(p.stock_qty)}
                   </td>
-                  <td className="px-4 py-2.5 text-right text-slate-500">{fmt(p.cost_price)}</td>
+                  <td className={`px-4 py-2.5 text-right ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>{fmt(p.cost_price)}</td>
                   <td className="px-4 py-2.5 text-right">{fmt(p.selling_price)}</td>
-                  <td className="px-4 py-2.5 text-right font-semibold">{fmt(parseFloat(p.cost_price) * parseFloat(p.stock_qty))}</td>
+                  <td className={`px-4 py-2.5 text-right font-semibold ${isDark ? 'text-white' : ''}`}>{fmt(parseFloat(p.cost_price) * parseFloat(p.stock_qty))}</td>
                 </tr>
               ))}
-              {!products.length && <tr><td colSpan={6} className="px-4 py-8 text-center text-slate-400">{t('prod.no_products')}</td></tr>}
+              {!products.length && <tr><td colSpan={6} className={`px-4 py-8 text-center ${isDark ? 'text-slate-600' : 'text-slate-400'}`}>{t('prod.no_products')}</td></tr>}
             </tbody>
           </table>
         )}
@@ -801,6 +827,8 @@ function StockSummary() {
 // ─── Tab: Credit Customers ─────────────────────────────────────────────────────
 function CreditCustomers() {
   const { t } = useLocale();
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   const { data, isLoading } = useGetReportCreditCustomersQuery();
   if (isLoading) return <Spin />;
   const { customers = [], totalCredit = 0 } = data || {};
@@ -812,14 +840,14 @@ function CreditCustomers() {
       </div>
       <TableWrap>
         <table className="w-full text-sm">
-          <thead className="bg-slate-50 text-xs text-slate-500 uppercase tracking-wider">
+          <thead className={`text-xs uppercase tracking-wider ${isDark ? 'bg-[#1a1a1a] text-slate-500' : 'bg-slate-50 text-slate-500'}`}>
             <tr><Th>{t('th.name')}</Th><Th>{t('th.phone')}</Th><Th right>{t('th.credit')}</Th></tr>
           </thead>
-          <tbody className="divide-y divide-slate-50">
+          <tbody className={`divide-y ${isDark ? 'divide-[#1f1f1f]' : 'divide-slate-50'}`}>
             {customers.map(c => (
-              <tr key={c.id} className="hover:bg-slate-50">
-                <td className="px-4 py-2.5 font-medium text-slate-800">{c.name}</td>
-                <td className="px-4 py-2.5 text-slate-500">{c.phone || '—'}</td>
+              <tr key={c.id} className={isDark ? 'hover:bg-[#1a1a1a]' : 'hover:bg-slate-50'}>
+                <td className={`px-4 py-2.5 font-medium ${isDark ? 'text-slate-300' : 'text-slate-800'}`}>{c.name}</td>
+                <td className={`px-4 py-2.5 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>{c.phone || '—'}</td>
                 <td className="px-4 py-2.5 text-right font-semibold text-red-500">{fmt(c.credit_balance)}</td>
               </tr>
             ))}
@@ -842,6 +870,8 @@ const TYPE_BADGE = {
 };
 
 function StockMovements() {
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   const [from, setFrom]   = useState(monthStart());
   const [to, setTo]       = useState(todayStr());
   const [type, setType]   = useState('all');
@@ -862,7 +892,7 @@ function StockMovements() {
       <div className="flex flex-wrap gap-2 items-center">
         <DateRange from={from} to={to} onFrom={v => { setFrom(v); setPage(1); }} onTo={v => { setTo(v); setPage(1); }} />
         <select value={type} onChange={e => { setType(e.target.value); setPage(1); }}
-          className="px-3 py-2 text-sm border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-blue-500">
+          className={`px-3 py-2 text-sm border rounded-lg outline-none focus:ring-2 focus:ring-blue-500 ${isDark ? 'bg-[#1f1f1f] border-[#2a2a2a] text-white' : 'border-slate-200'}`}>
           <option value="all">All types</option>
           <option value="in">In</option>
           <option value="out">Out</option>
@@ -871,16 +901,16 @@ function StockMovements() {
         </select>
         <input value={search} onChange={e => { setSearch(e.target.value); setPage(1); }}
           placeholder="Search product…"
-          className="px-3 py-2 text-sm border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 w-48" />
+          className={`px-3 py-2 text-sm border rounded-lg outline-none focus:ring-2 focus:ring-blue-500 w-48 ${isDark ? 'bg-[#1f1f1f] border-[#2a2a2a] text-white placeholder-slate-600' : 'border-slate-200'}`} />
       </div>
 
       {/* Summary count */}
-      <p className="text-sm text-slate-500">{total} movement{total !== 1 ? 's' : ''}</p>
+      <p className={`text-sm ${isDark ? 'text-slate-500' : 'text-slate-500'}`}>{total} movement{total !== 1 ? 's' : ''}</p>
 
       {isLoading ? <Spin /> : (
         <TableWrap>
           <table className="w-full text-sm">
-            <thead className="bg-slate-50 text-xs text-slate-500 uppercase tracking-wider">
+            <thead className={`text-xs uppercase tracking-wider ${isDark ? 'bg-[#1a1a1a] text-slate-500' : 'bg-slate-50 text-slate-500'}`}>
               <tr>
                 <Th>Date</Th>
                 <Th>Product</Th>
@@ -893,11 +923,11 @@ function StockMovements() {
                 <Th>User</Th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-50">
+            <tbody className={`divide-y ${isDark ? 'divide-[#1f1f1f]' : 'divide-slate-50'}`}>
               {rows.map(r => (
-                <tr key={r.id} className="hover:bg-slate-50 transition-colors">
-                  <td className="px-4 py-2.5 text-xs text-slate-400 whitespace-nowrap">{fmtDate(r.created_at)}</td>
-                  <td className="px-4 py-2.5 font-medium text-slate-800">{r.product_name}</td>
+                <tr key={r.id} className={`transition-colors ${isDark ? 'hover:bg-[#1a1a1a]' : 'hover:bg-slate-50'}`}>
+                  <td className={`px-4 py-2.5 text-xs whitespace-nowrap ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>{fmtDate(r.created_at)}</td>
+                  <td className={`px-4 py-2.5 font-medium ${isDark ? 'text-slate-300' : 'text-slate-800'}`}>{r.product_name}</td>
                   <td className="px-4 py-2.5">
                     <span className={`inline-block px-2 py-0.5 rounded-full text-xs font-semibold capitalize ${TYPE_BADGE[r.type] || 'bg-slate-100 text-slate-600'}`}>
                       {r.type}
@@ -906,15 +936,15 @@ function StockMovements() {
                   <td className={`px-4 py-2.5 text-right font-bold ${r.type === 'out' ? 'text-red-500' : 'text-green-600'}`}>
                     {fmtQtySign(r)} {r.unit}
                   </td>
-                  <td className="px-4 py-2.5 text-right text-slate-500">{fmtQty(r.stock_before)}</td>
-                  <td className="px-4 py-2.5 text-right text-slate-700 font-semibold">{fmtQty(r.stock_after)}</td>
-                  <td className="px-4 py-2.5 text-xs font-mono text-slate-500">{r.reference || '—'}</td>
-                  <td className="px-4 py-2.5 text-xs text-slate-400">{r.note || '—'}</td>
-                  <td className="px-4 py-2.5 text-xs text-slate-500">{r.user_name}</td>
+                  <td className={`px-4 py-2.5 text-right ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>{fmtQty(r.stock_before)}</td>
+                  <td className={`px-4 py-2.5 text-right font-semibold ${isDark ? 'text-white' : 'text-slate-700'}`}>{fmtQty(r.stock_after)}</td>
+                  <td className={`px-4 py-2.5 text-xs font-mono ${isDark ? 'text-slate-500' : 'text-slate-500'}`}>{r.reference || '—'}</td>
+                  <td className={`px-4 py-2.5 text-xs ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>{r.note || '—'}</td>
+                  <td className={`px-4 py-2.5 text-xs ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>{r.user_name}</td>
                 </tr>
               ))}
               {!rows.length && (
-                <tr><td colSpan={9} className="px-4 py-10 text-center text-slate-400">No movements found</td></tr>
+                <tr><td colSpan={9} className={`px-4 py-10 text-center ${isDark ? 'text-slate-600' : 'text-slate-400'}`}>No movements found</td></tr>
               )}
             </tbody>
           </table>
@@ -925,13 +955,13 @@ function StockMovements() {
             const sorted = [...visible].sort((a, b) => a - b);
             sorted.forEach((p, i) => { if (i > 0 && p - sorted[i-1] > 1) pages.push('…'); pages.push(p); });
             return (
-              <div className="flex items-center justify-end gap-1 px-4 py-3 border-t border-slate-100">
-                <button disabled={page <= 1} onClick={() => setPage(p => p-1)} className="px-3 py-1 rounded border border-slate-200 text-sm disabled:opacity-40 hover:bg-slate-50">‹</button>
+              <div className={`flex items-center justify-end gap-1 px-4 py-3 border-t ${isDark ? 'border-[#2a2a2a]' : 'border-slate-100'}`}>
+                <button disabled={page <= 1} onClick={() => setPage(p => p-1)} className={`px-3 py-1 rounded border text-sm disabled:opacity-40 ${isDark ? 'border-[#2a2a2a] hover:bg-[#1a1a1a] text-slate-400' : 'border-slate-200 hover:bg-slate-50'}`}>‹</button>
                 {pages.map((p, i) => p === '…'
-                  ? <span key={`e${i}`} className="px-2 text-slate-400">…</span>
-                  : <button key={p} onClick={() => setPage(p)} className={`px-3 py-1 rounded border text-sm transition-colors ${p === page ? 'bg-blue-600 text-white border-blue-600' : 'border-slate-200 hover:bg-slate-50'}`}>{p}</button>
+                  ? <span key={`e${i}`} className={`px-2 ${isDark ? 'text-slate-600' : 'text-slate-400'}`}>…</span>
+                  : <button key={p} onClick={() => setPage(p)} className={`px-3 py-1 rounded border text-sm transition-colors ${p === page ? 'bg-blue-600 text-white border-blue-600' : isDark ? 'border-[#2a2a2a] hover:bg-[#1a1a1a] text-slate-400' : 'border-slate-200 hover:bg-slate-50'}`}>{p}</button>
                 )}
-                <button disabled={page >= last_page} onClick={() => setPage(p => p+1)} className="px-3 py-1 rounded border border-slate-200 text-sm disabled:opacity-40 hover:bg-slate-50">›</button>
+                <button disabled={page >= last_page} onClick={() => setPage(p => p+1)} className={`px-3 py-1 rounded border text-sm disabled:opacity-40 ${isDark ? 'border-[#2a2a2a] hover:bg-[#1a1a1a] text-slate-400' : 'border-slate-200 hover:bg-slate-50'}`}>›</button>
               </div>
             );
           })()}
@@ -959,6 +989,8 @@ const TAB_ICONS = {
 // ─── Main Page ─────────────────────────────────────────────────────────────────
 export default function Reports() {
   const { t } = useLocale();
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   const [tab, setTab] = useState('today');
   const navigate = useNavigate();
 
@@ -976,12 +1008,12 @@ export default function Reports() {
   ];
 
   return (
-    <div className="flex flex-col md:flex-row h-full">
+    <div className={`flex flex-col md:flex-row h-full ${isDark ? 'bg-[#141414]' : ''}`}>
 
       {/* Sidebar tabs — vertical on md+, horizontal scroll on mobile */}
-      <div className="md:w-52 md:shrink-0 md:border-r border-b md:border-b-0 border-slate-200 bg-white md:overflow-y-auto">
-        <div className="px-4 py-3 md:py-4 border-b border-slate-100 hidden md:block">
-          <h1 className="text-base font-bold text-slate-800">{t('nav.reports')}</h1>
+      <div className={`md:w-52 md:shrink-0 md:border-r border-b md:border-b-0 md:overflow-y-auto ${isDark ? 'border-[#2a2a2a] bg-[#141414]' : 'border-slate-200 bg-white'}`}>
+        <div className={`px-4 py-3 md:py-4 border-b hidden md:block ${isDark ? 'border-[#2a2a2a]' : 'border-slate-100'}`}>
+          <h1 className={`text-base font-bold ${isDark ? 'text-white' : 'text-slate-800'}`}>{t('nav.reports')}</h1>
         </div>
         {/* Mobile: horizontal scrolling tab strip */}
         <nav className="flex md:hidden overflow-x-auto gap-1 px-2 py-2 scrollbar-none">
@@ -990,7 +1022,7 @@ export default function Reports() {
               className={`shrink-0 flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap
                 ${tab === tb.id
                   ? 'bg-blue-600 text-white'
-                  : 'text-slate-600 bg-slate-100 hover:bg-slate-200'}`}>
+                  : isDark ? 'text-slate-400 bg-[#1f1f1f] hover:bg-[#2a2a2a]' : 'text-slate-600 bg-slate-100 hover:bg-slate-200'}`}>
               {TAB_ICONS[tb.id]}
               {tb.label}
             </button>
@@ -1003,7 +1035,7 @@ export default function Reports() {
               className={`w-full text-left flex items-center gap-2.5 px-3 py-2.5 text-sm font-medium rounded-lg transition-colors
                 ${tab === tb.id
                   ? 'bg-blue-600 text-white'
-                  : 'text-slate-600 hover:bg-slate-100 hover:text-slate-800'}`}>
+                  : isDark ? 'text-slate-400 hover:bg-[#1f1f1f] hover:text-slate-200' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-800'}`}>
               {TAB_ICONS[tb.id]}
               {tb.label}
             </button>
@@ -1012,7 +1044,7 @@ export default function Reports() {
       </div>
 
       {/* Content */}
-      <div className="flex-1 overflow-y-auto p-3 sm:p-6">
+      <div className={`flex-1 overflow-y-auto p-3 sm:p-6 ${isDark ? 'bg-[#141414]' : ''}`}>
         {tab === 'today'    && <SalesToday />}
         {tab === 'dayend'   && <DayEnd />}
         {tab === 'monthly'  && <Monthly />}

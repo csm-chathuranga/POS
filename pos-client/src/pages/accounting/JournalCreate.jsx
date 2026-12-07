@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useGetAccountsQuery, useCreateJournalEntryMutation } from '../../features/accounting/accountingApi';
+import { useTheme } from '../../contexts/ThemeContext';
+import DatePicker from '../../components/DatePicker';
 
 const today = () => new Date().toISOString().slice(0, 10);
 const toNum = v => parseFloat(v) || 0;
@@ -9,6 +11,8 @@ const emptyLine = () => ({ account_id: '', debit: '', credit: '', note: '' });
 
 export default function JournalCreate() {
   const navigate = useNavigate();
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   const { data: accounts = [] } = useGetAccountsQuery();
   const [createEntry, { isLoading }] = useCreateJournalEntryMutation();
 
@@ -59,8 +63,7 @@ export default function JournalCreate() {
         <div className="bg-white rounded-2xl shadow-sm border p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="block text-xs font-semibold text-slate-600 mb-1">Date *</label>
-            <input type="date" value={date} onChange={e => setDate(e.target.value)} required
-              className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+            <DatePicker value={date} onChange={v => setDate(v)} isDark={isDark} />
           </div>
           <div>
             <label className="block text-xs font-semibold text-slate-600 mb-1">Description</label>

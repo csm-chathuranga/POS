@@ -142,6 +142,16 @@ export default function AppLayout() {
   const { data: lowStockData } = useGetLowStockCountQuery(undefined, { skip: !token, pollingInterval: 300000 });
   const lowStockCount = lowStockData?.count || 0;
 
+  const [posCartCount, setPosCartCount] = useState(() => {
+    try { const c = JSON.parse(localStorage.getItem('pos_cart') || 'null'); return c?.length || 0; }
+    catch { return 0; }
+  });
+  useEffect(() => {
+    const handler = e => setPosCartCount(e.detail?.count ?? 0);
+    window.addEventListener('pos-cart-change', handler);
+    return () => window.removeEventListener('pos-cart-change', handler);
+  }, []);
+
   const [collapsed, setCollapsed] = useState(
     () => window.matchMedia('(max-width: 1349px)').matches || localStorage.getItem('sidebar_collapsed') === 'true'
   );
@@ -941,6 +951,21 @@ export default function AppLayout() {
             </div>
           )}
           <Outlet />
+
+          {/* Floating cart — visible on all pages except POS when cart has items */}
+          {!isPOS && posCartCount > 0 && (
+            <button
+              onClick={() => navigate('/sales/create')}
+              title={`Resume cart (${posCartCount} item${posCartCount !== 1 ? 's' : ''})`}
+              className="fixed bottom-6 right-6 z-[900] w-14 h-14 bg-blue-600 hover:bg-blue-700 active:scale-95 text-white rounded-full shadow-2xl shadow-blue-600/40 flex items-center justify-center transition-all duration-150 hover:scale-110 print:hidden">
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-8 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/>
+              </svg>
+              <span className="absolute -top-1.5 -right-1.5 min-w-[22px] h-[22px] px-1 bg-red-500 text-white text-[11px] font-bold rounded-full flex items-center justify-center leading-none shadow">
+                {posCartCount > 99 ? '99+' : posCartCount}
+              </span>
+            </button>
+          )}
         </main>
       </div>
 

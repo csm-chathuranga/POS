@@ -9,6 +9,8 @@ import {
   useGetExpensesQuery, useCreateJournalEntryMutation,
   useGetOpeningBalanceQuery, useSaveOpeningBalanceMutation,
 } from '../../features/accounting/accountingApi';
+import { useTheme } from '../../contexts/ThemeContext';
+import DatePicker from '../../components/DatePicker';
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -338,6 +340,8 @@ function JournalTab() {
 // ── Tab: Cash Book ────────────────────────────────────────────────────────────
 
 function CashBookTab() {
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   const { data: accounts = [] } = useGetAccountsQuery();
   const cashAccounts = accounts.filter(a => ['1010', '1020', '1030'].includes(a.code));
   const [accountId, setAccountId] = useState('');
@@ -358,9 +362,9 @@ function CashBookTab() {
           <option value="">All Cash &amp; Bank</option>
           {cashAccounts.map(a => <option key={a.id} value={a.id}>{a.code} – {a.name}</option>)}
         </select>
-        <input type="date" value={from} onChange={e => setFrom(e.target.value)} className="px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        <DatePicker value={from} onChange={v => setFrom(v)} isDark={isDark} />
         <span className="text-slate-400 text-sm">to</span>
-        <input type="date" value={to} onChange={e => setTo(e.target.value)} className="px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        <DatePicker value={to} onChange={v => setTo(v)} isDark={isDark} />
         {isFetching && <svg className="w-4 h-4 animate-spin text-blue-500" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"/></svg>}
         <PrintBtn label="Print Cash Book" />
       </div>
@@ -428,6 +432,8 @@ function CashBookTab() {
 // ── Tab: General Ledger ───────────────────────────────────────────────────────
 
 function LedgerTab() {
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   const { data: accounts = [] } = useGetAccountsQuery();
   const [accountId, setAccountId] = useState('');
   const [from, setFrom] = useState(monthStart());
@@ -462,9 +468,9 @@ function LedgerTab() {
             );
           })}
         </select>
-        <input type="date" value={from} onChange={e => setFrom(e.target.value)} className="px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        <DatePicker value={from} onChange={v => setFrom(v)} isDark={isDark} />
         <span className="text-slate-400 text-sm">to</span>
-        <input type="date" value={to} onChange={e => setTo(e.target.value)} className="px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        <DatePicker value={to} onChange={v => setTo(v)} isDark={isDark} />
         {isFetching && <svg className="w-4 h-4 animate-spin text-blue-500" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"/></svg>}
         {accountId && <PrintBtn label="Print Ledger" />}
       </div>
@@ -540,6 +546,8 @@ const PAY_ACCOUNTS = [
 ];
 
 function ExpenseTab() {
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   const { data: accounts = [] } = useGetAccountsQuery();
   const expenseAccounts = accounts.filter(a => a.type === 'expense');
 
@@ -590,8 +598,7 @@ function ExpenseTab() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <div>
               <label className="block text-xs font-semibold text-slate-500 mb-1">Date</label>
-              <input type="date" value={form.date} onChange={e => setForm(f => ({ ...f, date: e.target.value }))} required
-                className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              <DatePicker value={form.date} onChange={v => setForm(f => ({ ...f, date: v }))} isDark={isDark} />
             </div>
             <div>
               <label className="block text-xs font-semibold text-slate-500 mb-1">Expense Account *</label>
@@ -820,6 +827,8 @@ BalanceSheetReport.Section = function({ title, rows, total, color }) {
 };
 
 function ProfitLossReport() {
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   const [from, setFrom] = useState(monthStart());
   const [to, setTo]     = useState(today());
   const { data, isLoading, isFetching } = useGetProfitLossQuery({ from, to });
@@ -832,9 +841,9 @@ function ProfitLossReport() {
       <PrintLetterhead title="Profit & Loss Statement" subtitle={subtitle} />
       <div className="no-print flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <input type="date" value={from} onChange={e => setFrom(e.target.value)} className="px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <DatePicker value={from} onChange={v => setFrom(v)} isDark={isDark} />
           <span className="text-slate-400 text-sm">to</span>
-          <input type="date" value={to} onChange={e => setTo(e.target.value)} className="px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <DatePicker value={to} onChange={v => setTo(v)} isDark={isDark} />
           {isFetching && <svg className="w-4 h-4 animate-spin text-blue-500" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"/></svg>}
         </div>
         <PrintBtn />
@@ -934,6 +943,8 @@ function TrialBalanceReport() {
 // ── Opening Balances ──────────────────────────────────────────────────────────
 
 function OpeningBalanceTab() {
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   const { data: accounts = [], isLoading: loadingAccounts } = useGetAccountsQuery();
   const { data: obData, isLoading: loadingOB } = useGetOpeningBalanceQuery(undefined, { refetchOnMountOrArgChange: true });
   const [saveOB, { isLoading: saving }] = useSaveOpeningBalanceMutation();
@@ -990,8 +1001,7 @@ function OpeningBalanceTab() {
       <div className="flex flex-wrap items-end gap-4">
         <div>
           <label className="block text-xs font-semibold text-slate-600 mb-1">Opening Date</label>
-          <input type="date" value={date} onChange={e => setDate(e.target.value)}
-            className="border border-slate-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+          <DatePicker value={date} onChange={v => setDate(v)} isDark={isDark} />
         </div>
         <div className="flex gap-3 ml-auto">
           {[['Total DR', totalDr, 'text-blue-700'], ['Total CR', totalCr, 'text-blue-700'], ['Diff', diff, balanced ? 'text-green-600' : 'text-red-600']].map(([label, val, cls]) => (

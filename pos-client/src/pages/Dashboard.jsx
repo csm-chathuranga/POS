@@ -95,7 +95,7 @@ function HourlyChart({ hourlySales, dates, isDark }) {
   const gridStroke = isDark ? '#2a2a2a' : '#f1f5f9';
 
   return (
-    <div className="h-full bg-white rounded-2xl border border-slate-200 flex flex-col overflow-hidden" style={{ boxShadow: '0 2px 12px rgba(0,0,0,0.10), 0 1px 3px rgba(0,0,0,0.08)' }}>
+    <div className={`h-full rounded-2xl border flex flex-col overflow-hidden ${isDark ? 'bg-[#141414] border-[#2a2a2a]' : 'bg-white border-slate-200'}`} style={isDark ? { boxShadow: '0 4px 24px rgba(0,0,0,0.5)' } : { boxShadow: '0 2px 12px rgba(0,0,0,0.10), 0 1px 3px rgba(0,0,0,0.08)' }}>
 
       {/* Thin accent top bar */}
       <div className="h-1 bg-gradient-to-r from-violet-500 via-blue-500 to-emerald-500 rounded-t-2xl" />
@@ -103,14 +103,14 @@ function HourlyChart({ hourlySales, dates, isDark }) {
       {/* Header */}
       <div className="flex items-center justify-between px-5 pt-3 pb-2">
         <div>
-          <p className="font-bold text-slate-800 text-sm">Sales — Last 3 Days</p>
-          <p className="text-[11px] text-slate-400 mt-0.5">Hourly breakdown (6am – 10pm)</p>
+          <p className={`font-bold text-sm ${isDark ? 'text-white' : 'text-slate-800'}`}>Sales — Last 3 Days</p>
+          <p className={`text-[11px] mt-0.5 ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>Hourly breakdown (6am – 10pm)</p>
         </div>
-        <div className="flex gap-1 bg-slate-100 rounded-xl p-1">
+        <div className={`flex gap-1 rounded-xl p-1 ${isDark ? 'bg-[#1f1f1f]' : 'bg-slate-100'}`}>
           {dates.map((d, i) => (
             <button key={d} onClick={() => setActiveDay(i)}
               className={`px-3 py-1 text-xs font-semibold rounded-lg transition-all ${
-                i === activeDay ? 'bg-blue-600 text-white shadow' : 'text-slate-500 hover:text-slate-800'
+                i === activeDay ? 'bg-blue-600 text-white shadow' : isDark ? 'text-slate-400 hover:text-slate-200' : 'text-slate-500 hover:text-slate-800'
               }`}>
               {dayLabel(d)}
             </button>
@@ -128,12 +128,14 @@ function HourlyChart({ hourlySales, dates, isDark }) {
           return (
             <button key={d} onClick={() => setActiveDay(i)}
               className={`flex-1 text-left px-3 py-2 rounded-xl border transition-all ${
-                active ? 'border-blue-200 bg-blue-50' : 'border-transparent hover:bg-slate-50'
+                active
+                  ? isDark ? 'border-blue-700/50 bg-blue-900/20' : 'border-blue-200 bg-blue-50'
+                  : isDark ? 'border-transparent hover:bg-[#1f1f1f]' : 'border-transparent hover:bg-slate-50'
               }`}>
-              <p className={`text-base font-extrabold leading-none ${active ? 'text-blue-600' : 'text-slate-400'}`}>
+              <p className={`text-base font-extrabold leading-none ${active ? 'text-blue-500' : isDark ? 'text-slate-600' : 'text-slate-400'}`}>
                 {fmtShort(dTotal)}
               </p>
-              <p className="text-[10px] text-slate-400 mt-0.5">{dayLabel(d)} · {bills} bills</p>
+              <p className={`text-[10px] mt-0.5 ${isDark ? 'text-slate-600' : 'text-slate-400'}`}>{dayLabel(d)} · {bills} bills</p>
             </button>
           );
         })}
@@ -152,7 +154,7 @@ function HourlyChart({ hourlySales, dates, isDark }) {
             <line key={f}
               x1={0} y1={PAD_Y + (1 - f) * (H - PAD_Y * 2)}
               x2={W} y2={PAD_Y + (1 - f) * (H - PAD_Y * 2)}
-              stroke="#f1f5f9" strokeWidth="1" />
+              stroke={gridStroke} strokeWidth="1" />
           ))}
           <path d={areaPath} fill="url(#cgBlue)" />
           <polyline points={pathPts} fill="none" stroke="#3b82f6" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
@@ -165,7 +167,7 @@ function HourlyChart({ hourlySales, dates, isDark }) {
       {/* Hour labels */}
       <div className="flex justify-between px-4 pb-3">
         {HOURS.map(h => (
-          <span key={h} className="text-[10px] text-slate-400">{HOUR_LABELS[h]}</span>
+          <span key={h} className={`text-[10px] ${isDark ? 'text-slate-600' : 'text-slate-400'}`}>{HOUR_LABELS[h]}</span>
         ))}
       </div>
     </div>
@@ -299,17 +301,17 @@ const todayStr = new Date().toDateString();
 function RecentSales({ sales, onView, isDark }) {
   const { t } = useLocale();
   return (
-    <div className="min-h-[220px] bg-white rounded-2xl border border-slate-200 p-5"
-      style={isDark ? { backgroundColor: '#141414', borderColor: '#2a2a2a', boxShadow: '0 4px 24px rgba(0,0,0,0.5)' } : { boxShadow: '0 2px 12px rgba(0,0,0,0.10), 0 1px 3px rgba(0,0,0,0.08)' }}>
+    <div className={`min-h-[220px] rounded-2xl border p-5 ${isDark ? 'bg-[#141414] border-[#2a2a2a]' : 'bg-white border-slate-200'}`}
+      style={isDark ? { boxShadow: '0 4px 24px rgba(0,0,0,0.5)' } : { boxShadow: '0 2px 12px rgba(0,0,0,0.10), 0 1px 3px rgba(0,0,0,0.08)' }}>
       <div className="flex items-center justify-between mb-4">
-        <p className="font-bold text-slate-800 text-sm">{t('dash.recent_sales')}</p>
+        <p className={`font-bold text-sm ${isDark ? 'text-white' : 'text-slate-800'}`}>{t('dash.recent_sales')}</p>
         <button onClick={onView} className="text-xs font-semibold text-blue-600 hover:text-blue-500 flex items-center gap-1">
           {t('dash.view_all')}
           <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7"/></svg>
         </button>
       </div>
       {!sales?.length ? (
-        <p className="text-sm text-slate-500 text-center py-6">{t('dash.no_sales')}</p>
+        <p className={`text-sm text-center py-6 ${isDark ? 'text-slate-600' : 'text-slate-500'}`}>{t('dash.no_sales')}</p>
       ) : (
         <div className="space-y-1.5">
           {(sales.slice(0, 5)).map(s => {
@@ -319,23 +321,27 @@ function RecentSales({ sales, onView, isDark }) {
             const badgeCls = METHOD_BADGE[method] || 'bg-slate-100 text-slate-600';
             return (
               <div key={s.id}
-                className={`flex items-center gap-3 px-3 py-2.5 rounded-xl border transition-colors ${isToday ? 'bg-blue-50 border-blue-100' : 'bg-slate-50 border-transparent hover:border-slate-200'}`}>
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-xs shrink-0 ${isToday ? 'bg-blue-600' : 'bg-slate-400'}`}>
+                className={`flex items-center gap-3 px-3 py-2.5 rounded-xl border transition-colors ${
+                  isToday
+                    ? isDark ? 'bg-blue-900/20 border-blue-800/30' : 'bg-blue-50 border-blue-100'
+                    : isDark ? 'bg-[#1a1a1a] border-transparent hover:border-[#2a2a2a]' : 'bg-slate-50 border-transparent hover:border-slate-200'
+                }`}>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-xs shrink-0 ${isToday ? 'bg-blue-600' : isDark ? 'bg-[#2a2a2a]' : 'bg-slate-400'}`}>
                   {s.user_name?.[0]?.toUpperCase()}
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
-                    <p className="text-sm font-semibold text-blue-600 truncate">{s.invoice_no}</p>
+                    <p className="text-sm font-semibold text-blue-500 truncate">{s.invoice_no}</p>
                     {isToday && <span className="text-[10px] font-bold bg-blue-600 text-white px-1.5 py-0.5 rounded-full shrink-0">TODAY</span>}
                   </div>
                   <div className="flex items-center gap-2 mt-0.5">
-                    <p className="text-xs text-slate-500">{s.user_name}</p>
+                    <p className={`text-xs ${isDark ? 'text-slate-500' : 'text-slate-500'}`}>{s.user_name}</p>
                     <span className={`text-[10px] font-semibold px-1.5 py-0.5 rounded-full capitalize ${badgeCls}`}>{method}</span>
                   </div>
                 </div>
                 <div className="text-right shrink-0">
                   <p className={`text-sm font-bold ${totalCls}`}>{fmtRs(s.total)}</p>
-                  <p className="text-xs text-slate-400">{timeStr(s.created_at)}</p>
+                  <p className={`text-xs ${isDark ? 'text-slate-600' : 'text-slate-400'}`}>{timeStr(s.created_at)}</p>
                 </div>
               </div>
             );
@@ -360,44 +366,44 @@ function FastMoving({ items, isDark }) {
   const { t } = useLocale();
   const max = Math.max(...(items || []).map(i => parseInt(i.total_qty)), 1);
   return (
-    <div className="min-h-[350px] bg-white rounded-2xl border border-slate-200 overflow-hidden" style={{ boxShadow: '0 2px 12px rgba(0,0,0,0.10), 0 1px 3px rgba(0,0,0,0.08)' }}>
+    <div className={`min-h-[350px] rounded-2xl border overflow-hidden ${isDark ? 'bg-[#141414] border-[#2a2a2a]' : 'bg-white border-slate-200'}`} style={isDark ? { boxShadow: '0 4px 24px rgba(0,0,0,0.5)' } : { boxShadow: '0 2px 12px rgba(0,0,0,0.10), 0 1px 3px rgba(0,0,0,0.08)' }}>
       {/* Header */}
-      <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-100">
+      <div className={`flex items-center justify-between px-5 py-3.5 border-b ${isDark ? 'border-[#2a2a2a]' : 'border-slate-100'}`}>
         <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-orange-100 flex items-center justify-center text-base">🔥</div>
-          <p className="font-bold text-slate-800 text-sm">{t('pos.fast_moving')}</p>
+          <div className={`w-7 h-7 rounded-lg flex items-center justify-center text-base ${isDark ? 'bg-[#1f1f1f]' : 'bg-orange-100'}`}>🔥</div>
+          <p className={`font-bold text-sm ${isDark ? 'text-white' : 'text-slate-800'}`}>{t('pos.fast_moving')}</p>
         </div>
-        <span className="text-[11px] font-semibold text-slate-400 bg-slate-100 px-2.5 py-1 rounded-full">{t('lbl.this_month')}</span>
+        <span className={`text-[11px] font-semibold px-2.5 py-1 rounded-full ${isDark ? 'text-slate-500 bg-[#1f1f1f]' : 'text-slate-400 bg-slate-100'}`}>{t('lbl.this_month')}</span>
       </div>
 
       {!items?.length ? (
-        <p className="text-sm text-slate-400 text-center py-10">{t('lbl.no_data')}</p>
+        <p className={`text-sm text-center py-10 ${isDark ? 'text-slate-600' : 'text-slate-400'}`}>{t('lbl.no_data')}</p>
       ) : (
-        <div className="divide-y divide-slate-50">
+        <div className={`divide-y ${isDark ? 'divide-[#1f1f1f]' : 'divide-slate-50'}`}>
           {items.map((item, i) => {
             const c = getColor(i);
             const pct = Math.round((parseInt(item.total_qty) / max) * 100);
             return (
-              <div key={i} className="flex items-center gap-3 px-5 py-2.5 hover:bg-slate-50 transition-colors">
+              <div key={i} className={`flex items-center gap-3 px-5 py-2.5 transition-colors ${isDark ? 'hover:bg-[#1a1a1a]' : 'hover:bg-slate-50'}`}>
                 {/* Rank badge */}
-                <div className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 ${i < 3 ? c.rank : 'bg-slate-200'}`}>
+                <div className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 ${i < 3 ? c.rank : isDark ? 'bg-[#2a2a2a]' : 'bg-slate-200'}`}>
                   <span className="text-[10px] font-black text-white">{i + 1}</span>
                 </div>
 
                 {/* Product image/icon */}
-                <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 overflow-hidden bg-slate-100">
+                <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 overflow-hidden ${isDark ? 'bg-[#1f1f1f]' : 'bg-slate-100'}`}>
                   {item.image
                     ? <img src={item.image} alt="" className="w-full h-full object-cover" />
-                    : <svg className="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                    : <svg className={`w-4 h-4 ${isDark ? 'text-slate-600' : 'text-slate-400'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
                   }
                 </div>
 
                 {/* Name + bar */}
                 <div className="flex-1 min-w-0">
-                  <p className="text-xs font-bold text-slate-700 truncate leading-tight">{item.product_name}</p>
+                  <p className={`text-xs font-bold truncate leading-tight ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>{item.product_name}</p>
                   <div className="flex items-center gap-2 mt-1">
-                    <span className="text-[10px] text-slate-400 shrink-0">{item.bill_count} bills</span>
-                    <div className="flex-1 h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                    <span className={`text-[10px] shrink-0 ${isDark ? 'text-slate-600' : 'text-slate-400'}`}>{item.bill_count} bills</span>
+                    <div className={`flex-1 h-1.5 rounded-full overflow-hidden ${isDark ? 'bg-[#2a2a2a]' : 'bg-slate-100'}`}>
                       <div className="h-full rounded-full transition-all duration-500"
                         style={{ width: `${pct}%`, backgroundColor: c.bar }} />
                     </div>
@@ -475,10 +481,10 @@ export default function Dashboard() {
       <div className="grid grid-cols-1 md:grid-cols-5 gap-3 sm:gap-4 items-start">
         <div className="md:col-span-3 flex flex-col gap-3">
           <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-2 lg:grid-cols-4 gap-2">
-            <QuickBtn label={t('btn.new_sale')}     icon={icons.pos}      color="bg-white border-blue-100 text-blue-700 hover:bg-blue-50"      iconBg="bg-blue-600"    onClick={() => navigate('/sales/create')} />
-            <QuickBtn label={t('btn.new_product')}  icon={icons.product}  color="bg-white border-purple-100 text-purple-700 hover:bg-purple-50" iconBg="bg-purple-600"  onClick={() => navigate('/products/create')} />
-            <QuickBtn label={t('btn.new_purchase')} icon={icons.purchase} color="bg-white border-emerald-100 text-emerald-700 hover:bg-emerald-50" iconBg="bg-emerald-600" onClick={() => navigate('/purchases/create')} />
-            <QuickBtn label={t('btn.report')}       icon={icons.report}   color="bg-white border-orange-100 text-orange-700 hover:bg-orange-50" iconBg="bg-orange-500"  onClick={() => navigate('/reports')} />
+            <QuickBtn label={t('btn.new_sale')}     icon={icons.pos}      color={isDark ? 'bg-[#141414] border-blue-900/40 text-blue-400 hover:bg-[#1a1a1a]' : 'bg-white border-blue-100 text-blue-700 hover:bg-blue-50'}       iconBg="bg-blue-600"    onClick={() => navigate('/sales/create')} />
+            <QuickBtn label={t('btn.new_product')}  icon={icons.product}  color={isDark ? 'bg-[#141414] border-purple-900/40 text-purple-400 hover:bg-[#1a1a1a]' : 'bg-white border-purple-100 text-purple-700 hover:bg-purple-50'}  iconBg="bg-purple-600"  onClick={() => navigate('/products/create')} />
+            <QuickBtn label={t('btn.new_purchase')} icon={icons.purchase} color={isDark ? 'bg-[#141414] border-emerald-900/40 text-emerald-400 hover:bg-[#1a1a1a]' : 'bg-white border-emerald-100 text-emerald-700 hover:bg-emerald-50'} iconBg="bg-emerald-600" onClick={() => navigate('/purchases/create')} />
+            <QuickBtn label={t('btn.report')}       icon={icons.report}   color={isDark ? 'bg-[#141414] border-orange-900/40 text-orange-400 hover:bg-[#1a1a1a]' : 'bg-white border-orange-100 text-orange-700 hover:bg-orange-50'}  iconBg="bg-orange-500"  onClick={() => navigate('/reports')} />
           </div>
           <RecentSales sales={data?.recentSales} onView={() => navigate('/sales')} isDark={isDark} />
         </div>

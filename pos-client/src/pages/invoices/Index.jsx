@@ -4,6 +4,8 @@ import { useGetSalesQuery } from '../../features/sales/salesApi';
 import { useSelector } from 'react-redux';
 import { selectRole } from '../../features/auth/authSlice';
 import { useConnectivity } from '../../contexts/ConnectivityContext';
+import { useTheme } from '../../contexts/ThemeContext';
+import DatePicker from '../../components/DatePicker';
 
 const fmt     = n => 'Rs. ' + Number(n || 0).toLocaleString('en-LK', { minimumFractionDigits: 2 });
 const fmtDate = s => new Date(s).toLocaleDateString('en-LK');
@@ -32,6 +34,8 @@ export default function InvoicesIndex() {
   const role      = useSelector(selectRole);
   const canDelete = role === 'admin';
   const { isOnline } = useConnectivity();
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
 
   const [search, setSearch]   = useState('');
   const [date, setDate]       = useState('');
@@ -64,15 +68,15 @@ export default function InvoicesIndex() {
     const pages = [];
     sorted.forEach((p, i) => { if (i > 0 && p - sorted[i-1] > 1) pages.push('…'); pages.push(p); });
     return (
-      <div className="flex items-center justify-between px-4 py-3 border-t border-slate-100 text-sm text-slate-500">
+      <div className={`flex items-center justify-between px-4 py-3 border-t text-sm ${isDark ? 'border-[#2a2a2a] text-slate-500' : 'border-slate-100 text-slate-500'}`}>
         <span>{data.total} entries</span>
         <div className="flex items-center gap-1">
-          <button disabled={page <= 1} onClick={() => setPage(p => p-1)} className="px-3 py-1 rounded-lg border border-slate-200 disabled:opacity-40 hover:bg-slate-50">‹</button>
+          <button disabled={page <= 1} onClick={() => setPage(p => p-1)} className={`px-3 py-1 rounded-lg border disabled:opacity-40 ${isDark ? 'border-[#2a2a2a] hover:bg-[#1f1f1f]' : 'border-slate-200 hover:bg-slate-50'}`}>‹</button>
           {pages.map((p, i) => p === '…'
             ? <span key={`e${i}`} className="px-2 text-slate-400">…</span>
-            : <button key={p} onClick={() => setPage(p)} className={`px-3 py-1 rounded-lg border transition-colors ${p === page ? 'bg-blue-600 text-white border-blue-600' : 'border-slate-200 hover:bg-slate-50'}`}>{p}</button>
+            : <button key={p} onClick={() => setPage(p)} className={`px-3 py-1 rounded-lg border transition-colors ${p === page ? 'bg-blue-600 text-white border-blue-600' : isDark ? 'border-[#2a2a2a] hover:bg-[#1f1f1f]' : 'border-slate-200 hover:bg-slate-50'}`}>{p}</button>
           )}
-          <button disabled={page >= last} onClick={() => setPage(p => p+1)} className="px-3 py-1 rounded-lg border border-slate-200 disabled:opacity-40 hover:bg-slate-50">›</button>
+          <button disabled={page >= last} onClick={() => setPage(p => p+1)} className={`px-3 py-1 rounded-lg border disabled:opacity-40 ${isDark ? 'border-[#2a2a2a] hover:bg-[#1f1f1f]' : 'border-slate-200 hover:bg-slate-50'}`}>›</button>
         </div>
       </div>
     );
@@ -83,8 +87,8 @@ export default function InvoicesIndex() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-bold text-slate-800">Day End</h1>
-          <p className="text-xs text-slate-400 mt-0.5">Daily stock entries</p>
+          <h1 className={`text-xl font-bold ${isDark ? 'text-white' : 'text-slate-800'}`}>Day End</h1>
+          <p className={`text-xs mt-0.5 ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>Daily stock entries</p>
         </div>
         <Link to="/invoices/create"
           className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white text-sm font-semibold rounded-lg hover:bg-blue-700 transition-colors shadow-sm">
@@ -96,23 +100,22 @@ export default function InvoicesIndex() {
       </div>
 
       {/* Filters */}
-      <form onSubmit={handleSearch} className="bg-white rounded-xl p-4 shadow-sm border border-slate-100 flex flex-wrap gap-3 items-end">
+      <form onSubmit={handleSearch} className={`rounded-xl p-4 shadow-sm border flex flex-wrap gap-3 items-end ${isDark ? 'bg-[#141414] border-[#2a2a2a]' : 'bg-white border-slate-100'}`}>
         <div className="flex-1 min-w-40">
-          <label className="block text-xs font-semibold text-slate-600 mb-1">Entry No</label>
+          <label className={`block text-xs font-semibold mb-1 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>Entry No</label>
           <input value={search} onChange={e => setSearch(e.target.value)} placeholder="INV-0001"
-            className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
-          {search.length === 1 && <p className="text-[11px] text-slate-400 mt-1">Type 2 more characters…</p>}
-          {search.length === 2 && <p className="text-[11px] text-slate-400 mt-1">Type 1 more character…</p>}
+            className={`w-full rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500 ${isDark ? 'bg-[#1f1f1f] border-[#2a2a2a] text-white placeholder-slate-600' : 'border-slate-200'}`} />
+          {search.length === 1 && <p className={`text-[11px] mt-1 ${isDark ? 'text-slate-600' : 'text-slate-400'}`}>Type 2 more characters…</p>}
+          {search.length === 2 && <p className={`text-[11px] mt-1 ${isDark ? 'text-slate-600' : 'text-slate-400'}`}>Type 1 more character…</p>}
         </div>
         <div>
-          <label className="block text-xs font-semibold text-slate-600 mb-1">Date</label>
-          <input type="date" value={date} onChange={e => setDate(e.target.value)}
-            className="rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+          <label className={`block text-xs font-semibold mb-1 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>Date</label>
+          <DatePicker value={date} onChange={v => { setDate(v); if (!v) { setApplied(a => ({ ...a, date: '' })); setPage(1); } }} isDark={isDark} />
         </div>
         <div>
-          <label className="block text-xs font-semibold text-slate-600 mb-1">Method</label>
+          <label className={`block text-xs font-semibold mb-1 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>Method</label>
           <select value={method} onChange={e => setMethod(e.target.value)}
-            className="rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+            className={`rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500 ${isDark ? 'bg-[#1f1f1f] border-[#2a2a2a] text-white' : 'bg-white border-slate-200'}`}>
             <option value="">All</option>
             <option value="cash">Cash</option>
             <option value="card">Card</option>
@@ -126,7 +129,7 @@ export default function InvoicesIndex() {
         </button>
         {Object.values(applied).some(Boolean) && (
           <button type="button" onClick={() => { setApplied({}); setSearch(''); setDate(''); setMethod(''); setPage(1); }}
-            className="inline-flex items-center gap-1.5 px-4 py-2 border border-slate-200 text-sm text-slate-600 rounded-lg hover:bg-slate-50 transition-colors">
+            className={`inline-flex items-center gap-1.5 px-4 py-2 border text-sm rounded-lg transition-colors ${isDark ? 'border-[#2a2a2a] text-slate-400 hover:bg-[#1f1f1f]' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}`}>
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12"/></svg>
             Clear
           </button>
@@ -134,13 +137,13 @@ export default function InvoicesIndex() {
       </form>
 
       {/* Desktop table */}
-      <div className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
+      <div className={`rounded-xl shadow-sm border overflow-hidden ${isDark ? 'bg-[#141414] border-[#2a2a2a]' : 'bg-white border-slate-100'}`}>
         {isLoading ? (
-          <div className="p-8 text-center text-slate-400 text-sm">Loading…</div>
+          <div className={`p-8 text-center text-sm ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>Loading…</div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="bg-slate-200 border-b border-slate-300 text-xs text-slate-600 uppercase tracking-wider">
+              <thead className={`border-b text-xs uppercase tracking-wider ${isDark ? 'bg-[#1a1a1a] border-[#2a2a2a] text-slate-400' : 'bg-slate-200 border-slate-300 text-slate-600'}`}>
                 <tr>
                   <th className="px-4 py-3 text-left font-semibold">Invoice</th>
                   <th className="px-4 py-3 text-left font-semibold">Date / Time</th>
@@ -154,15 +157,15 @@ export default function InvoicesIndex() {
               </thead>
               <tbody>
                 {rows.map(s => (
-                  <tr key={s.id} className="odd:bg-white even:bg-slate-50 hover:bg-blue-50 border-b border-slate-100 transition-colors">
-                    <td className="px-4 py-3 font-mono text-blue-600 font-semibold">{s.invoice_no}</td>
-                    <td className="px-4 py-3 text-slate-500">
+                  <tr key={s.id} className={`border-b transition-colors ${isDark ? 'odd:bg-[#141414] even:bg-[#181818] hover:bg-[#1f2937] border-[#1f1f1f]' : 'odd:bg-white even:bg-slate-50 hover:bg-blue-50 border-slate-100'}`}>
+                    <td className="px-4 py-3 font-mono text-blue-500 font-semibold">{s.invoice_no}</td>
+                    <td className={`px-4 py-3 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
                       <p>{fmtDate(s.created_at)}</p>
-                      <p className="text-xs text-slate-400">{fmtTime(s.created_at)}</p>
+                      <p className={`text-xs ${isDark ? 'text-slate-600' : 'text-slate-400'}`}>{fmtTime(s.created_at)}</p>
                     </td>
-                    <td className="px-4 py-3 text-slate-600">{s.customer?.name || '—'}</td>
-                    <td className="px-4 py-3 text-slate-600">{s.user?.name || '—'}</td>
-                    <td className="px-4 py-3 text-right font-semibold text-slate-800">{fmt(s.total)}</td>
+                    <td className={`px-4 py-3 ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>{s.customer?.name || '—'}</td>
+                    <td className={`px-4 py-3 ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>{s.user?.name || '—'}</td>
+                    <td className={`px-4 py-3 text-right font-semibold ${isDark ? 'text-white' : 'text-slate-800'}`}>{fmt(s.total)}</td>
                     <td className="px-4 py-3 text-center"><PayBadges payments={s.payments} /></td>
                     <td className="px-4 py-3 text-center"><StatusBadge status={s.status} /></td>
                     <td className="px-4 py-3 text-right">
@@ -175,7 +178,7 @@ export default function InvoicesIndex() {
                   </tr>
                 ))}
                 {!rows.length && (
-                  <tr><td colSpan={8} className="px-4 py-10 text-center text-slate-400">No invoices found</td></tr>
+                  <tr><td colSpan={8} className={`px-4 py-10 text-center ${isDark ? 'text-slate-600' : 'text-slate-400'}`}>No invoices found</td></tr>
                 )}
               </tbody>
             </table>

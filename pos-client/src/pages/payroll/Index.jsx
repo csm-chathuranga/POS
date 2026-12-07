@@ -1,4 +1,6 @@
 ﻿import { useState, useEffect, useMemo } from 'react';
+import { useTheme } from '../../contexts/ThemeContext';
+import DatePicker from '../../components/DatePicker';
 import {
   useGetEmployeesQuery, useCreateEmployeeMutation, useUpdateEmployeeMutation,
   useDeleteEmployeeMutation, useGetSalaryHistoryQuery, usePaySalaryMutation,
@@ -25,11 +27,13 @@ function Spin() {
 }
 
 function Modal({ title, onClose, children }) {
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
-      <div className="bg-white rounded-2xl shadow-xl w-full max-w-md mx-4 p-6">
+      <div className={`rounded-2xl shadow-xl w-full max-w-md mx-4 p-6 ${isDark ? 'bg-[#141414]' : 'bg-white'}`}>
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-base font-bold text-slate-800">{title}</h2>
+          <h2 className={`text-base font-bold ${isDark ? 'text-white' : 'text-slate-800'}`}>{title}</h2>
           <button onClick={onClose} className="text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
         </div>
         {children}
@@ -104,6 +108,8 @@ function SalaryHistoryModal({ employee, onClose }) {
 
 function AdvanceModal({ employee, onClose }) {
   const [addAdvance, { isLoading: saving }] = useAddAdvanceMutation();
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   const today = new Date().toISOString().slice(0, 10);
   const [form, setForm] = useState({ amount: '', given_date: today, note: '' });
   const [err,  setErr]  = useState('');
@@ -134,9 +140,7 @@ function AdvanceModal({ employee, onClose }) {
           </div>
           <div className="flex-1">
             <label className="block text-xs font-semibold text-slate-600 mb-1.5">Date</label>
-            <input type="date" value={form.given_date} required
-              onChange={e => setForm(f => ({ ...f, given_date: e.target.value }))}
-              className="w-full border border-slate-200 rounded-lg px-3 py-2.5 text-sm focus:ring-2 focus:ring-orange-400 outline-none" />
+            <DatePicker value={form.given_date} onChange={v => { if (v) setForm(f => ({ ...f, given_date: v })); }} isDark={isDark} />
           </div>
         </div>
         <div>
@@ -489,6 +493,8 @@ const emptyEmp = { name: '', position: '', phone: '', address: '', basic_salary:
 function EmployeeModal({ initial, onClose, onSaved }) {
   const [createEmployee] = useCreateEmployeeMutation();
   const [updateEmployee] = useUpdateEmployeeMutation();
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   const isEdit = !!initial?.id;
   const [form, setForm] = useState(initial ? {
     name:               initial.name || '',
@@ -540,9 +546,7 @@ function EmployeeModal({ initial, onClose, onSaved }) {
           </div>
           <div className="flex-1">
             <label className="block text-xs font-semibold text-slate-600 mb-1">Hired Date</label>
-            <input type="date" value={form.hired_date}
-              onChange={e => setForm(f => ({ ...f, hired_date: e.target.value }))}
-              className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+            <DatePicker value={form.hired_date} onChange={v => setForm(f => ({ ...f, hired_date: v }))} isDark={isDark} />
           </div>
         </div>
         <div>

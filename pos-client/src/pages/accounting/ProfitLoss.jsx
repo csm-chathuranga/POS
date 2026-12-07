@@ -1,11 +1,15 @@
 import { useState } from 'react';
 import { useGetProfitLossQuery } from '../../features/accounting/accountingApi';
+import { useTheme } from '../../contexts/ThemeContext';
+import DatePicker from '../../components/DatePicker';
 
 const fmt      = n => Number(n || 0).toLocaleString('en-LK', { minimumFractionDigits: 2 });
 const monthStart = () => new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString().slice(0, 10);
 const today      = () => new Date().toISOString().slice(0, 10);
 
 export default function ProfitLoss() {
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   const [from, setFrom] = useState(monthStart());
   const [to, setTo]     = useState(today());
 
@@ -30,11 +34,9 @@ export default function ProfitLoss() {
 
       {/* Date range */}
       <div className="flex items-center gap-2 flex-wrap">
-        <input type="date" value={from} onChange={e => setFrom(e.target.value)}
-          className="px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        <DatePicker value={from} onChange={v => setFrom(v)} isDark={isDark} />
         <span className="text-slate-400 text-sm">to</span>
-        <input type="date" value={to} onChange={e => setTo(e.target.value)}
-          className="px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        <DatePicker value={to} onChange={v => setTo(v)} isDark={isDark} />
         {isFetching && (
           <svg className="w-4 h-4 animate-spin text-blue-500" fill="none" viewBox="0 0 24 24">
             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/>

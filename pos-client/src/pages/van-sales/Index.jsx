@@ -5,6 +5,8 @@ import { useGetVanTripsQuery, useGetVanTripQuery, useCreateVanTripMutation, useD
 import { useGetProductsQuery } from '../../features/products/productsApi';
 import { useGetEmployeesQuery } from '../../features/employees/employeesApi';
 import { useGetCategoriesQuery } from '../../features/categories/categoriesApi';
+import { useTheme } from '../../contexts/ThemeContext';
+import DatePicker from '../../components/DatePicker';
 
 const fmt  = n => Number(n || 0).toLocaleString('en-LK', { minimumFractionDigits: 2 });
 const fmtD = d => d ? new Date(d).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : '—';
@@ -244,6 +246,8 @@ const TILE_COLORS = [
 
 function CreateModal({ onClose }) {
   const navigate = useNavigate();
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   const today = new Date().toISOString().slice(0, 10);
   const [driver, setDriver]     = useState('');
   const [vehicle, setVehicle]   = useState('');
@@ -444,8 +448,7 @@ function CreateModal({ onClose }) {
               <div className="grid grid-cols-2 gap-2">
                 <div>
                   <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Start Date *</label>
-                  <input type="date" value={date} onChange={e => setDate(e.target.value)} required
-                    className="w-full border border-slate-200 rounded-lg px-2 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none bg-white" />
+                  <DatePicker value={date} onChange={v => setDate(v)} isDark={isDark} />
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Notes</label>
@@ -572,6 +575,8 @@ function DeleteModal({ trip, onConfirm, onClose, isLoading }) {
 }
 
 function TripsSection({ onNew }) {
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   const { data: trips = [], isLoading } = useGetVanTripsQuery();
   const [deleteTrip, { isLoading: isDeleting }] = useDeleteVanTripMutation();
   const defaultFrom = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
@@ -619,11 +624,9 @@ function TripsSection({ onNew }) {
           </svg>
         </div>
         <span className="text-xs font-bold text-blue-200 shrink-0">From</span>
-        <input type="date" value={from} onChange={e => setFrom(e.target.value)}
-          className="rounded-lg px-2.5 py-1.5 text-xs outline-none bg-white/15 text-white border border-white/20 focus:bg-white/25 placeholder-white/50" />
+        <DatePicker value={from} onChange={v => setFrom(v)} isDark={true} />
         <span className="text-xs font-bold text-blue-200 shrink-0">To</span>
-        <input type="date" value={to} onChange={e => setTo(e.target.value)}
-          className="rounded-lg px-2.5 py-1.5 text-xs outline-none bg-white/15 text-white border border-white/20 focus:bg-white/25" />
+        <DatePicker value={to} onChange={v => setTo(v)} isDark={true} />
 
         {drivers.length > 0 && (
           <select value={driverFilter} onChange={e => setDriverFilter(e.target.value)}
@@ -656,7 +659,7 @@ function TripsSection({ onNew }) {
         <div>
           <div className="flex items-center gap-2 mb-3">
             <div className="h-6 w-1 rounded-full bg-green-500"></div>
-            <h3 className="text-sm font-bold text-slate-700">Active Trips</h3>
+            <h3 className={`text-sm font-bold ${isDark ? 'text-slate-200' : 'text-slate-700'}`}>Active Trips</h3>
             <span className="text-xs font-bold bg-green-100 text-green-700 px-2 py-0.5 rounded-full">{active.length}</span>
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-3">
@@ -668,8 +671,8 @@ function TripsSection({ onNew }) {
         <div>
           <div className="flex items-center gap-2 mb-3">
             <div className="h-6 w-1 rounded-full bg-slate-400"></div>
-            <h3 className="text-sm font-bold text-slate-700">Closed Trips</h3>
-            <span className="text-xs font-bold bg-slate-200 text-slate-600 px-2 py-0.5 rounded-full">{closed.length}</span>
+            <h3 className={`text-sm font-bold ${isDark ? 'text-slate-200' : 'text-slate-700'}`}>Closed Trips</h3>
+            <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${isDark ? 'bg-[#2a2a2a] text-slate-400' : 'bg-slate-200 text-slate-600'}`}>{closed.length}</span>
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-3">
             {closed.map(t => <TripCard key={t.id} t={t} onDelete={setConfirmDelete} />)}
@@ -961,6 +964,8 @@ function StockOverviewSection() {
 // ── Transfers ──────────────────────────────────────────────────────────────────
 
 function CreateTransferModal({ onClose }) {
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   const todayStr = new Date().toISOString().slice(0, 10);
   const [fromTripId, setFromTripId] = useState('');
   const [toTripId, setToTripId]     = useState('');
@@ -1062,8 +1067,7 @@ function CreateTransferModal({ onClose }) {
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Date *</label>
-                <input type="date" value={date} onChange={e => setDate(e.target.value)} required
-                  className="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-purple-500 outline-none" />
+                  <DatePicker value={date} onChange={v => setDate(v)} isDark={isDark} />
               </div>
               <div>
                 <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Notes</label>

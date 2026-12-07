@@ -1,5 +1,7 @@
 import { Fragment, useRef, useState } from 'react';
 import { useGetProductsQuery } from '../../features/products/productsApi';
+import { useTheme } from '../../contexts/ThemeContext';
+import DatePicker from '../../components/DatePicker';
 import {
   useGetCoopStoresQuery,
   useCreateCoopStoreMutation,
@@ -103,6 +105,8 @@ function ProductPicker({ id, products, value, onSelect }) {
 
 // ── Transfer form (mirrors the F18 paper form) ───────────────────────────────
 function TransferForm({ onClose }) {
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   const today = new Date().toISOString().slice(0, 10);
   const { data: stores = [] } = useGetCoopStoresQuery();
   const { data: prodData } = useGetProductsQuery({ page: 1, limit: 9999, active: '1' });
@@ -167,7 +171,7 @@ function TransferForm({ onClose }) {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
         <label className="text-xs text-slate-500">Date
-          <input type="date" className={inputCls} value={form.date} onChange={e => set('date', e.target.value)} />
+          <div className="mt-1"><DatePicker value={form.date} onChange={v => set('date', v)} isDark={isDark} /></div>
         </label>
         <label className="text-xs text-slate-500">From Store
           <select className={inputCls} value={form.from_store_id} onChange={e => set('from_store_id', e.target.value)}>

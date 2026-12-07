@@ -13,6 +13,7 @@ import { selectToken } from '../../features/auth/authSlice';
 import { getApiUrl } from '../../config/runtimeConfig';
 import { useLocale } from '../../contexts/LocaleContext';
 import { useConnectivity } from '../../contexts/ConnectivityContext';
+import { useTheme } from '../../contexts/ThemeContext';
 import { getLocalProducts, getLocalCategories } from '../../services/cacheSync';
 import ConfirmModal from '../../components/ConfirmModal';
 
@@ -107,10 +108,23 @@ function SortIcon({ col, sortBy, sortDir }) {
   return <span className="text-blue-600 text-[10px]">{sortDir === 'asc' ? '▲' : '▼'}</span>;
 }
 
+const ALL_COLS = [
+  { key: 'image',     label: 'Image' },
+  { key: 'barcode',   label: 'Barcode' },
+  { key: 'category',  label: 'Category' },
+  { key: 'selling',   label: 'Sell Price' },
+  { key: 'our_price', label: 'Our Price' },
+  { key: 'stock',     label: 'Stock' },
+  { key: 'status',    label: 'Status' },
+];
+const DEFAULT_COLS = ALL_COLS.map(c => c.key);
+
 export default function ProductsIndex() {
   const { t } = useLocale();
   const { isOnline } = useConnectivity();
   const token = useSelector(selectToken);
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   const searchRef = useRef(null);
   const [exporting, setExporting] = useState(false);
   const [shopName, setShopName] = useState('');
@@ -213,6 +227,26 @@ export default function ProductsIndex() {
     else { setSortBy(col); setSortDir('asc'); }
     setPage(1);
   }
+
+  const [visibleCols, setVisibleCols] = useState(() => {
+    try { return JSON.parse(localStorage.getItem('products_cols') || 'null') || DEFAULT_COLS; }
+    catch { return DEFAULT_COLS; }
+  });
+  const [colsOpen, setColsOpen] = useState(false);
+  const colsRef = useRef(null);
+  useEffect(() => {
+    const h = e => { if (colsRef.current && !colsRef.current.contains(e.target)) setColsOpen(false); };
+    document.addEventListener('mousedown', h);
+    return () => document.removeEventListener('mousedown', h);
+  }, []);
+  function toggleCol(key) {
+    setVisibleCols(prev => {
+      const next = prev.includes(key) ? prev.filter(k => k !== key) : [...prev, key];
+      localStorage.setItem('products_cols', JSON.stringify(next));
+      return next;
+    });
+  }
+  const col = key => visibleCols.includes(key);
 
   const [printModal,   setPrintModal]   = useState(null);  // { product }
   const [printQty,     setPrintQty]     = useState(1);
@@ -320,7 +354,7 @@ export default function ProductsIndex() {
             value={search}
             onChange={e => setSearch(e.target.value)}
             placeholder={t('pos.search_product')}
-            className="w-full pl-9 pr-4 py-2 rounded-lg border border-slate-200 text-sm outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+            className={`w-full pl-9 pr-4 py-2 rounded-lg border text-sm outline-none focus:ring-2 focus:ring-blue-500 ${isDark ? 'bg-[#1f1f1f] border-[#2a2a2a] text-white placeholder-slate-600' : 'bg-white border-slate-200'}`}
           />
           {search.length === 1 && (
             <p className="absolute left-0 top-full mt-1 text-[11px] text-white bg-slate-700 rounded px-2 py-0.5 z-50 whitespace-nowrap shadow">Type 1 more character…</p>
@@ -342,19 +376,19 @@ export default function ProductsIndex() {
         </div>
 
         {/* All / Low Stock / Promo toggle */}
-        <div className="flex rounded-lg border border-slate-200 overflow-hidden bg-white">
+        <div className={`flex rounded-lg border overflow-hidden ${isDark ? 'border-[#2a2a2a] bg-[#141414]' : 'border-slate-200 bg-white'}`}>
           <button
             onClick={() => handleFilterToggle('all')}
             className={`px-4 py-2 text-sm font-medium transition-colors ${
-              filter === 'all' ? 'bg-blue-600 text-white' : 'text-slate-600 hover:bg-slate-50'
+              filter === 'all' ? 'bg-blue-600 text-white' : isDark ? 'text-slate-400 hover:bg-[#1f1f1f]' : 'text-slate-600 hover:bg-slate-50'
             }`}
           >
             {t('lbl.all')}
           </button>
           <button
             onClick={() => handleFilterToggle('low_stock')}
-            className={`flex items-center gap-1.5 px-4 py-2 text-sm font-medium border-l border-slate-200 transition-colors ${
-              filter === 'low_stock' ? 'bg-orange-500 text-white border-orange-500' : 'text-slate-600 hover:bg-slate-50'
+            className={`flex items-center gap-1.5 px-4 py-2 text-sm font-medium border-l transition-colors ${isDark ? 'border-[#2a2a2a]' : 'border-slate-200'} ${
+              filter === 'low_stock' ? 'bg-orange-500 text-white border-orange-500' : isDark ? 'text-slate-400 hover:bg-[#1f1f1f]' : 'text-slate-600 hover:bg-slate-50'
             }`}
           >
             <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -365,8 +399,8 @@ export default function ProductsIndex() {
           </button>
           <button
             onClick={() => handleFilterToggle('promo')}
-            className={`flex items-center gap-1.5 px-4 py-2 text-sm font-medium border-l border-slate-200 transition-colors ${
-              filter === 'promo' ? 'bg-orange-500 text-white border-orange-500' : 'text-slate-600 hover:bg-slate-50'
+            className={`flex items-center gap-1.5 px-4 py-2 text-sm font-medium border-l transition-colors ${isDark ? 'border-[#2a2a2a]' : 'border-slate-200'} ${
+              filter === 'promo' ? 'bg-orange-500 text-white border-orange-500' : isDark ? 'text-slate-400 hover:bg-[#1f1f1f]' : 'text-slate-600 hover:bg-slate-50'
             }`}
           >
             <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -385,7 +419,7 @@ export default function ProductsIndex() {
           )}
           <button
             onClick={() => { setViewAll(v => { localStorage.setItem('products_viewAll', String(!v)); return !v; }); setPage(1); }}
-            className={`flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-lg border transition-colors shadow-sm ${viewAll ? 'bg-slate-800 text-white border-slate-800 hover:bg-slate-700' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}`}
+            className={`flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-lg border transition-colors shadow-sm ${viewAll ? 'bg-slate-800 text-white border-slate-800 hover:bg-slate-700' : isDark ? 'bg-[#1f1f1f] text-slate-300 border-[#2a2a2a] hover:bg-[#252525]' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}`}
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 10h16M4 14h16M4 18h16" />
@@ -416,7 +450,7 @@ export default function ProductsIndex() {
       {/* Mobile cards */}
       <div className="md:hidden space-y-2">
         {(isLoading || isFetching) && (
-          <div className="flex flex-col items-center justify-center py-16 bg-white rounded-xl border border-slate-100 gap-3">
+          <div className={`flex flex-col items-center justify-center py-16 rounded-xl border gap-3 ${isDark ? 'bg-[#141414] border-[#2a2a2a]' : 'bg-white border-slate-100'}`}>
             <svg className="w-8 h-8 animate-spin text-blue-500" fill="none" viewBox="0 0 24 24">
               <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/>
               <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"/>
@@ -425,12 +459,12 @@ export default function ProductsIndex() {
           </div>
         )}
         {!isLoading && !isFetching && rows.length === 0 && (
-          <div className="p-8 text-center text-slate-400 text-sm bg-white rounded-xl border border-slate-100">{isOnline ? t('prod.no_products') : 'No cached products'}</div>
+          <div className={`p-8 text-center text-sm rounded-xl border ${isDark ? 'text-slate-500 bg-[#141414] border-[#2a2a2a]' : 'text-slate-400 bg-white border-slate-100'}`}>{isOnline ? t('prod.no_products') : 'No cached products'}</div>
         )}
         {rows.map(p => {
           const isLow = parseFloat(p.stock_qty) <= parseFloat(p.alert_qty);
           return (
-            <div key={p.id} className="bg-white rounded-xl border border-slate-300 shadow-sm p-4">
+            <div key={p.id} className={`rounded-xl border shadow-sm p-4 ${isDark ? 'bg-[#141414] border-[#2a2a2a]' : 'bg-white border-slate-300'}`}>
               <div className="flex gap-3 mb-3">
                 {/* Image */}
                 {p.image ? (
@@ -447,14 +481,14 @@ export default function ProductsIndex() {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="font-semibold text-slate-800 truncate">{p.name}</p>
-                      {p.name_si && <p className="text-xs text-slate-400 truncate">{p.name_si}</p>}
+                      <p className={`font-semibold truncate ${isDark ? 'text-white' : 'text-slate-800'}`}>{p.name}</p>
+                      {p.name_si && <p className={`text-xs truncate ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>{p.name_si}</p>}
                     </div>
                     <span className={`shrink-0 text-xs px-2 py-0.5 rounded-full font-semibold ${p.active ? 'bg-green-100 text-green-700' : 'bg-slate-100 text-slate-500'}`}>
                       {p.active ? t('lbl.active') : t('lbl.inactive')}
                     </span>
                   </div>
-                  <div className="flex items-center gap-3 mt-1 text-xs text-slate-400">
+                  <div className={`flex items-center gap-3 mt-1 text-xs ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>
                     <span>{p.category?.name || '—'}</span>
                     {p.barcode && <span className="font-mono">{p.barcode}</span>}
                   </div>
@@ -484,7 +518,7 @@ export default function ProductsIndex() {
                   {fmtStock(p.stock_qty, p.unit)}
                 </span>
               </div>
-              <div className="flex gap-2 pt-2 border-t border-slate-200">
+              <div className={`flex gap-2 pt-2 border-t ${isDark ? 'border-[#2a2a2a]' : 'border-slate-200'}`}>
                 <button onClick={() => openPrintModal(p)} disabled={printingIds.has(p.id)}
                   className="flex-1 py-1.5 text-xs font-semibold bg-slate-700 text-white hover:bg-slate-800 rounded-lg transition-colors disabled:opacity-40 flex items-center justify-center gap-1">
                   {printingIds.has(p.id)
@@ -524,61 +558,107 @@ export default function ProductsIndex() {
       </div>
 
       {/* Desktop table */}
-      <div className="hidden md:block bg-white rounded-b-xl shadow-sm border border-slate-300 overflow-hidden">
+      <div className={`hidden md:block rounded-b-xl shadow-sm border overflow-hidden ${isDark ? 'bg-[#141414] border-[#2a2a2a]' : 'bg-white border-slate-300'}`}>
         {(isLoading || isFetching) ? (
           <div className="flex flex-col items-center justify-center py-20 gap-3">
             <svg className="w-8 h-8 animate-spin text-blue-500" fill="none" viewBox="0 0 24 24">
               <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/>
               <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"/>
             </svg>
-            <span className="text-sm text-slate-400">{t('lbl.loading')}</span>
+            <span className={`text-sm ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>{t('lbl.loading')}</span>
           </div>
         ) : (
+          <>
+          {/* MUI-style table toolbar */}
+          <div className={`flex items-center justify-between px-4 py-2 border-b ${isDark ? 'border-[#2a2a2a]' : 'border-slate-200'}`}>
+            <span className={`text-xs font-medium ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>
+              {rows.length} {t('nav.products')}
+            </span>
+            <div ref={colsRef} className="relative">
+              <button onClick={() => setColsOpen(o => !o)}
+                className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors ${
+                  colsOpen
+                    ? isDark ? 'bg-blue-900/30 border-blue-700/50 text-blue-400' : 'bg-blue-50 border-blue-300 text-blue-700'
+                    : isDark ? 'border-[#2a2a2a] text-slate-400 hover:bg-[#1f1f1f]' : 'border-slate-200 text-slate-600 hover:bg-slate-50'
+                }`}>
+                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/>
+                </svg>
+                Columns
+                <svg className={`w-3 h-3 transition-transform ${colsOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7"/>
+                </svg>
+              </button>
+              {colsOpen && (
+                <div className={`absolute right-0 z-50 mt-1 rounded-xl border shadow-2xl overflow-hidden w-48 ${isDark ? 'bg-[#141414] border-[#2a2a2a]' : 'bg-white border-slate-200'}`}>
+                  <div className={`px-3 py-2 text-[10px] font-bold uppercase tracking-wider border-b ${isDark ? 'text-slate-500 border-[#2a2a2a]' : 'text-slate-400 border-slate-100'}`}>
+                    Show / Hide Columns
+                  </div>
+                  <div className="p-1.5">
+                    {ALL_COLS.map(c => (
+                      <label key={c.key} className={`flex items-center gap-2.5 px-2 py-1.5 rounded-lg cursor-pointer transition-colors ${isDark ? 'hover:bg-[#1f1f1f]' : 'hover:bg-slate-50'}`}>
+                        <input type="checkbox" checked={visibleCols.includes(c.key)} onChange={() => toggleCol(c.key)}
+                          className="w-4 h-4 rounded accent-blue-600 cursor-pointer" />
+                        <span className={`text-sm ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>{c.label}</span>
+                        {visibleCols.includes(c.key)
+                          ? <svg className="w-3.5 h-3.5 ml-auto text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                          : <svg className="w-3.5 h-3.5 ml-auto text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/></svg>
+                        }
+                      </label>
+                    ))}
+                  </div>
+                  <div className={`px-3 py-2 border-t ${isDark ? 'border-[#2a2a2a]' : 'border-slate-100'}`}>
+                    <button onClick={() => { setVisibleCols(DEFAULT_COLS); localStorage.setItem('products_cols', JSON.stringify(DEFAULT_COLS)); }}
+                      className={`w-full text-xs font-medium py-1 rounded-lg transition-colors ${isDark ? 'text-blue-400 hover:bg-[#1f1f1f]' : 'text-blue-600 hover:bg-blue-50'}`}>
+                      Show all columns
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="bg-slate-200 border-b border-slate-300">
+              <thead className={`border-b ${isDark ? 'bg-[#1a1a1a] border-[#2a2a2a]' : 'bg-slate-200 border-slate-300'}`}>
                 <tr>
-                  <th className="px-4 py-3 w-10"></th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">
+                  {col('image') && <th className="px-4 py-3 w-10"></th>}
+                  <th className={`px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
                     <button onClick={() => toggleSort('name')} className="flex items-center gap-1 hover:text-blue-600 transition-colors">
                       {t('th.product')}
                       <SortIcon col="name" sortBy={sortBy} sortDir={sortDir} />
                     </button>
                   </th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">{t('prod.barcode')}</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">{t('prod.category')}</th>
-                  <th className="px-4 py-3 text-right text-xs font-semibold text-slate-600 uppercase tracking-wider">
+                  {col('barcode')   && <th className={`px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>{t('prod.barcode')}</th>}
+                  {col('category')  && <th className={`px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>{t('prod.category')}</th>}
+                  {col('selling')   && <th className={`px-4 py-3 text-right text-xs font-semibold uppercase tracking-wider ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
                     <button onClick={() => toggleSort('selling')} className="flex items-center justify-end gap-1 w-full hover:text-blue-600 transition-colors">
-                      {t('prod.sell_price')}
-                      <SortIcon col="selling" sortBy={sortBy} sortDir={sortDir} />
+                      {t('prod.sell_price')} <SortIcon col="selling" sortBy={sortBy} sortDir={sortDir} />
                     </button>
-                  </th>
-                  <th className="px-4 py-3 text-right text-xs font-semibold text-slate-600 uppercase tracking-wider">
+                  </th>}
+                  {col('our_price') && <th className={`px-4 py-3 text-right text-xs font-semibold uppercase tracking-wider ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
                     <button onClick={() => toggleSort('our')} className="flex items-center justify-end gap-1 w-full hover:text-blue-600 transition-colors">
-                      {t('lbl.our_price')}
-                      <SortIcon col="our" sortBy={sortBy} sortDir={sortDir} />
+                      {t('lbl.our_price')} <SortIcon col="our" sortBy={sortBy} sortDir={sortDir} />
                     </button>
-                  </th>
-                  <th className="px-4 py-3 text-right text-xs font-semibold text-slate-600 uppercase tracking-wider">
+                  </th>}
+                  {col('stock')     && <th className={`px-4 py-3 text-right text-xs font-semibold uppercase tracking-wider ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
                     <button onClick={() => toggleSort('stock')} className="flex items-center justify-end gap-1 w-full hover:text-blue-600 transition-colors">
-                      {t('prod.stock')}
-                      <SortIcon col="stock" sortBy={sortBy} sortDir={sortDir} />
+                      {t('prod.stock')} <SortIcon col="stock" sortBy={sortBy} sortDir={sortDir} />
                     </button>
-                  </th>
-                  <th className="px-4 py-3 text-center text-xs font-semibold text-slate-600 uppercase tracking-wider">{t('th.status')}</th>
-                  <th className="px-4 py-3 text-right text-xs font-semibold text-slate-600 uppercase tracking-wider">{t('th.actions')}</th>
+                  </th>}
+                  {col('status')    && <th className={`px-4 py-3 text-center text-xs font-semibold uppercase tracking-wider ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>{t('th.status')}</th>}
+                  <th className={`px-4 py-3 text-right text-xs font-semibold uppercase tracking-wider ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>{t('th.actions')}</th>
                 </tr>
               </thead>
               <tbody>
                 {rows.map(p => {
                   const isLow = parseFloat(p.stock_qty) <= parseFloat(p.alert_qty);
                   return (
-                    <tr key={p.id} className="odd:bg-white even:bg-slate-50 hover:bg-blue-50 border-b border-slate-300 transition-colors">
-                      <td className="px-4 py-3">
+                    <tr key={p.id} className={`border-b transition-colors ${isDark ? 'odd:bg-[#141414] even:bg-[#181818] hover:bg-[#1f2937] border-[#1f1f1f]' : 'odd:bg-white even:bg-slate-50 hover:bg-blue-50 border-slate-300'}`}>
+                      {col('image') && <td className="px-4 py-3">
                         {p.image ? (
-                          <img src={p.image} alt={p.name} className="w-9 h-9 rounded-lg object-cover border border-slate-100" />
+                          <img src={p.image} alt={p.name} className={`w-9 h-9 rounded-lg object-cover border ${isDark ? 'border-[#2a2a2a]' : 'border-slate-100'}`} />
                         ) : (
-                          <div className="w-9 h-9 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-300">
+                          <div className={`w-9 h-9 rounded-lg flex items-center justify-center ${isDark ? 'bg-[#1f1f1f] border border-[#2a2a2a] text-slate-600' : 'bg-slate-100 border border-slate-200 text-slate-300'}`}>
                             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                               <rect x="3" y="3" width="18" height="18" rx="2" strokeWidth={1.5}/>
                               <circle cx="8.5" cy="8.5" r="1.5" strokeWidth={1.5}/>
@@ -586,31 +666,31 @@ export default function ProductsIndex() {
                             </svg>
                           </div>
                         )}
-                      </td>
+                      </td>}
                       <td className="px-4 py-3">
-                        <p className="font-semibold text-slate-800">{p.name}</p>
-                        {p.name_si && <p className="text-xs text-slate-400">{p.name_si}</p>}
+                        <p className={`font-semibold ${isDark ? 'text-white' : 'text-slate-800'}`}>{p.name}</p>
+                        {p.name_si && <p className={`text-xs ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>{p.name_si}</p>}
                       </td>
-                      <td className="px-4 py-3 font-mono text-xs text-slate-500">{p.barcode || '—'}</td>
-                      <td className="px-4 py-3 text-slate-500 text-xs">{p.category?.name || '—'}</td>
-                      <td className="px-4 py-3 text-right">
-                        <span className="font-semibold text-slate-700">{fmtPrice(p.selling_price)}</span>
-                      </td>
-                      <td className="px-4 py-3 text-right">
+                      {col('barcode')   && <td className={`px-4 py-3 font-mono text-xs ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>{p.barcode || '—'}</td>}
+                      {col('category')  && <td className={`px-4 py-3 text-xs ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>{p.category?.name || '—'}</td>}
+                      {col('selling')   && <td className="px-4 py-3 text-right">
+                        <span className={`font-semibold ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>{fmtPrice(p.selling_price)}</span>
+                      </td>}
+                      {col('our_price') && <td className="px-4 py-3 text-right">
                         {p.our_price
                           ? <span className="font-bold text-orange-500">{fmtPrice(p.our_price)}</span>
-                          : <span className="text-slate-300">—</span>}
-                      </td>
-                      <td className="px-4 py-3 text-right">
-                        <span className={`font-medium ${isLow ? 'text-red-600' : 'text-slate-700'}`}>
+                          : <span className={isDark ? 'text-slate-600' : 'text-slate-300'}>—</span>}
+                      </td>}
+                      {col('stock')     && <td className="px-4 py-3 text-right">
+                        <span className={`font-medium ${isLow ? 'text-red-600' : isDark ? 'text-slate-300' : 'text-slate-700'}`}>
                           {fmtStock(p.stock_qty, p.unit)}
                         </span>
-                      </td>
-                      <td className="px-4 py-3 text-center">
+                      </td>}
+                      {col('status')    && <td className="px-4 py-3 text-center">
                         <span className={`inline-block text-xs px-2.5 py-0.5 rounded-full font-semibold ${p.active ? 'bg-green-100 text-green-700' : 'bg-slate-100 text-slate-500'}`}>
                           {p.active ? t('lbl.active') : t('lbl.inactive')}
                         </span>
-                      </td>
+                      </td>}
                       <td className="px-4 py-3 text-right">
                         <div className="flex items-center justify-end gap-1.5">
                           <button onClick={() => openPrintModal(p)} disabled={printingIds.has(p.id)}
@@ -641,16 +721,17 @@ export default function ProductsIndex() {
                   );
                 })}
                 {rows.length === 0 && (
-                  <tr><td colSpan={9} className="px-4 py-10 text-center text-slate-400">{t('prod.no_products')}</td></tr>
+                  <tr><td colSpan={2 + visibleCols.length} className={`px-4 py-10 text-center ${isDark ? 'text-slate-600' : 'text-slate-400'}`}>{t('prod.no_products')}</td></tr>
                 )}
               </tbody>
             </table>
           </div>
+          </>
         )}
         {!viewAll && data && data.last_page > 1 && (() => {
           const last = data.last_page;
           const pages = [];
-          const btnCls = p => `px-3 py-1 rounded-lg border transition-colors ${p === page ? 'bg-blue-600 text-white border-blue-600' : 'border-slate-200 hover:bg-slate-50'}`;
+          const btnCls = p => `px-3 py-1 rounded-lg border transition-colors ${p === page ? 'bg-blue-600 text-white border-blue-600' : isDark ? 'border-[#2a2a2a] hover:bg-[#1f1f1f]' : 'border-slate-200 hover:bg-slate-50'}`;
           // Build page numbers: always show first, last, current ±2, with '…' gaps
           const visible = new Set([1, last]);
           for (let p = Math.max(1, page - 2); p <= Math.min(last, page + 2); p++) visible.add(p);
@@ -660,15 +741,15 @@ export default function ProductsIndex() {
             pages.push(p);
           });
           return (
-            <div className="flex items-center justify-between px-4 py-3 border-t border-slate-300 text-sm text-slate-500">
+            <div className={`flex items-center justify-between px-4 py-3 border-t text-sm ${isDark ? 'border-[#2a2a2a] text-slate-500' : 'border-slate-300 text-slate-500'}`}>
               <span>{data.total} {t('nav.products')}</span>
               <div className="flex items-center gap-1">
-                <button disabled={page <= 1} onClick={() => setPage(p => p - 1)} className="px-3 py-1 rounded-lg border border-slate-200 disabled:opacity-40 hover:bg-slate-50 transition-colors">‹</button>
+                <button disabled={page <= 1} onClick={() => setPage(p => p - 1)} className={`px-3 py-1 rounded-lg border disabled:opacity-40 transition-colors ${isDark ? 'border-[#2a2a2a] hover:bg-[#1f1f1f]' : 'border-slate-200 hover:bg-slate-50'}`}>‹</button>
                 {pages.map((p, i) => p === '…'
                   ? <span key={`e${i}`} className="px-2 text-slate-400 select-none">…</span>
                   : <button key={p} onClick={() => setPage(p)} className={btnCls(p)}>{p}</button>
                 )}
-                <button disabled={page >= last} onClick={() => setPage(p => p + 1)} className="px-3 py-1 rounded-lg border border-slate-200 disabled:opacity-40 hover:bg-slate-50 transition-colors">›</button>
+                <button disabled={page >= last} onClick={() => setPage(p => p + 1)} className={`px-3 py-1 rounded-lg border disabled:opacity-40 transition-colors ${isDark ? 'border-[#2a2a2a] hover:bg-[#1f1f1f]' : 'border-slate-200 hover:bg-slate-50'}`}>›</button>
               </div>
             </div>
           );
@@ -680,22 +761,22 @@ export default function ProductsIndex() {
     {printModal && (
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40"
            onClick={e => { if (e.target === e.currentTarget) setPrintModal(null); }}>
-        <div className="bg-white rounded-2xl shadow-2xl w-72 max-w-[calc(100vw-2rem)] mx-4 p-6">
-          <h3 className="font-bold text-slate-800 text-base mb-1">{t('btn.print')} Barcode</h3>
-          <p className="text-sm text-slate-500 mb-4 truncate">{printModal.product.name}</p>
+        <div className={`rounded-2xl shadow-2xl w-72 max-w-[calc(100vw-2rem)] mx-4 p-6 ${isDark ? 'bg-[#141414]' : 'bg-white'}`}>
+          <h3 className={`font-bold text-base mb-1 ${isDark ? 'text-white' : 'text-slate-800'}`}>{t('btn.print')} Barcode</h3>
+          <p className={`text-sm mb-4 truncate ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>{printModal.product.name}</p>
 
-          <label className="block text-xs font-semibold text-slate-600 mb-1">Number of copies</label>
+          <label className={`block text-xs font-semibold mb-1 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>Number of copies</label>
           <input
             type="number" min="1" max="100" value={printQty}
             onChange={e => setPrintQty(e.target.value)}
             onKeyDown={e => { if (e.key === 'Enter') confirmPrint(); }}
             autoFocus
-            className="w-full border-2 border-slate-200 rounded-xl px-3 py-2 text-xl font-bold text-center outline-none focus:border-blue-400 mb-5"
+            className={`w-full border-2 rounded-xl px-3 py-2 text-xl font-bold text-center outline-none focus:border-blue-400 mb-5 ${isDark ? 'bg-[#1f1f1f] border-[#2a2a2a] text-white' : 'border-slate-200'}`}
           />
 
           <div className="flex gap-2">
             <button onClick={() => setPrintModal(null)}
-              className="flex-1 py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-600 hover:bg-slate-50 transition-colors">
+              className={`flex-1 py-2 rounded-xl border text-sm font-semibold transition-colors ${isDark ? 'border-[#2a2a2a] text-slate-400 hover:bg-[#1f1f1f]' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}`}>
               {t('btn.cancel')}
             </button>
             <button onClick={confirmPrint}

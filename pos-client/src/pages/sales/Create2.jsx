@@ -1,6 +1,7 @@
 import { useState, useRef, useCallback, useMemo, useEffect } from 'react';
 import { printReceipt } from '../../lib/buildReceiptHtml';
 import { createPortal } from 'react-dom';
+import JsBarcode from 'jsbarcode';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { logout, selectCurrentUser, selectRole, selectToken, selectAllFeatures } from '../../features/auth/authSlice';
@@ -40,6 +41,26 @@ function applyTierDiscount(item) {
   const sorted = [...item.discount_tiers].sort((a, b) => b.min_qty - a.min_qty);
   const matched = sorted.find(t => item.qty >= t.min_qty);
   return { ...item, discount: matched ? matched.discount : 0 };
+}
+
+function printBarcodeLabel(item, shopName = '') {
+  const code = item.barcode || String(item.product_id || '').padStart(6, '0');
+  if (!code) return;
+  const isEan13 = /^\d{13}$/.test(code);
+  const isEan8  = /^\d{8}$/.test(code);
+  const fmt = isEan13 ? 'EAN13' : isEan8 ? 'EAN8' : 'CODE128';
+  const svgNode = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  try { JsBarcode(svgNode, code, { format: fmt, width: 1.0, height: 16, displayValue: false, margin: 0 }); }
+  catch { JsBarcode(svgNode, code, { format: 'CODE128', width: 1.0, height: 16, displayValue: false, margin: 0 }); }
+  const price = item.our_price ?? item.unit_price ?? item.selling_price ?? 0;
+  const css = `@page{size:30mm 20mm;margin:0}*{box-sizing:border-box;margin:0;padding:0}.label{width:30mm;height:20mm;overflow:hidden;font-family:Arial,sans-serif;text-align:center;padding:1mm;padding-top:2mm;display:flex;flex-direction:column;align-items:center;justify-content:center}svg{display:block;width:22mm;height:auto}p{font-size:4pt;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:26mm}.shop{font-weight:bold;font-size:6pt;text-transform:uppercase}.name{font-weight:bold;font-size:7pt}.price{font-weight:bold;font-size:8pt}`;
+  const html = `<!DOCTYPE html><html><head><style>${css}</style></head><body><div class="label">${shopName ? `<p class="shop">${shopName}</p>` : ''}${svgNode.outerHTML}<p class="name">${(item.name_si || item.name).replace(/</g,'&lt;')}</p><p class="price">Rs. ${Number(price).toFixed(2)}</p></div></body></html>`;
+  if (window.electronAPI?.printBarcode) { window.electronAPI.printBarcode(html, { copies: 1 }); return; }
+  const win = window.open('', '_blank', 'width=380,height=260');
+  if (!win) return;
+  win.document.open();
+  win.document.write(html.replace('</head>', '<script>setTimeout(()=>window.print(),300)<\/script></head>'));
+  win.document.close();
 }
 
 // ─── Icons ────────────────────────────────────────────────────────────────────
@@ -206,7 +227,7 @@ function CartItemZoomModal({ item, onChange, onRemove, onClose }) {
 }
 
 // ─── Cart Row ─────────────────────────────────────────────────────────────────
-function CartRow({ item, onChange, onRemove, onZoom, onEnter, onArrow, highlight, isSinhala }) {
+function CartRow({ item, onChange, onRemove, onZoom, onPrint, onEnter, onArrow, highlight, isSinhala }) {
   const qtyRef      = useRef(null);
   const sellRef     = useRef(null);
   const unitRef     = useRef(null);
@@ -230,7 +251,7 @@ function CartRow({ item, onChange, onRemove, onZoom, onEnter, onArrow, highlight
 
   return (
     <div className={`grid items-center gap-2 px-4 py-1.5 text-sm transition-all duration-700 border-b border-slate-200 ${highlight ? 'bg-red-100 ring-2 ring-red-200' : overStock ? 'bg-orange-50' : 'bg-slate-100 hover:bg-slate-200'}`}
-      style={{ gridTemplateColumns: 'minmax(0,1fr) 60px 88px 88px 72px 92px 24px' }}>
+      style={{ gridTemplateColumns: 'minmax(0,1fr) 60px 88px 88px 72px 92px 24px 24px' }}>
       <button type="button" onClick={onZoom} className="min-w-0 text-left">
         <p className="font-semibold text-slate-800 leading-tight flex items-center gap-1.5">
           <span className="truncate">{isSinhala && item.name_si ? item.name_si : item.name}</span>
@@ -262,6 +283,9 @@ function CartRow({ item, onChange, onRemove, onZoom, onEnter, onArrow, highlight
         placeholder="0"
         className="cart-cell-input text-right rounded-lg border border-slate-200 px-1.5 py-1 text-sm outline-none focus:ring-1 focus:ring-blue-500 w-full" />
       <p className="text-right font-bold text-slate-800 text-base">{Number(item.total||0).toLocaleString('en-LK',{minimumFractionDigits:2})}</p>
+      <button onClick={onPrint} title="Print barcode label" className="text-slate-400 hover:text-blue-600 transition-colors flex items-center justify-center w-6 h-6">
+        <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 7V5a1 1 0 011-1h2M4 17v2a1 1 0 001 1h2M20 7V5a1 1 0 00-1-1h-2M20 17v2a1 1 0 01-1 1h-2M8 7h8M8 17h8M8 12h8"/></svg>
+      </button>
       <button onClick={onRemove} className="text-red-400 hover:text-red-600 transition-colors flex items-center justify-center w-6 h-6">
         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
       </button>
@@ -471,8 +495,15 @@ export default function SalesCreate() {
   const addToCartRef = useRef(null);
   const fetchBatchesAndAddRef = useRef(null);
 
-  // Cart
-  const [cart, setCart]         = useState([]);
+  // Cart — persisted to localStorage
+  const [cart, setCart]         = useState(() => {
+    try { return JSON.parse(localStorage.getItem('pos_cart') || 'null') || []; }
+    catch { return []; }
+  });
+  useEffect(() => {
+    localStorage.setItem('pos_cart', JSON.stringify(cart));
+    window.dispatchEvent(new CustomEvent('pos-cart-change', { detail: { count: cart.length } }));
+  }, [cart]);
   const [highlights, setHl]     = useState({});
   const [sizePicker, setSizePicker] = useState(null);
   const [batchPicker, setBatchPicker] = useState(null);
@@ -534,6 +565,13 @@ export default function SalesCreate() {
   // Category drawer
   const [drawerCategory, setDrawerCategory] = useState(null); // { id, name } | null
   const [drawerSearch, setDrawerSearch]     = useState('');
+
+  // Help / shortcut cheatsheet
+  const [showHelp, setShowHelp] = useState(false);
+
+  // Pay-amount modal (shown when F10/Complete pressed with no cash amount entered)
+  const [payModal, setPayModal] = useState(null); // null | { saveOnly, redirectAndPrint, withSms }
+  const [payModalAmt, setPayModalAmt] = useState('');
 
   // Return modal
   const [showReturn, setShowReturn] = useState(false);
@@ -648,7 +686,18 @@ export default function SalesCreate() {
   // ─── Keyboard shortcuts ───────────────────────────────────────────────────
   useEffect(() => {
     const onKey = e => {
-      if (document.activeElement?.tagName === 'INPUT' && e.key !== 'F10' && e.key !== 'F11') return;
+      const activeEl = document.activeElement;
+      const inInput  = activeEl?.tagName === 'INPUT';
+      // Allow F-keys always; allow Backspace/- when the scan input is focused but empty
+      const scanEmpty = activeEl === scanRef.current && !scanRef.current?.value;
+      if (inInput && !['F1','F2','F3','F4','F5','F10','F11'].includes(e.key) && !(scanEmpty && (e.key === 'Backspace' || e.key === '-'))) return;
+
+      if (e.key === '?')      { e.preventDefault(); setShowHelp(h => !h); }
+      if (e.key === 'Escape') { setShowHelp(false); }
+      if ((e.key === 'Backspace' || e.key === '-') && (!inInput || scanEmpty)) {
+        e.preventDefault();
+        setCart(prev => prev.length > 0 ? prev.slice(0, -1) : prev);
+      }
       if (e.key === 'F1')  { e.preventDefault(); scanRef.current?.focus(); }
       if (e.key === 'F2')  { e.preventDefault(); setPayMethod('cash');   setTimeout(() => cashInputRef.current?.focus(), 50); }
       if (e.key === 'F3')  { e.preventDefault(); setPayMethod('card'); }
@@ -657,8 +706,8 @@ export default function SalesCreate() {
       if (e.key === 'F10') { e.preventDefault(); if (cart.length > 0 && total > 0 && !completeSaleInFlight.current) handleCompleteSale(false, true); }
       if (e.key === 'F11') { e.preventDefault(); if (cart.length > 0 && total > 0 && !completeSaleInFlight.current) handleCompleteSale(true); }
     };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
   }, [cart, total, payMethod, cashPaid, cardRef, splitCash, splitCardRef, customer]);
 
   // ─── Global barcode scan — silent cart-add from any focus position ────────
@@ -938,13 +987,20 @@ export default function SalesCreate() {
   const completeSaleInFlight = useRef(false);
 
   // ─── Complete sale ────────────────────────────────────────────────────────
-  async function handleCompleteSale(saveOnly = false, redirectAndPrint = false, withSms = false) {
+  async function handleCompleteSale(saveOnly = false, redirectAndPrint = false, withSms = false, forceCashPaid = null) {
     if (completeSaleInFlight.current) return;
     setErr('');
+
+    const cashNum = parseFloat(forceCashPaid ?? cashPaid) || 0;
 
     // Validate before locking — so failed validation never traps the flag
     if (payMethod === 'credit' && !customer) { setCustErr(t('lbl.credit_warn')); return; }
     if (payMethod === 'split' && splitMode === 'credit' && !customer) { setCustErr(t('lbl.credit_warn')); return; }
+    if (payMethod === 'cash' && !saveOnly && !cashPaid && !forceCashPaid) {
+      setPayModalAmt('');
+      setPayModal({ saveOnly, redirectAndPrint, withSms });
+      return;
+    }
     if (payMethod === 'cash' && !saveOnly && cashNum < total) {
       setErr('Cash paid is less than total');
       cashInputRef.current?.focus();
@@ -1098,6 +1154,7 @@ export default function SalesCreate() {
   // ─── Render ───────────────────────────────────────────────────────────────
   return (
     <div className="flex-1 flex flex-col bg-slate-100 min-h-0 overflow-hidden">
+      <style>{`@keyframes payModalIn{from{opacity:0;transform:scale(0.15) translateY(60px)}to{opacity:1;transform:scale(1) translateY(0)}}`}</style>
 
       {/* Out of stock full-screen flash */}
       {outOfStock && (
@@ -1189,15 +1246,16 @@ export default function SalesCreate() {
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
-          {/* Day End */}
-          <button className="hidden sm:flex items-center gap-1.5 bg-blue-500 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg hover:bg-blue-400 transition-colors">
-            {Icon.sun} <span className="hidden md:inline">{t('rep.day_end')}</span>
-          </button>
-
           {/* Return */}
           <button onClick={() => { setShowReturn(true); setReturnInvoiceNo(''); setReturnSaleId(null); setReturnSaleData(null); setReturnErr(''); setReturnDone(null); }}
-            className="hidden sm:flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg border border-red-500/40 text-red-400 hover:bg-red-500/20 transition-colors">
+            className="hidden sm:flex items-center gap-1.5 text-sm font-bold px-4 py-2 rounded-lg border border-red-500/50 text-red-400 hover:bg-red-500/20 transition-colors">
             ↩ Return
+          </button>
+
+          {/* Keyboard shortcuts help */}
+          <button onClick={() => setShowHelp(h => !h)} title="Keyboard shortcuts (?)"
+            className={`flex items-center justify-center w-8 h-8 rounded-lg border text-xs font-bold transition-colors ${showHelp ? 'bg-blue-600 border-blue-600 text-white' : 'border-slate-600 text-slate-400 hover:bg-slate-700 hover:text-white'}`}>
+            ?
           </button>
 
           {/* Held bills badge */}
@@ -1333,7 +1391,7 @@ export default function SalesCreate() {
               <>
                 {/* Cart header */}
                 <div className="grid gap-2 px-4 py-2 text-xs font-bold text-white uppercase tracking-wider border-b border-slate-300 sticky top-0 bg-slate-900"
-                  style={{ gridTemplateColumns: '40px minmax(0,1fr) 60px 88px 88px 72px 92px 24px' }}>
+                  style={{ gridTemplateColumns: '40px minmax(0,1fr) 60px 88px 88px 72px 92px 24px 24px' }}>
                   <span></span>
                   <span>{t('th.product')}</span>
                   <span className="text-right">{t('th.qty')}</span>
@@ -1341,6 +1399,7 @@ export default function SalesCreate() {
                   <span className="text-right">{t('lbl.our_price')}</span>
                   <span className="text-right">{t('lbl.discount')}</span>
                   <span className="text-right">{t('th.total')}</span>
+                  <span></span>
                   <span></span>
                 </div>
                 <div className="py-1 space-y-0.5">
@@ -1355,6 +1414,7 @@ export default function SalesCreate() {
                       }))}
                       onRemove={() => setCart(prev => prev.filter((_, j) => j !== i))}
                       onZoom={() => setZoomed({ item, idx: i })}
+                      onPrint={() => printBarcodeLabel(item, settings?.shop_name || '')}
                       onEnter={() => scanRef.current?.focus()}
                       onArrow={dir => {
                         const inputs = document.querySelectorAll('.cart-qty-input');
@@ -2016,6 +2076,125 @@ export default function SalesCreate() {
           onRemove={() => setCart(prev => prev.filter((_, j) => j !== zoomedItem.idx))}
           onClose={() => setZoomed(null)}
         />
+      )}
+
+      {/* ── Cash amount modal ── */}
+      {payModal && (
+        <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden"
+          style={{ animation: 'payModalIn 180ms cubic-bezier(0.34,1.56,0.64,1) both', transformOrigin: 'bottom center' }}>
+            {/* Header */}
+            <div className="bg-gradient-to-br from-green-600 to-green-800 px-6 py-4">
+              <p className="text-green-200 text-xs font-semibold uppercase tracking-wider mb-1">Cash Received</p>
+              <p className="text-white text-4xl font-extrabold tracking-tight">
+                Rs. {total.toLocaleString('en-LK', { minimumFractionDigits: 2 })}
+              </p>
+              <p className="text-green-300 text-sm mt-0.5">Total to collect</p>
+            </div>
+
+            {/* Input */}
+            <div className="px-6 pt-5 pb-2">
+              <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Amount Tendered</label>
+              <input
+                autoFocus
+                type="number" inputMode="decimal" min="0" step="0.01"
+                value={payModalAmt}
+                onChange={e => setPayModalAmt(e.target.value)}
+                onFocus={e => e.target.select()}
+                onKeyDown={e => {
+                  if (e.key === 'Enter') {
+                    const amt = parseFloat(payModalAmt);
+                    if (!amt || amt < total) return;
+                    setCashPaid(String(amt));
+                    setPayModal(null);
+                    setTimeout(() => cashInputRef.current?.focus(), 50);
+                  }
+                  if (e.key === 'Escape') setPayModal(null);
+                }}
+                placeholder={total.toFixed(2)}
+                className="w-full text-3xl font-extrabold text-right rounded-xl border-2 border-green-400 px-4 py-3 outline-none focus:border-green-600 text-slate-800 tracking-tight"
+              />
+              {/* Quick amounts */}
+              <div className="flex gap-2 mt-3">
+                {[0, 50, 100, 200].map(extra => {
+                  const snap = Math.ceil(total / 100) * 100 + extra;
+                  return (
+                    <button key={extra} type="button"
+                      onClick={() => setPayModalAmt(String(snap))}
+                      className={`flex-1 py-2 rounded-lg text-sm font-bold border transition-colors ${parseFloat(payModalAmt) === snap ? 'bg-green-600 text-white border-green-600' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}`}>
+                      {snap.toLocaleString('en-LK')}
+                    </button>
+                  );
+                })}
+              </div>
+              {/* Change */}
+              {parseFloat(payModalAmt) > 0 && (
+                <div className={`mt-3 flex items-center justify-between px-4 py-2.5 rounded-xl ${parseFloat(payModalAmt) >= total ? 'bg-green-50 border border-green-200' : 'bg-red-50 border border-red-200'}`}>
+                  <span className="text-sm font-semibold text-slate-600">{parseFloat(payModalAmt) >= total ? 'Change' : 'Short'}</span>
+                  <span className={`text-xl font-extrabold ${parseFloat(payModalAmt) >= total ? 'text-green-700' : 'text-red-600'}`}>
+                    Rs. {Math.abs(parseFloat(payModalAmt) - total).toLocaleString('en-LK', { minimumFractionDigits: 2 })}
+                  </span>
+                </div>
+              )}
+            </div>
+
+            {/* Actions */}
+            <div className="flex gap-3 px-6 pb-5 pt-3">
+              <button onClick={() => setPayModal(null)}
+                className="flex-1 py-3 border border-slate-200 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50 transition-colors">
+                Cancel
+              </button>
+              <button
+                disabled={!parseFloat(payModalAmt) || parseFloat(payModalAmt) < total}
+                onClick={() => {
+                  const amt = parseFloat(payModalAmt);
+                  setCashPaid(String(amt));
+                  setPayModal(null);
+                  setTimeout(() => cashInputRef.current?.focus(), 50);
+                }}
+                className="flex-1 py-3 bg-green-600 hover:bg-green-700 disabled:opacity-40 disabled:cursor-not-allowed text-white rounded-xl text-sm font-bold transition-colors">
+                Confirm
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ── Keyboard shortcut cheatsheet ── */}
+      {showHelp && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4" onClick={() => setShowHelp(false)}>
+          <div className="bg-[#1a1a1a] border border-[#2a2a2a] rounded-2xl shadow-2xl w-full max-w-md" onClick={e => e.stopPropagation()}>
+            <div className="flex items-center justify-between px-6 py-4 border-b border-[#2a2a2a]">
+              <div>
+                <h2 className="text-base font-bold text-white">Keyboard Shortcuts</h2>
+                <p className="text-xs text-slate-500 mt-0.5">Press <kbd className="px-1.5 py-0.5 rounded bg-slate-700 text-slate-300 text-[11px] font-mono">?</kbd> or <kbd className="px-1.5 py-0.5 rounded bg-slate-700 text-slate-300 text-[11px] font-mono">Esc</kbd> to close</p>
+              </div>
+              <button onClick={() => setShowHelp(false)} className="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-white hover:bg-[#2a2a2a] text-xl leading-none">&times;</button>
+            </div>
+            <div className="p-5 space-y-1.5">
+              {[
+                { key: 'F1',       desc: 'Focus barcode / search input' },
+                { key: 'F2',       desc: 'Cash payment' },
+                { key: 'F3',       desc: 'Card payment' },
+                { key: 'F4',       desc: 'Credit payment' },
+                { key: 'F5',       desc: 'Split payment (cash + card/credit)' },
+                { key: 'F10',      desc: 'Complete sale — print receipt' },
+                { key: 'F11',      desc: 'Complete sale — no print' },
+                { key: '↑ / ↓',   desc: 'Navigate cart rows' },
+                { key: '← / →',   desc: 'Navigate fields within a row' },
+                { key: 'Enter',    desc: 'Return focus to barcode input' },
+                { key: '⌫ / −',    desc: 'Remove last cart item (when not in input)' },
+                { key: '3 * cola', desc: 'Scan with qty prefix (e.g. 3×cola)' },
+                { key: '?',        desc: 'Toggle this help panel' },
+              ].map(({ key, desc }) => (
+                <div key={key} className="flex items-center gap-3">
+                  <kbd className="shrink-0 min-w-[80px] text-center px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 text-xs font-mono font-semibold">{key}</kbd>
+                  <span className="text-sm text-slate-400">{desc}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
       )}
 
       {/* Quick add customer */}

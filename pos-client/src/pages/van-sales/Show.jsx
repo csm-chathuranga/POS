@@ -8,6 +8,8 @@ import {
   useDeleteVanTripMutation, useCreateTransferMutation,
 } from '../../features/van-sales/vanSalesApi';
 import { useGetProductsQuery } from '../../features/products/productsApi';
+import { useTheme } from '../../contexts/ThemeContext';
+import DatePicker from '../../components/DatePicker';
 
 const fmt  = n => Number(n || 0).toLocaleString('en-LK', { minimumFractionDigits: 2 });
 const fmtD = d => d ? new Date(d).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : '—';
@@ -106,6 +108,8 @@ function ProductPicker({ value, onSelect, afterSelect }) {
 
 function DailyModal({ tripId, existing, onClose }) {
   const init = existing || {};
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   const [date, setDate]         = useState(init.date || today());
   const [handover, setHandover] = useState(init.cash_handover ?? '');
   const [notes, setNotes]       = useState(init.notes || '');
@@ -136,8 +140,7 @@ function DailyModal({ tripId, existing, onClose }) {
           {err && <p className="text-sm text-red-600 bg-red-50 border border-red-100 rounded-xl px-3 py-2">{err}</p>}
           <div>
             <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Date *</label>
-            <input type="date" value={date} onChange={e => setDate(e.target.value)} required
-              className="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+            <DatePicker value={date} onChange={v => setDate(v)} isDark={isDark} />
           </div>
           <div>
             <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Cash In (Rs.)</label>
@@ -169,6 +172,8 @@ function DailyModal({ tripId, existing, onClose }) {
 const EMPTY_ITEM = { variant_name: '', quantity: '', unit_price: '', unit_cost: '' };
 
 function RefillModal({ tripId, existingItems: seedItems, onClose }) {
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   const [date, setDate]   = useState(today());
   const [notes, setNotes] = useState('');
   const [items, setItems] = useState(
@@ -211,8 +216,7 @@ function RefillModal({ tripId, existingItems: seedItems, onClose }) {
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Date *</label>
-                <input type="date" value={date} onChange={e => setDate(e.target.value)} required
-                  className="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+                <DatePicker value={date} onChange={v => setDate(v)} isDark={isDark} />
               </div>
               <div>
                 <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Notes</label>
@@ -267,6 +271,8 @@ function RefillModal({ tripId, existingItems: seedItems, onClose }) {
 // ── Unload Modal ───────────────────────────────────────────────────────────────
 
 function UnloadModal({ trip, onClose, onDone }) {
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   const variantNames = [...new Set(
     (trip.loads || []).flatMap(l => (l.items || []).map(i => i.variant_name))
   )];
@@ -310,25 +316,27 @@ function UnloadModal({ trip, onClose, onDone }) {
             </div>
             <div>
               <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Unload Date *</label>
-              <input type="date" value={date} onChange={e => setDate(e.target.value)} required
-                className="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+              <DatePicker value={date} onChange={v => setDate(v)} isDark={isDark} />
             </div>
             <div className="space-y-2">
-              <div className="grid grid-cols-[1fr_90px_90px_100px] gap-2 text-xs font-semibold text-slate-400 uppercase tracking-wide px-1">
-                <span>Variant</span>
-                <span className="text-right">Returned</span>
+              <div className="grid grid-cols-[1fr_100px_80px_100px] gap-2 text-xs font-semibold uppercase tracking-wide px-1">
+                <span className="text-slate-400">Variant</span>
+                <span className="text-right text-green-600">↩ To Warehouse</span>
                 <span className="text-right text-red-400">Damaged</span>
                 <span className="text-right text-cyan-600">🧊 Freezer</span>
               </div>
               {items.map((item, i) => (
-                <div key={i} className="grid grid-cols-[1fr_90px_90px_100px] gap-2 items-center bg-slate-50 rounded-xl px-3 py-2">
+                <div key={i} className="grid grid-cols-[1fr_100px_80px_100px] gap-2 items-center bg-slate-50 rounded-xl px-3 py-2">
                   <span className="text-sm font-medium text-slate-700 truncate">{item.variant_name}</span>
                   <input type="number" value={item.qty_returned} onChange={e => setField(i, 'qty_returned', e.target.value)}
-                    min="0" placeholder="0" className="border border-slate-200 rounded-lg px-2 py-1.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none text-right bg-white" />
+                    min="0" placeholder="0"
+                    className="border-2 border-green-300 rounded-lg px-2 py-1.5 text-sm focus:ring-2 focus:ring-green-400 outline-none text-right bg-green-50 text-green-700 font-semibold" />
                   <input type="number" value={item.qty_damaged} onChange={e => setField(i, 'qty_damaged', e.target.value)}
-                    min="0" placeholder="0" className="border border-red-100 rounded-lg px-2 py-1.5 text-sm focus:ring-2 focus:ring-red-400 outline-none text-right bg-white text-red-600" />
+                    min="0" placeholder="0"
+                    className="border border-red-100 rounded-lg px-2 py-1.5 text-sm focus:ring-2 focus:ring-red-400 outline-none text-right bg-white text-red-600" />
                   <input type="number" value={item.qty_carry_forward} onChange={e => setField(i, 'qty_carry_forward', e.target.value)}
-                    min="0" placeholder="0" className="border border-cyan-200 rounded-lg px-2 py-1.5 text-sm focus:ring-2 focus:ring-cyan-400 outline-none text-right bg-cyan-50 text-cyan-700 font-semibold" />
+                    min="0" placeholder="0"
+                    className="border border-cyan-200 rounded-lg px-2 py-1.5 text-sm focus:ring-2 focus:ring-cyan-400 outline-none text-right bg-cyan-50 text-cyan-700 font-semibold" />
                 </div>
               ))}
             </div>
@@ -887,6 +895,8 @@ const TABS = [
 ];
 
 function EditLoadModal({ load, existingItems, onClose, onSave }) {
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   const [date, setDate]   = useState(load.date || today());
   const [notes, setNotes] = useState(load.notes || '');
   const [items, setItems] = useState(
@@ -927,8 +937,7 @@ function EditLoadModal({ load, existingItems, onClose, onSave }) {
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Date *</label>
-                <input type="date" value={date} onChange={e => setDate(e.target.value)} required
-                  className="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+                <DatePicker value={date} onChange={v => setDate(v)} isDark={isDark} />
               </div>
               <div>
                 <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Notes</label>
@@ -998,6 +1007,8 @@ function TransferModal({ trip, onClose }) {
   }
   const variants = Object.entries(variantMap).map(([name, d]) => ({ name, unit_price: d.unit_price }));
 
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   const [toTripId, setToTripId] = useState('');
   const [date, setDate]         = useState(today());
   const [notes, setNotes]       = useState('');
@@ -1054,8 +1065,7 @@ function TransferModal({ trip, onClose }) {
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Date *</label>
-                <input type="date" value={date} onChange={e => setDate(e.target.value)} required
-                  className="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-purple-500 outline-none" />
+                <DatePicker value={date} onChange={v => setDate(v)} isDark={isDark} />
               </div>
               <div>
                 <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Notes</label>
@@ -1102,6 +1112,8 @@ function TransferModal({ trip, onClose }) {
 }
 
 function EditTripModal({ trip, onClose, onSave }) {
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   const [form, setForm] = useState({ driver_name: trip.driver_name || '', vehicle_no: trip.vehicle_no || '', start_date: trip.start_date || '', notes: trip.notes || '' });
   const [saving, setSaving] = useState(false);
   const [err, setErr] = useState('');
@@ -1134,8 +1146,7 @@ function EditTripModal({ trip, onClose, onSave }) {
           </div>
           <div>
             <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-1">Start Date</label>
-            <input type="date" value={form.start_date} onChange={e => setForm(f => ({ ...f, start_date: e.target.value }))}
-              className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none" />
+            <DatePicker value={form.start_date} onChange={v => setForm(f => ({ ...f, start_date: v }))} isDark={isDark} />
           </div>
           <div>
             <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-1">Notes</label>

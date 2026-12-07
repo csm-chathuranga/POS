@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { useSelector } from 'react-redux';
 import { selectCurrentUser } from '../../features/auth/authSlice';
 import { getApiUrl } from '../../config/runtimeConfig';
+import { useTheme } from '../../contexts/ThemeContext';
+import DatePicker from '../../components/DatePicker';
 
 const API = getApiUrl();
 const isCoop = window.location.hostname.includes('coop');
@@ -16,6 +18,8 @@ const fd = s  => new Date(s).toLocaleDateString('en-LK', { year: 'numeric', mont
 
 export default function DailyReport() {
   const user = useSelector(selectCurrentUser);
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   const [date, setDate]       = useState(today());
   const [data, setData]       = useState(null);
   const [loading, setLoading] = useState(false);
@@ -214,8 +218,7 @@ export default function DailyReport() {
       <div className="bg-white rounded-xl border border-slate-100 shadow-sm p-4 flex items-end gap-3">
         <div className="flex-1">
           <label className="block text-xs font-semibold text-slate-600 mb-1">Date</label>
-          <input type="date" value={date} onChange={e => setDate(e.target.value)}
-            className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+          <DatePicker value={date} onChange={v => { setDate(v); }} isDark={isDark} />
         </div>
         <button onClick={() => fetchReport(date)} disabled={loading}
           className="px-4 py-2 bg-blue-600 text-white text-sm font-semibold rounded-lg hover:bg-blue-700 disabled:opacity-60 transition-colors">

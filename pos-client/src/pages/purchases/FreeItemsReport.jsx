@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../../app/baseApi';
 import { useGetSuppliersQuery } from '../../features/suppliers/suppliersApi';
+import { useTheme } from '../../contexts/ThemeContext';
+import DatePicker from '../../components/DatePicker';
 
 const reportsApi = api.injectEndpoints({
   endpoints: build => ({
@@ -23,6 +25,8 @@ export default function FreeItemsReport() {
 
   const { data, isFetching } = reportsApi.useGetFreeItemsReportQuery(query);
   const { data: suppliers = [] } = useGetSuppliersQuery();
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
 
   function applyFilters() { setQuery({ ...filters }); }
   const set = f => e => setFilters(p => ({ ...p, [f]: e.target.value }));
@@ -45,25 +49,23 @@ export default function FreeItemsReport() {
         <button onClick={() => navigate('/purchases')} className="text-slate-500 hover:text-slate-700">
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7"/></svg>
         </button>
-        <h1 className="text-xl font-bold text-slate-800">Free Items Report</h1>
+        <h1 className={`text-xl font-bold ${isDark ? 'text-white' : 'text-slate-800'}`}>Free Items Report</h1>
       </div>
 
       {/* Filters */}
-      <div className="bg-white rounded-xl p-4 shadow-sm border border-slate-100 flex flex-wrap gap-3 items-end">
+      <div className={`rounded-xl p-4 shadow-sm border flex flex-wrap gap-3 items-end ${isDark ? 'bg-[#141414] border-[#2a2a2a]' : 'bg-white border-slate-100'}`}>
         <div>
-          <label className="block text-xs font-semibold text-slate-600 mb-1">From</label>
-          <input type="date" value={filters.date_from} onChange={set('date_from')}
-            className="rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+          <label className={`block text-xs font-semibold mb-1 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>From</label>
+          <DatePicker value={filters.date_from} onChange={v => setFilters(p => ({ ...p, date_from: v }))} isDark={isDark} />
         </div>
         <div>
-          <label className="block text-xs font-semibold text-slate-600 mb-1">To</label>
-          <input type="date" value={filters.date_to} onChange={set('date_to')}
-            className="rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+          <label className={`block text-xs font-semibold mb-1 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>To</label>
+          <DatePicker value={filters.date_to} onChange={v => setFilters(p => ({ ...p, date_to: v }))} isDark={isDark} />
         </div>
         <div>
-          <label className="block text-xs font-semibold text-slate-600 mb-1">Supplier</label>
+          <label className={`block text-xs font-semibold mb-1 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>Supplier</label>
           <select value={filters.supplier_id} onChange={set('supplier_id')}
-            className="rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500">
+            className={`rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500 ${isDark ? 'bg-[#1f1f1f] border-[#2a2a2a] text-white' : 'border-slate-200'}`}>
             <option value="">All Suppliers</option>
             {suppliers.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
           </select>
@@ -93,37 +95,37 @@ export default function FreeItemsReport() {
       )}
 
       {/* Tabs */}
-      <div className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
-        <div className="flex border-b border-slate-100">
+      <div className={`rounded-xl shadow-sm border overflow-hidden ${isDark ? 'bg-[#141414] border-[#2a2a2a]' : 'bg-white border-slate-100'}`}>
+        <div className={`flex border-b ${isDark ? 'border-[#2a2a2a]' : 'border-slate-100'}`}>
           {['grn', 'product'].map(t => (
             <button key={t} onClick={() => setTab(t)}
-              className={`px-5 py-3 text-sm font-semibold transition-colors ${tab === t ? 'border-b-2 border-blue-600 text-blue-600' : 'text-slate-500 hover:text-slate-700'}`}>
+              className={`px-5 py-3 text-sm font-semibold transition-colors ${tab === t ? 'border-b-2 border-blue-600 text-blue-600' : isDark ? 'text-slate-500 hover:text-slate-300' : 'text-slate-500 hover:text-slate-700'}`}>
               {t === 'grn' ? 'GRN View' : 'Product View'}
             </button>
           ))}
         </div>
 
         <div className="p-4">
-          {isFetching && <p className="text-sm text-slate-400 text-center py-8">Loading…</p>}
+          {isFetching && <p className={`text-sm text-center py-8 ${isDark ? 'text-slate-600' : 'text-slate-400'}`}>Loading…</p>}
 
           {/* GRN tab */}
           {!isFetching && tab === 'grn' && (
             grnList.length === 0
-              ? <p className="text-sm text-slate-400 text-center py-8">No free items found for this period.</p>
+              ? <p className={`text-sm text-center py-8 ${isDark ? 'text-slate-600' : 'text-slate-400'}`}>No free items found for this period.</p>
               : <div className="space-y-4">
                   {grnList.map(grn => (
-                    <div key={grn.grn_no} className="border border-slate-100 rounded-lg overflow-hidden">
-                      <div className="bg-slate-50 px-4 py-2 flex items-center justify-between">
+                    <div key={grn.grn_no} className={`border rounded-lg overflow-hidden ${isDark ? 'border-[#2a2a2a]' : 'border-slate-100'}`}>
+                      <div className={`px-4 py-2 flex items-center justify-between ${isDark ? 'bg-[#1a1a1a]' : 'bg-slate-50'}`}>
                         <div>
                           <button onClick={() => navigate(`/purchases/${grn.purchase_id}`)}
-                            className="font-semibold text-blue-600 hover:underline text-sm">{grn.grn_no}</button>
-                          <span className="text-xs text-slate-400 ml-2">{grn.date}</span>
+                            className="font-semibold text-blue-500 hover:underline text-sm">{grn.grn_no}</button>
+                          <span className={`text-xs ml-2 ${isDark ? 'text-slate-600' : 'text-slate-400'}`}>{grn.date}</span>
                         </div>
-                        <span className="text-xs text-slate-500">{grn.supplier}</span>
+                        <span className={`text-xs ${isDark ? 'text-slate-500' : 'text-slate-500'}`}>{grn.supplier}</span>
                       </div>
                       <table className="w-full text-sm">
-                        <thead className="text-xs text-slate-500 uppercase">
-                          <tr className="border-b border-slate-100">
+                        <thead className={`text-xs uppercase ${isDark ? 'text-slate-500' : 'text-slate-500'}`}>
+                          <tr className={`border-b ${isDark ? 'border-[#2a2a2a]' : 'border-slate-100'}`}>
                             <th className="text-left px-4 py-2 font-semibold">Product</th>
                             <th className="text-right px-4 py-2 font-semibold">Paid Qty</th>
                             <th className="text-right px-4 py-2 font-semibold">Free Qty</th>
@@ -133,12 +135,12 @@ export default function FreeItemsReport() {
                         </thead>
                         <tbody>
                           {grn.items.map((item, i) => (
-                            <tr key={i} className="border-b border-slate-50 last:border-0">
-                              <td className="px-4 py-2 text-slate-800">{item.product_name}</td>
-                              <td className="px-4 py-2 text-right text-slate-600">{fmtQty(item.qty)}</td>
+                            <tr key={i} className={`border-b last:border-0 ${isDark ? 'border-[#1f1f1f]' : 'border-slate-50'}`}>
+                              <td className={`px-4 py-2 ${isDark ? 'text-slate-300' : 'text-slate-800'}`}>{item.product_name}</td>
+                              <td className={`px-4 py-2 text-right ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>{fmtQty(item.qty)}</td>
                               <td className="px-4 py-2 text-right font-semibold text-green-600">{fmtQty(item.free_qty)}</td>
-                              <td className="px-4 py-2 text-right text-slate-600">Rs. {fmt(item.cost_price)}</td>
-                              <td className="px-4 py-2 text-right font-semibold text-blue-600">Rs. {fmt(item.free_value)}</td>
+                              <td className={`px-4 py-2 text-right ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>Rs. {fmt(item.cost_price)}</td>
+                              <td className="px-4 py-2 text-right font-semibold text-blue-500">Rs. {fmt(item.free_value)}</td>
                             </tr>
                           ))}
                         </tbody>
@@ -151,10 +153,10 @@ export default function FreeItemsReport() {
           {/* Product tab */}
           {!isFetching && tab === 'product' && (
             productRows.length === 0
-              ? <p className="text-sm text-slate-400 text-center py-8">No free items found for this period.</p>
+              ? <p className={`text-sm text-center py-8 ${isDark ? 'text-slate-600' : 'text-slate-400'}`}>No free items found for this period.</p>
               : <table className="w-full text-sm">
-                  <thead className="text-xs text-slate-500 uppercase">
-                    <tr className="border-b border-slate-100">
+                  <thead className={`text-xs uppercase ${isDark ? 'text-slate-500' : 'text-slate-500'}`}>
+                    <tr className={`border-b ${isDark ? 'border-[#2a2a2a]' : 'border-slate-100'}`}>
                       <th className="text-left pb-2 font-semibold">Product</th>
                       <th className="text-right pb-2 font-semibold">Total Received</th>
                       <th className="text-right pb-2 font-semibold">Total Free</th>
@@ -163,28 +165,28 @@ export default function FreeItemsReport() {
                       <th className="text-left pb-2 font-semibold pl-4">GRNs</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-50">
+                  <tbody className={`divide-y ${isDark ? 'divide-[#1f1f1f]' : 'divide-slate-50'}`}>
                     {productRows.map((r, i) => {
                       const pct = parseFloat(r.total_qty) > 0 ? (parseFloat(r.total_free_qty) / parseFloat(r.total_qty) * 100) : 0;
                       return (
                         <tr key={i}>
-                          <td className="py-2 pr-3 font-medium text-slate-800">{r.product_name}</td>
-                          <td className="py-2 text-right text-slate-600">{fmtQty(r.total_qty)}</td>
+                          <td className={`py-2 pr-3 font-medium ${isDark ? 'text-slate-300' : 'text-slate-800'}`}>{r.product_name}</td>
+                          <td className={`py-2 text-right ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>{fmtQty(r.total_qty)}</td>
                           <td className="py-2 text-right font-semibold text-green-600">{fmtQty(r.total_free_qty)}</td>
-                          <td className="py-2 text-right text-slate-500">{pct.toFixed(1)}%</td>
-                          <td className="py-2 text-right font-semibold text-blue-600">Rs. {fmt(r.total_free_value)}</td>
-                          <td className="py-2 pl-4 text-xs text-slate-400">{r.grn_nos}</td>
+                          <td className={`py-2 text-right ${isDark ? 'text-slate-500' : 'text-slate-500'}`}>{pct.toFixed(1)}%</td>
+                          <td className="py-2 text-right font-semibold text-blue-500">Rs. {fmt(r.total_free_value)}</td>
+                          <td className={`py-2 pl-4 text-xs ${isDark ? 'text-slate-600' : 'text-slate-400'}`}>{r.grn_nos}</td>
                         </tr>
                       );
                     })}
                   </tbody>
-                  <tfoot className="border-t-2 border-slate-200">
+                  <tfoot className={`border-t-2 ${isDark ? 'border-[#2a2a2a]' : 'border-slate-200'}`}>
                     <tr>
-                      <td className="pt-2 font-bold text-slate-700">Total</td>
+                      <td className={`pt-2 font-bold ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>Total</td>
                       <td></td>
                       <td className="pt-2 text-right font-bold text-green-600">{fmtQty(totalFreeQty)}</td>
                       <td></td>
-                      <td className="pt-2 text-right font-bold text-blue-600">Rs. {fmt(totalFreeValue)}</td>
+                      <td className="pt-2 text-right font-bold text-blue-500">Rs. {fmt(totalFreeValue)}</td>
                       <td></td>
                     </tr>
                   </tfoot>
