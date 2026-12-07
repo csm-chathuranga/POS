@@ -311,6 +311,9 @@ export default function AppLayout() {
     .filter(f => f.group === 'main' && canSee(f.key))
     .map(featureToNav);
 
+  const pinnedNav = mainNav.filter(n => n.highlight);
+  const scrollNav = mainNav.filter(n => !n.highlight);
+
   const mgmtNav = allFeatures
     .filter(f => f.group === 'mgmt' && canSee(f.key) && (!ADMIN_ONLY.has(f.key) || role === 'admin'))
     .map(featureToNav);
@@ -402,8 +405,33 @@ export default function AppLayout() {
           )}
         </div>
 
+        {/* Pinned New Sale button */}
+        {pinnedNav.length > 0 && (
+          <div className={`shrink-0 pt-2 pb-1 border-b border-[#2a2a2a] ${displayCollapsed ? 'px-1' : 'px-2'}`}>
+            {pinnedNav.map(({ to, label, icon, offlineOk }) => {
+              const locked = !isOnline && !offlineOk;
+              return locked ? (
+                <div key={to} className={`flex items-center py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap overflow-hidden cursor-not-allowed opacity-40 text-white/40 ${displayCollapsed ? 'justify-center px-0 w-10 mx-auto' : 'gap-3 px-3'}`}>
+                  {icon}{!displayCollapsed && <span className="flex-1 truncate">{label}</span>}
+                </div>
+              ) : (
+                <NavLink key={to} to={to}
+                  title={displayCollapsed ? label : undefined}
+                  onClick={() => { setMobileOpen(false); }}
+                  className={`flex items-center py-2.5 rounded-xl text-sm font-semibold transition-all duration-150 whitespace-nowrap overflow-hidden text-white ${displayCollapsed ? 'justify-center px-0 w-10 mx-auto' : 'gap-3 px-3'}`}
+                  style={{ background: 'linear-gradient(135deg,#6366f1 0%,#8b5cf6 50%,#06b6d4 100%)', boxShadow: '0 4px 14px rgba(99,102,241,0.4)' }}
+                >
+                  {icon}
+                  {!displayCollapsed && <span className="flex-1 truncate">{label}</span>}
+                  {!displayCollapsed && <span className="text-[10px] font-bold bg-white/25 px-1.5 py-0.5 rounded-md tracking-wide">POS</span>}
+                </NavLink>
+              );
+            })}
+          </div>
+        )}
+
         {/* Nav */}
-        <nav className={`flex-1 overflow-y-auto py-3 space-y-0.5 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-[#1e1e1e] [&::-webkit-scrollbar-thumb]:bg-[#555] [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:hover:bg-orange-500 ${displayCollapsed ? 'px-1' : 'px-2'}`}>
+        <nav className={`flex-1 overflow-y-auto pt-2 pb-3 space-y-0.5 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-[#1e1e1e] [&::-webkit-scrollbar-thumb]:bg-[#555] [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:hover:bg-orange-500 ${displayCollapsed ? 'px-1' : 'px-2'}`}>
           {mainNav.map(({ to, label, icon, highlight, offlineOk, end: endProp }) => {
             const locked = !isOnline && !offlineOk;
             if (locked) {
