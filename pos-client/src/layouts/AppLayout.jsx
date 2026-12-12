@@ -418,8 +418,8 @@ export default function AppLayout() {
                 <NavLink key={to} to={to}
                   title={displayCollapsed ? label : undefined}
                   onClick={() => { setMobileOpen(false); }}
-                  className={`flex items-center py-2.5 rounded-xl text-sm font-semibold transition-all duration-150 whitespace-nowrap overflow-hidden text-white ${displayCollapsed ? 'justify-center px-0 w-10 mx-auto' : 'gap-3 px-3'}`}
-                  style={{ background: 'linear-gradient(135deg,#6366f1 0%,#8b5cf6 50%,#06b6d4 100%)', boxShadow: '0 4px 14px rgba(99,102,241,0.4)' }}
+                  className={`btn-gemini flex items-center py-2.5 rounded-xl text-sm font-semibold transition-all duration-150 whitespace-nowrap overflow-hidden text-white ${displayCollapsed ? 'justify-center px-0 w-10 mx-auto' : 'gap-3 px-3'}`}
+                  style={{ boxShadow: '0 4px 14px rgba(155,114,203,0.45)' }}
                 >
                   {icon}
                   {!displayCollapsed && <span className="flex-1 truncate">{label}</span>}
@@ -779,21 +779,28 @@ export default function AppLayout() {
                   </svg>
                 </button>
               )}
-              {/* Theme toggle */}
+              {/* Theme switch */}
               <button
-                onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-                className="p-2 text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#252525] rounded-xl transition-colors"
-                title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}>
-                {theme === 'dark' ? (
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="5" strokeWidth={2}/>
-                    <path strokeLinecap="round" strokeWidth={2} d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                type="button"
+                role="switch"
+                aria-checked={dark}
+                aria-label="Dark mode"
+                onClick={() => setTheme(dark ? 'light' : 'dark')}
+                className={`relative w-14 h-7 shrink-0 rounded-full transition-colors ${dark ? 'bg-blue-600' : 'bg-slate-300'}`}
+                title={dark ? 'Switch to light mode' : 'Switch to dark mode'}>
+                <span className={`absolute top-0.5 left-0.5 w-6 h-6 rounded-full flex items-center justify-center shadow transition-transform ${dark ? 'translate-x-7' : ''}`}
+                  style={{ backgroundColor: '#fff', color: dark ? '#2563eb' : '#f59e0b' }}>
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    {dark ? (
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+                    ) : (
+                      <>
+                        <circle cx="12" cy="12" r="5" strokeWidth={2}/>
+                        <path strokeLinecap="round" strokeWidth={2} d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                      </>
+                    )}
                   </svg>
-                ) : (
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-                  </svg>
-                )}
+                </span>
               </button>
               <button onClick={() => setOfflineDrawerOpen(true)} title="Offline invoices"
                 className="relative p-2 text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#252525] rounded-xl transition-colors">

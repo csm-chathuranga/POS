@@ -250,7 +250,7 @@ function CartRow({ item, onChange, onRemove, onZoom, onPrint, onEnter, onArrow, 
   };
 
   return (
-    <div className={`grid items-center gap-2 px-4 py-1.5 text-sm transition-all duration-700 border-b border-slate-200 ${highlight ? 'bg-red-100 ring-2 ring-red-200' : overStock ? 'bg-orange-50' : 'bg-slate-100 hover:bg-slate-200'}`}
+    <div className={`grid items-center gap-2 px-4 py-1.5 text-sm transition-all duration-700 border-b border-slate-200 ${highlight ? 'bg-red-100 dark:bg-red-950 ring-2 ring-red-200 dark:ring-red-800' : overStock ? 'bg-orange-50 dark:bg-orange-950' : 'bg-slate-100 hover:bg-slate-200'}`}
       style={{ gridTemplateColumns: 'minmax(0,1fr) 60px 88px 88px 72px 92px 24px 24px' }}>
       <button type="button" onClick={onZoom} className="min-w-0 text-left">
         <p className="font-semibold text-slate-800 leading-tight flex items-center gap-1.5">
@@ -1386,7 +1386,7 @@ export default function SalesCreate() {
           </div>
 
           {/* Cart area */}
-          <div className="flex-1 min-h-0 overflow-y-auto mx-4 mb-2 rounded-xl shadow-sm border border-slate-300" style={{background: 'linear-gradient(160deg, #ffffff 0%, #f8fafc 50%, #f1f5f9 100%)'}}>
+          <div className="flex-1 min-h-0 overflow-y-auto mx-4 mb-2 rounded-xl shadow-sm border border-slate-300 bg-gradient-to-br from-white via-slate-50 to-slate-100 dark:from-[#141414] dark:via-[#141414] dark:to-[#141414]">
             {cart.length > 0 ? (
               <>
                 {/* Cart header */}
@@ -1437,7 +1437,7 @@ export default function SalesCreate() {
           </div>
 
           {/* Fixed bottom: Total + Paid + Action buttons */}
-          <div className="sticky bottom-0 border-t border-slate-200 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] px-4 py-3 shrink-0 space-y-2" style={{background:'linear-gradient(180deg,#ffffff 0%,#f8fafc 50%,#f1f5f9 100%)'}}>
+          <div className="sticky bottom-0 border-t border-slate-200 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] px-4 py-3 shrink-0 space-y-2 bg-gradient-to-b from-white via-slate-50 to-slate-100 dark:from-[#141414] dark:via-[#141414] dark:to-[#141414]">
 
             {/* Combined box: payment buttons (left) + totals (right) inline */}
             <div className="border-2 border-slate-200 rounded-xl px-4 py-3 flex gap-4 items-stretch">
@@ -1633,17 +1633,9 @@ export default function SalesCreate() {
                   const isActive = selectedCategory === cat.id;
                   return (
                     <button key={cat.id} onClick={() => { setDrawerSearch(''); setDrawerCategory(cat); }}
-                      className="w-full overflow-hidden flex flex-col items-center gap-1.5 py-3 px-1 rounded-xl border transition-all"
-                      style={isActive ? {
-                        background: '#eff6ff',
-                        borderColor: '#3b82f6',
-                        boxShadow: '0 2px 0 #1d4ed8, 0 2px 6px rgba(59,130,246,0.15)',
-                        transform: 'translateY(2px)',
-                      } : {
-                        background: '#ffffff',
-                        borderColor: '#e2e8f0',
-                        boxShadow: '0 4px 0 #cbd5e1, 0 2px 8px rgba(0,0,0,0.06)',
-                      }}>
+                      className={`w-full overflow-hidden flex flex-col items-center gap-1.5 py-3 px-1 rounded-xl border transition-all ${isActive
+                        ? 'bg-[#eff6ff] dark:bg-[#1e2535] border-blue-500 translate-y-0.5 shadow-[0_2px_0_#1d4ed8,0_2px_6px_rgba(59,130,246,0.15)]'
+                        : 'bg-[#fff] dark:bg-[#1a1a1a] border-slate-200 shadow-[0_4px_0_#cbd5e1,0_2px_8px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_0_#0a0a0a]'}`}>
                       {cat.image ? (
                         <img src={cat.image} alt={cat.name} className="w-14 h-14 object-cover rounded-xl shadow-sm" />
                       ) : (
@@ -1651,7 +1643,7 @@ export default function SalesCreate() {
                           {cat.name.charAt(0).toUpperCase()}
                         </span>
                       )}
-                      <span className={`w-full text-center leading-tight line-clamp-2 break-words font-semibold ${isActive ? 'text-blue-700' : 'text-slate-700'}`} style={{fontSize:'10px'}}>{cat.name}</span>
+                      <span className={`w-full text-center leading-tight line-clamp-2 break-words font-semibold ${isActive ? 'text-blue-700 dark:text-blue-300' : 'text-slate-700'}`} style={{fontSize:'10px'}}>{cat.name}</span>
                     </button>
                   );
                 })}
