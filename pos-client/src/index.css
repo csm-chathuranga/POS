@@ -293,3 +293,22 @@ html:not(.dark) .bg-white.rounded-lg {
 .dark .shadow-xl              { box-shadow: 0 20px 25px -5px rgba(0,0,0,0.5); }
 .dark .shadow-2xl             { box-shadow: 0 25px 50px -12px rgba(0,0,0,0.6); }
 
+
+/* ─── Receipts stay white paper in dark mode ───────────────────────────────── */
+.dark .receipt-paper                 { background-color: #ffffff !important; color: #000000; color-scheme: light; }
+.dark .receipt-paper .bg-white       { background-color: #ffffff !important; }
+.dark .receipt-paper .bg-slate-50    { background-color: #f8fafc !important; }
+.dark .receipt-paper .bg-slate-100   { background-color: #f1f5f9 !important; }
+.dark .receipt-paper.border,
+.dark .receipt-paper .border,
+.dark .receipt-paper .border-slate-100 { border-color: #f1f5f9 !important; }
+.dark .receipt-paper .border-slate-200 { border-color: #e2e8f0 !important; }
+.dark .receipt-paper .border-slate-300 { border-color: #cbd5e1 !important; }
+.dark .receipt-paper .text-slate-900 { color: #0f172a !important; }
+.dark .receipt-paper .text-slate-800 { color: #1e293b !important; }
+.dark .receipt-paper .text-slate-700 { color: #334155 !important; }
+.dark .receipt-paper .text-slate-600 { color: #475569 !important; }
+.dark .receipt-paper .text-slate-500 { color: #64748b !important; }
+.dark .receipt-paper .text-slate-400 { color: #94a3b8 !important; }
+.dark .receipt-paper thead           { background: transparent !important; color: #000000 !important; }
+.dark .receipt-paper thead th        { color: #000000 !important; border-color: #cbd5e1 !important; }

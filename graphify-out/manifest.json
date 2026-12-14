@@ -315,13 +315,13 @@
     "semantic_hash": ""
   },
   "pos-client/src/pages/sales/Create.jsx": {
-    "mtime": 1796022667.5839689,
-    "ast_hash": "7fafbbc9920bb7a2cdfb229f61711e28",
+    "mtime": 1797270428.0441372,
+    "ast_hash": "0bd6d4b52fa99505a7429d1eeaaab4fd",
     "semantic_hash": ""
   },
   "pos-client/src/pages/sales/Create2.jsx": {
-    "mtime": 1797106429.588835,
-    "ast_hash": "eff75761394e0d6100411f70810fe93a",
+    "mtime": 1797270428.0594122,
+    "ast_hash": "5ee26f3342b93d90aaded364c3af8789",
     "semantic_hash": ""
   },
   "pos-client/src/pages/sales/Index.jsx": {
@@ -330,8 +330,8 @@
     "semantic_hash": ""
   },
   "pos-client/src/pages/sales/Show.jsx": {
-    "mtime": 1796639763.2397237,
-    "ast_hash": "825f34f9fa5457008bb007ba8b9ebb83",
+    "mtime": 1797270428.0208883,
+    "ast_hash": "6b0f604386791cf3fef8a5980964ea0f",
     "semantic_hash": ""
   },
   "pos-client/src/pages/suppliers/Index.jsx": {
@@ -880,8 +880,8 @@
     "semantic_hash": ""
   },
   "pos-client/src/pages/loading-sheets/SaleDetailModal.jsx": {
-    "mtime": 1792945359.755546,
-    "ast_hash": "f5d78b818b1ee23a15a3a713f7aad8cd",
+    "mtime": 1797270428.0351255,
+    "ast_hash": "56e8567bd18aa517b32377238627dff2",
     "semantic_hash": ""
   },
   "pos-client/src/pages/loading-sheets/SheetDetailModal.jsx": {
@@ -1150,8 +1150,8 @@
     "semantic_hash": ""
   },
   "pos-client/src/pages/sales/create4.jsx": {
-    "mtime": 1796022672.0697882,
-    "ast_hash": "87dc3856e4bc3185bc87355eaa6184b1",
+    "mtime": 1797270428.0706425,
+    "ast_hash": "2b80aae1c1f2d5f5df5cc8f8c09bd028",
     "semantic_hash": ""
   },
   "pos-client/src/pages/sms/Index.jsx": {

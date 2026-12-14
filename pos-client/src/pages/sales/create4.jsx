@@ -402,7 +402,7 @@ function Receipt({ sale, settings, user, onClose }) {
 
   return (
     <div className="fixed inset-0 z-[70] bg-black/40 flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-sm max-h-[90vh] overflow-y-auto">
+      <div className="receipt-paper bg-white rounded-2xl shadow-2xl w-full max-w-sm max-h-[90vh] overflow-y-auto">
         <div className="px-8 py-7" style={{ fontFamily: "'Outfit', 'Noto Sans Sinhala', sans-serif" }}>
           <div className="text-center mb-5">
             {settings?.shop_logo ? (

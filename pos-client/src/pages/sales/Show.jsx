@@ -338,7 +338,7 @@ export default function SaleShow() {
 
         {/* Receipt card */}
         <div id="receipt"
-          className="bg-white rounded-2xl shadow-md border border-slate-100 w-full max-w-sm px-5 py-4"
+          className="receipt-paper bg-white rounded-2xl shadow-md border border-slate-100 w-full max-w-sm px-5 py-4"
           style={{ fontFamily: "'Outfit', 'Noto Sans Sinhala', sans-serif" }}>
 
           {/* Shop header */}

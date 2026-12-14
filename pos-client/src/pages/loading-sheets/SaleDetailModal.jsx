@@ -214,7 +214,7 @@ export default function SaleDetailModal({ saleId, onClose }) {
           ) : !sale ? (
             <div className="py-16 text-center text-slate-400 text-sm">Sale not found.</div>
           ) : (
-            <div className="bg-white rounded-2xl shadow-md border border-slate-100 px-8 py-7"
+            <div className="receipt-paper bg-white rounded-2xl shadow-md border border-slate-100 px-8 py-7"
               style={{ fontFamily: "'Outfit', 'Noto Sans Sinhala', sans-serif" }}>
 
               {/* Shop header */}
