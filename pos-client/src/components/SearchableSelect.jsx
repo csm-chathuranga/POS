@@ -58,6 +58,12 @@ export default function SearchableSelect({ value, onChange, options = [], placeh
                 ref={searchRef}
                 value={query}
                 onChange={e => setQuery(e.target.value)}
+                onKeyDown={e => {
+                  if (e.key === 'Escape') setOpen(false);
+                  if (e.key !== 'Enter') return;
+                  e.preventDefault();
+                  if (filtered.length) { onChange(String(filtered[0].value)); setOpen(false); }
+                }}
                 placeholder="Search…"
                 className="w-full pl-8 pr-3 py-1.5 text-sm rounded-lg border border-slate-200 outline-none focus:ring-2 focus:ring-blue-500"
               />
@@ -69,7 +75,7 @@ export default function SearchableSelect({ value, onChange, options = [], placeh
             <button
               type="button"
               onMouseDown={() => { onChange(''); setOpen(false); }}
-              className={`w-full text-left px-3 py-2 text-sm transition-colors ${!value ? 'bg-blue-50 text-blue-700 font-semibold' : 'text-slate-400 hover:bg-slate-50'}`}
+              className={`w-full text-left px-3 py-2 text-sm transition-colors ${!value ? 'bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 font-semibold' : 'text-slate-400 hover:bg-slate-50'}`}
             >
               {placeholder}
             </button>
@@ -82,7 +88,7 @@ export default function SearchableSelect({ value, onChange, options = [], placeh
                 type="button"
                 onMouseDown={() => { onChange(String(o.value)); setOpen(false); }}
                 className={`w-full text-left px-3 py-2 text-sm transition-colors border-t border-slate-50
-                  ${String(o.value) === String(value) ? 'bg-blue-50 text-blue-700 font-semibold' : 'text-slate-700 hover:bg-slate-50'}`}
+                  ${String(o.value) === String(value) ? 'bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 font-semibold' : 'text-slate-700 hover:bg-slate-50'}`}
               >
                 {o.label}
               </button>

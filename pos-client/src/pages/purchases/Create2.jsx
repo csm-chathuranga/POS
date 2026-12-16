@@ -6,6 +6,7 @@ import { useLocale } from '../../contexts/LocaleContext';
 import { useTheme } from '../../contexts/ThemeContext';
 import useProductCache from '../../hooks/useProductCache';
 import DatePicker from '../../components/DatePicker';
+import SearchableSelect from '../../components/SearchableSelect';
 
 const today = () => new Date().toISOString().slice(0, 10);
 const fmt   = n => Number(n || 0).toLocaleString('en-LK', { minimumFractionDigits: 2 });
@@ -277,11 +278,10 @@ export default function PurchaseCreate2() {
           {/* Supplier */}
           <div>
             <label className={`block text-xs font-semibold mb-1 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>{t('pur.supplier')} *</label>
-            <select value={form.supplier_id} onChange={set('supplier_id')}
-              className={`w-full rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-500 ${!form.supplier_id ? 'border-amber-300 bg-amber-50' : isDark ? 'bg-[#1f1f1f] border-[#2a2a2a] text-white' : 'border-slate-200'}`}>
-              <option value="">{t('pur.select_supplier')}</option>
-              {suppliers.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
-            </select>
+            <SearchableSelect value={form.supplier_id} className={!form.supplier_id ? 'border-amber-300' : ''}
+            onChange={v => setForm(p => ({ ...p, supplier_id: v }))}
+            options={suppliers.map(s => ({ value: s.id, label: s.name }))}
+            placeholder={t('pur.select_supplier')} />
           </div>
 
           {/* Date + Status */}

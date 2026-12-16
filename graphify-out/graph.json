@@ -1861,7 +1861,7 @@
       "_origin": "ast",
       "id": "pos_api_scripts_debug_hikvision",
       "community": 117,
-      "community_name": "debug-hikvision.js",
+      "community_name": "getMasterDb",
       "norm_label": "debug-hikvision.js"
     },
     {
@@ -1872,7 +1872,7 @@
       "_origin": "ast",
       "id": "pos_api_scripts_debug_hikvision_sequelize",
       "community": 117,
-      "community_name": "debug-hikvision.js",
+      "community_name": "getMasterDb",
       "norm_label": "{ sequelize }"
     },
     {
@@ -1883,7 +1883,7 @@
       "_origin": "ast",
       "id": "pos_api_scripts_debug_hikvision_getmasterdb",
       "community": 117,
-      "community_name": "debug-hikvision.js",
+      "community_name": "getMasterDb",
       "norm_label": "{ getmasterdb }"
     },
     {
@@ -1894,7 +1894,7 @@
       "_origin": "ast",
       "id": "pos_api_scripts_debug_hikvision_http",
       "community": 117,
-      "community_name": "debug-hikvision.js",
+      "community_name": "getMasterDb",
       "norm_label": "http"
     },
     {
@@ -1905,7 +1905,7 @@
       "_origin": "ast",
       "id": "pos_api_scripts_debug_hikvision_crypto",
       "community": 117,
-      "community_name": "debug-hikvision.js",
+      "community_name": "getMasterDb",
       "norm_label": "crypto"
     },
     {
@@ -1916,7 +1916,7 @@
       "_origin": "ast",
       "id": "pos_api_scripts_debug_hikvision_md5",
       "community": 117,
-      "community_name": "debug-hikvision.js",
+      "community_name": "getMasterDb",
       "norm_label": "md5()"
     },
     {
@@ -1927,7 +1927,7 @@
       "_origin": "ast",
       "id": "pos_api_scripts_debug_hikvision_rawrequest",
       "community": 117,
-      "community_name": "debug-hikvision.js",
+      "community_name": "getMasterDb",
       "norm_label": "rawrequest()"
     },
     {
@@ -1938,7 +1938,7 @@
       "_origin": "ast",
       "id": "pos_api_scripts_debug_hikvision_main",
       "community": 117,
-      "community_name": "debug-hikvision.js",
+      "community_name": "getMasterDb",
       "norm_label": "main()"
     },
     {
@@ -1949,7 +1949,7 @@
       "_origin": "ast",
       "id": "pos_api_scripts_migrate_accounting",
       "community": 69,
-      "community_name": "migrate-accounting.js",
+      "community_name": "index.js",
       "norm_label": "migrate-accounting.js"
     },
     {
@@ -1960,7 +1960,7 @@
       "_origin": "ast",
       "id": "pos_api_scripts_migrate_accounting_sequelize",
       "community": 69,
-      "community_name": "migrate-accounting.js",
+      "community_name": "index.js",
       "norm_label": "{ sequelize }"
     },
     {
@@ -1971,7 +1971,7 @@
       "_origin": "ast",
       "id": "pos_api_scripts_migrate_accounting_getmasterdb",
       "community": 69,
-      "community_name": "migrate-accounting.js",
+      "community_name": "index.js",
       "norm_label": "{ getmasterdb }"
     },
     {
@@ -1982,7 +1982,7 @@
       "_origin": "ast",
       "id": "pos_api_scripts_migrate_accounting_getmodels",
       "community": 69,
-      "community_name": "migrate-accounting.js",
+      "community_name": "index.js",
       "norm_label": "getmodels"
     },
     {
@@ -1993,7 +1993,7 @@
       "_origin": "ast",
       "id": "pos_api_scripts_migrate_accounting_ok",
       "community": 69,
-      "community_name": "migrate-accounting.js",
+      "community_name": "index.js",
       "norm_label": "ok()"
     },
     {
@@ -2004,7 +2004,7 @@
       "_origin": "ast",
       "id": "pos_api_scripts_migrate_accounting_fail",
       "community": 69,
-      "community_name": "migrate-accounting.js",
+      "community_name": "index.js",
       "norm_label": "fail()"
     },
     {
@@ -2015,7 +2015,7 @@
       "_origin": "ast",
       "id": "pos_api_scripts_migrate_accounting_head",
       "community": 69,
-      "community_name": "migrate-accounting.js",
+      "community_name": "index.js",
       "norm_label": "head()"
     },
     {
@@ -2026,7 +2026,7 @@
       "_origin": "ast",
       "id": "pos_api_scripts_migrate_accounting_migratetenant",
       "community": 69,
-      "community_name": "migrate-accounting.js",
+      "community_name": "index.js",
       "norm_label": "migratetenant()"
     },
     {
@@ -2037,7 +2037,7 @@
       "_origin": "ast",
       "id": "pos_api_scripts_migrate_accounting_run",
       "community": 69,
-      "community_name": "migrate-accounting.js",
+      "community_name": "index.js",
       "norm_label": "run()"
     },
     {
@@ -2047,7 +2047,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_api_scripts_migrate_attendance",
-      "community": 112,
+      "community": 117,
       "community_name": "getMasterDb",
       "norm_label": "migrate-attendance.js"
     },
@@ -2058,7 +2058,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "pos_api_scripts_migrate_attendance_sequelize",
-      "community": 112,
+      "community": 117,
       "community_name": "getMasterDb",
       "norm_label": "{ sequelize }"
     },
@@ -2069,7 +2069,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "pos_api_scripts_migrate_attendance_getmasterdb",
-      "community": 112,
+      "community": 117,
       "community_name": "getMasterDb",
       "norm_label": "{ getmasterdb }"
     },
@@ -2080,7 +2080,7 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "pos_api_scripts_migrate_attendance_ensureattendancetables",
-      "community": 112,
+      "community": 117,
       "community_name": "getMasterDb",
       "norm_label": "{ ensureattendancetables }"
     },
@@ -2091,7 +2091,7 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "pos_api_scripts_migrate_attendance_migratetenant",
-      "community": 112,
+      "community": 117,
       "community_name": "getMasterDb",
       "norm_label": "migratetenant()"
     },
@@ -2102,7 +2102,7 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "pos_api_scripts_migrate_attendance_run",
-      "community": 112,
+      "community": 117,
       "community_name": "getMasterDb",
       "norm_label": "run()"
     },
@@ -2608,8 +2608,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "pos_api_scripts_migrateall_main",
-      "community": 112,
-      "community_name": "getMasterDb",
+      "community": 46,
+      "community_name": "tenants.js",
       "norm_label": "main()"
     },
     {
@@ -3093,7 +3093,7 @@
       "_origin": "ast",
       "id": "pos_api_scripts_setup_tenant",
       "community": 77,
-      "community_name": "index.js",
+      "community_name": "setup-tenant.js",
       "norm_label": "setup-tenant.js"
     },
     {
@@ -3104,7 +3104,7 @@
       "_origin": "ast",
       "id": "pos_api_scripts_setup_tenant_bcrypt",
       "community": 77,
-      "community_name": "index.js",
+      "community_name": "setup-tenant.js",
       "norm_label": "bcrypt"
     },
     {
@@ -3115,7 +3115,7 @@
       "_origin": "ast",
       "id": "pos_api_scripts_setup_tenant_sequelize",
       "community": 77,
-      "community_name": "index.js",
+      "community_name": "setup-tenant.js",
       "norm_label": "{ sequelize }"
     },
     {
@@ -3126,7 +3126,7 @@
       "_origin": "ast",
       "id": "pos_api_scripts_setup_tenant_getmodels",
       "community": 77,
-      "community_name": "index.js",
+      "community_name": "setup-tenant.js",
       "norm_label": "getmodels"
     },
     {
@@ -3137,7 +3137,7 @@
       "_origin": "ast",
       "id": "pos_api_scripts_setup_tenant_tenants",
       "community": 77,
-      "community_name": "index.js",
+      "community_name": "setup-tenant.js",
       "norm_label": "tenants"
     },
     {
@@ -3148,7 +3148,7 @@
       "_origin": "ast",
       "id": "pos_api_scripts_setup_tenant_run",
       "community": 77,
-      "community_name": "index.js",
+      "community_name": "setup-tenant.js",
       "norm_label": "run()"
     },
     {
@@ -3236,7 +3236,7 @@
       "_origin": "ast",
       "id": "pos_api_src_app",
       "community": 9,
-      "community_name": "tenant.js",
+      "community_name": "tenant",
       "norm_label": "app.js"
     },
     {
@@ -3247,7 +3247,7 @@
       "_origin": "ast",
       "id": "pos_api_src_app_express",
       "community": 9,
-      "community_name": "tenant.js",
+      "community_name": "tenant",
       "norm_label": "express"
     },
     {
@@ -3258,7 +3258,7 @@
       "_origin": "ast",
       "id": "pos_api_src_app_cors",
       "community": 9,
-      "community_name": "tenant.js",
+      "community_name": "tenant",
       "norm_label": "cors"
     },
     {
@@ -3268,8 +3268,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "pos_api_src_app_tenant",
-      "community": 112,
-      "community_name": "getMasterDb",
+      "community": 9,
+      "community_name": "tenant",
       "norm_label": "tenant"
     },
     {
@@ -3280,7 +3280,7 @@
       "_origin": "ast",
       "id": "pos_api_src_app_app",
       "community": 9,
-      "community_name": "tenant.js",
+      "community_name": "tenant",
       "norm_label": "app"
     },
     {
@@ -3291,7 +3291,7 @@
       "_origin": "ast",
       "id": "pos_api_src_app_wrapasync",
       "community": 9,
-      "community_name": "tenant.js",
+      "community_name": "tenant",
       "norm_label": "wrapasync()"
     },
     {
@@ -3302,7 +3302,7 @@
       "_origin": "ast",
       "id": "pos_api_src_config_db",
       "community": 9,
-      "community_name": "tenant.js",
+      "community_name": "tenant",
       "norm_label": "db.js"
     },
     {
@@ -3313,7 +3313,7 @@
       "_origin": "ast",
       "id": "pos_api_src_config_db_sequelize",
       "community": 9,
-      "community_name": "tenant.js",
+      "community_name": "tenant",
       "norm_label": "{ sequelize }"
     },
     {
@@ -3324,7 +3324,7 @@
       "_origin": "ast",
       "id": "pos_api_src_config_db_getmodels",
       "community": 9,
-      "community_name": "tenant.js",
+      "community_name": "tenant",
       "norm_label": "getmodels"
     },
     {
@@ -3335,7 +3335,7 @@
       "_origin": "ast",
       "id": "pos_api_src_config_db_connectioncache",
       "community": 9,
-      "community_name": "tenant.js",
+      "community_name": "tenant",
       "norm_label": "connectioncache"
     },
     {
@@ -3346,7 +3346,7 @@
       "_origin": "ast",
       "id": "pos_api_src_config_db_createconnection",
       "community": 9,
-      "community_name": "tenant.js",
+      "community_name": "tenant",
       "norm_label": "createconnection()"
     },
     {
@@ -3357,7 +3357,7 @@
       "_origin": "ast",
       "id": "pos_api_src_config_db_gettenantdb",
       "community": 9,
-      "community_name": "tenant.js",
+      "community_name": "tenant",
       "norm_label": "gettenantdb()"
     },
     {
@@ -3368,7 +3368,7 @@
       "_origin": "ast",
       "id": "pos_api_src_config_db_evicttenantdb",
       "community": 9,
-      "community_name": "tenant.js",
+      "community_name": "tenant",
       "norm_label": "evicttenantdb()"
     },
     {
@@ -3378,8 +3378,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_api_src_config_masterdb",
-      "community": 46,
-      "community_name": "tenants.js",
+      "community": 117,
+      "community_name": "getMasterDb",
       "norm_label": "masterdb.js"
     },
     {
@@ -3389,8 +3389,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_api_src_config_masterdb_sequelize_datatypes",
-      "community": 46,
-      "community_name": "tenants.js",
+      "community": 117,
+      "community_name": "getMasterDb",
       "norm_label": "{ sequelize, datatypes }"
     },
     {
@@ -3400,7 +3400,7 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "pos_api_src_config_masterdb_getmasterdb",
-      "community": 112,
+      "community": 117,
       "community_name": "getMasterDb",
       "norm_label": "getmasterdb()"
     },
@@ -3434,7 +3434,7 @@
       "_origin": "ast",
       "id": "pos_api_src_config_tenantcache",
       "community": 9,
-      "community_name": "tenant.js",
+      "community_name": "tenant",
       "norm_label": "tenantcache.js"
     },
     {
@@ -3445,7 +3445,7 @@
       "_origin": "ast",
       "id": "pos_api_src_config_tenantcache_evicttenantdb",
       "community": 9,
-      "community_name": "tenant.js",
+      "community_name": "tenant",
       "norm_label": "{ evicttenantdb }"
     },
     {
@@ -3456,7 +3456,7 @@
       "_origin": "ast",
       "id": "pos_api_src_config_tenantcache_lookupcache",
       "community": 9,
-      "community_name": "tenant.js",
+      "community_name": "tenant",
       "norm_label": "lookupcache"
     },
     {
@@ -3467,7 +3467,7 @@
       "_origin": "ast",
       "id": "pos_api_src_config_tenantcache_getcache",
       "community": 9,
-      "community_name": "tenant.js",
+      "community_name": "tenant",
       "norm_label": "getcache()"
     },
     {
@@ -3478,7 +3478,7 @@
       "_origin": "ast",
       "id": "pos_api_src_config_tenantcache_bustcache",
       "community": 9,
-      "community_name": "tenant.js",
+      "community_name": "tenant",
       "norm_label": "bustcache()"
     },
     {
@@ -3752,8 +3752,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_api_src_lib_hikvision",
-      "community": 118,
-      "community_name": "hikvision.js",
+      "community": 113,
+      "community_name": "routes/attendance.js",
       "norm_label": "hikvision.js"
     },
     {
@@ -3763,8 +3763,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_api_src_lib_hikvision_http",
-      "community": 118,
-      "community_name": "hikvision.js",
+      "community": 113,
+      "community_name": "routes/attendance.js",
       "norm_label": "http"
     },
     {
@@ -3774,8 +3774,8 @@
       "source_location": "L2",
       "_origin": "ast",
       "id": "pos_api_src_lib_hikvision_https",
-      "community": 118,
-      "community_name": "hikvision.js",
+      "community": 113,
+      "community_name": "routes/attendance.js",
       "norm_label": "https"
     },
     {
@@ -3785,8 +3785,8 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "pos_api_src_lib_hikvision_crypto",
-      "community": 118,
-      "community_name": "hikvision.js",
+      "community": 113,
+      "community_name": "routes/attendance.js",
       "norm_label": "crypto"
     },
     {
@@ -3796,8 +3796,8 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "pos_api_src_lib_hikvision_md5",
-      "community": 118,
-      "community_name": "hikvision.js",
+      "community": 113,
+      "community_name": "routes/attendance.js",
       "norm_label": "md5()"
     },
     {
@@ -3807,8 +3807,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "pos_api_src_lib_hikvision_parsedigestchallenge",
-      "community": 118,
-      "community_name": "hikvision.js",
+      "community": 113,
+      "community_name": "routes/attendance.js",
       "norm_label": "parsedigestchallenge()"
     },
     {
@@ -3818,8 +3818,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "pos_api_src_lib_hikvision_digestrequest",
-      "community": 118,
-      "community_name": "hikvision.js",
+      "community": 113,
+      "community_name": "routes/attendance.js",
       "norm_label": "digestrequest()"
     },
     {
@@ -3829,8 +3829,8 @@
       "source_location": "L75",
       "_origin": "ast",
       "id": "pos_api_src_lib_hikvision_fetchevents",
-      "community": 118,
-      "community_name": "hikvision.js",
+      "community": 113,
+      "community_name": "routes/attendance.js",
       "norm_label": "fetchevents()"
     },
     {
@@ -4049,7 +4049,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_api_src_middleware_auth",
-      "community": 78,
+      "community": 85,
       "community_name": "middleware/auth.js",
       "norm_label": "middleware/auth.js"
     },
@@ -4060,7 +4060,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_api_src_middleware_auth_jwt",
-      "community": 78,
+      "community": 85,
       "community_name": "middleware/auth.js",
       "norm_label": "jwt"
     },
@@ -4071,7 +4071,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_api_src_middleware_role",
-      "community": 13,
+      "community": 106,
       "community_name": "role.js",
       "norm_label": "role.js"
     },
@@ -4082,7 +4082,7 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "pos_api_src_middleware_role_role_aliases",
-      "community": 13,
+      "community": 106,
       "community_name": "role.js",
       "norm_label": "role_aliases"
     },
@@ -4094,7 +4094,7 @@
       "_origin": "ast",
       "id": "pos_api_src_middleware_tenant",
       "community": 9,
-      "community_name": "tenant.js",
+      "community_name": "tenant",
       "norm_label": "tenant.js"
     },
     {
@@ -4105,7 +4105,7 @@
       "_origin": "ast",
       "id": "pos_api_src_middleware_tenant_gettenantdb",
       "community": 9,
-      "community_name": "tenant.js",
+      "community_name": "tenant",
       "norm_label": "{ gettenantdb }"
     },
     {
@@ -4116,7 +4116,7 @@
       "_origin": "ast",
       "id": "pos_api_src_middleware_tenant_lookupcache_ttl_ms_bustcache",
       "community": 9,
-      "community_name": "tenant.js",
+      "community_name": "tenant",
       "norm_label": "{ lookupcache, ttl_ms, bustcache }"
     },
     {
@@ -4127,7 +4127,7 @@
       "_origin": "ast",
       "id": "pos_api_src_middleware_tenant_lookuptenant",
       "community": 9,
-      "community_name": "tenant.js",
+      "community_name": "tenant",
       "norm_label": "lookuptenant()"
     },
     {
@@ -4138,7 +4138,7 @@
       "_origin": "ast",
       "id": "pos_api_src_middleware_tenant_tenantmiddleware",
       "community": 9,
-      "community_name": "tenant.js",
+      "community_name": "tenant",
       "norm_label": "tenantmiddleware()"
     },
     {
@@ -4148,7 +4148,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_api_src_models_index",
-      "community": 77,
+      "community": 69,
       "community_name": "index.js",
       "norm_label": "index.js"
     },
@@ -4159,7 +4159,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_api_src_models_index_datatypes",
-      "community": 77,
+      "community": 69,
       "community_name": "index.js",
       "norm_label": "{ datatypes }"
     },
@@ -4170,7 +4170,7 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "pos_api_src_models_index_getmodels",
-      "community": 77,
+      "community": 69,
       "community_name": "index.js",
       "norm_label": "getmodels()"
     },
@@ -4182,7 +4182,7 @@
       "_origin": "ast",
       "id": "pos_api_src_routes_accounting",
       "community": 78,
-      "community_name": "middleware/auth.js",
+      "community_name": "routes/accounting.js",
       "norm_label": "routes/accounting.js"
     },
     {
@@ -4193,7 +4193,7 @@
       "_origin": "ast",
       "id": "pos_api_src_routes_accounting_router",
       "community": 78,
-      "community_name": "middleware/auth.js",
+      "community_name": "routes/accounting.js",
       "norm_label": "router"
     },
     {
@@ -4204,7 +4204,7 @@
       "_origin": "ast",
       "id": "pos_api_src_routes_accounting_op",
       "community": 78,
-      "community_name": "middleware/auth.js",
+      "community_name": "routes/accounting.js",
       "norm_label": "{ op }"
     },
     {
@@ -4215,7 +4215,7 @@
       "_origin": "ast",
       "id": "pos_api_src_routes_accounting_auth",
       "community": 78,
-      "community_name": "middleware/auth.js",
+      "community_name": "routes/accounting.js",
       "norm_label": "auth"
     },
     {
@@ -4226,7 +4226,7 @@
       "_origin": "ast",
       "id": "pos_api_src_routes_accounting_nextrefno",
       "community": 78,
-      "community_name": "middleware/auth.js",
+      "community_name": "routes/accounting.js",
       "norm_label": "nextrefno()"
     },
     {
@@ -4237,7 +4237,7 @@
       "_origin": "ast",
       "id": "pos_api_src_routes_accounting_tonum",
       "community": 78,
-      "community_name": "middleware/auth.js",
+      "community_name": "routes/accounting.js",
       "norm_label": "tonum()"
     },
     {
@@ -4490,7 +4490,7 @@
       "_origin": "ast",
       "id": "pos_api_src_routes_categories",
       "community": 13,
-      "community_name": "role.js",
+      "community_name": "categories.js",
       "norm_label": "categories.js"
     },
     {
@@ -4501,7 +4501,7 @@
       "_origin": "ast",
       "id": "pos_api_src_routes_categories_router",
       "community": 13,
-      "community_name": "role.js",
+      "community_name": "categories.js",
       "norm_label": "router"
     },
     {
@@ -4512,7 +4512,7 @@
       "_origin": "ast",
       "id": "pos_api_src_routes_categories_auth",
       "community": 13,
-      "community_name": "role.js",
+      "community_name": "categories.js",
       "norm_label": "auth"
     },
     {
@@ -4523,7 +4523,7 @@
       "_origin": "ast",
       "id": "pos_api_src_routes_categories_role",
       "community": 13,
-      "community_name": "role.js",
+      "community_name": "categories.js",
       "norm_label": "role"
     },
     {
@@ -4610,8 +4610,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_api_src_routes_customers",
-      "community": 34,
-      "community_name": "helpers/accounting.js",
+      "community": 110,
+      "community_name": "customers.js",
       "norm_label": "customers.js"
     },
     {
@@ -4621,8 +4621,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_api_src_routes_customers_router",
-      "community": 34,
-      "community_name": "helpers/accounting.js",
+      "community": 110,
+      "community_name": "customers.js",
       "norm_label": "router"
     },
     {
@@ -4632,8 +4632,8 @@
       "source_location": "L2",
       "_origin": "ast",
       "id": "pos_api_src_routes_customers_op",
-      "community": 34,
-      "community_name": "helpers/accounting.js",
+      "community": 110,
+      "community_name": "customers.js",
       "norm_label": "{ op }"
     },
     {
@@ -4643,8 +4643,8 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "pos_api_src_routes_customers_auth",
-      "community": 34,
-      "community_name": "helpers/accounting.js",
+      "community": 110,
+      "community_name": "customers.js",
       "norm_label": "auth"
     },
     {
@@ -4654,8 +4654,8 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "pos_api_src_routes_customers_postcreditsettle_postcreditadjustment",
-      "community": 34,
-      "community_name": "helpers/accounting.js",
+      "community": 110,
+      "community_name": "customers.js",
       "norm_label": "{ postcreditsettle, postcreditadjustment }"
     },
     {
@@ -4665,8 +4665,8 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "pos_api_src_routes_customers_sanitise",
-      "community": 34,
-      "community_name": "helpers/accounting.js",
+      "community": 110,
+      "community_name": "customers.js",
       "norm_label": "sanitise()"
     },
     {
@@ -4676,8 +4676,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_api_src_routes_dashboard",
-      "community": 12,
-      "community_name": "dashboard.js",
+      "community": 85,
+      "community_name": "middleware/auth.js",
       "norm_label": "dashboard.js"
     },
     {
@@ -4687,8 +4687,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_api_src_routes_dashboard_router",
-      "community": 12,
-      "community_name": "dashboard.js",
+      "community": 85,
+      "community_name": "middleware/auth.js",
       "norm_label": "router"
     },
     {
@@ -4698,8 +4698,8 @@
       "source_location": "L2",
       "_origin": "ast",
       "id": "pos_api_src_routes_dashboard_op_fn_col_literal",
-      "community": 12,
-      "community_name": "dashboard.js",
+      "community": 85,
+      "community_name": "middleware/auth.js",
       "norm_label": "{ op, fn, col, literal }"
     },
     {
@@ -4709,8 +4709,8 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "pos_api_src_routes_dashboard_auth",
-      "community": 12,
-      "community_name": "dashboard.js",
+      "community": 85,
+      "community_name": "middleware/auth.js",
       "norm_label": "auth"
     },
     {
@@ -4720,8 +4720,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_api_src_routes_employees",
-      "community": 34,
-      "community_name": "helpers/accounting.js",
+      "community": 80,
+      "community_name": "employees.js",
       "norm_label": "employees.js"
     },
     {
@@ -4731,8 +4731,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_api_src_routes_employees_router",
-      "community": 34,
-      "community_name": "helpers/accounting.js",
+      "community": 80,
+      "community_name": "employees.js",
       "norm_label": "router"
     },
     {
@@ -4742,8 +4742,8 @@
       "source_location": "L2",
       "_origin": "ast",
       "id": "pos_api_src_routes_employees_auth",
-      "community": 34,
-      "community_name": "helpers/accounting.js",
+      "community": 80,
+      "community_name": "employees.js",
       "norm_label": "auth"
     },
     {
@@ -4753,8 +4753,8 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "pos_api_src_routes_employees_role",
-      "community": 34,
-      "community_name": "helpers/accounting.js",
+      "community": 80,
+      "community_name": "employees.js",
       "norm_label": "role"
     },
     {
@@ -4764,8 +4764,8 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "pos_api_src_routes_employees_postsalarypayment",
-      "community": 34,
-      "community_name": "helpers/accounting.js",
+      "community": 80,
+      "community_name": "employees.js",
       "norm_label": "{ postsalarypayment }"
     },
     {
@@ -4775,8 +4775,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "pos_api_src_routes_employees_requiremodules",
-      "community": 34,
-      "community_name": "helpers/accounting.js",
+      "community": 80,
+      "community_name": "employees.js",
       "norm_label": "requiremodules()"
     },
     {
@@ -4786,8 +4786,8 @@
       "source_location": "L111",
       "_origin": "ast",
       "id": "pos_api_src_routes_employees_advinitialized",
-      "community": 34,
-      "community_name": "helpers/accounting.js",
+      "community": 80,
+      "community_name": "employees.js",
       "norm_label": "advinitialized"
     },
     {
@@ -4797,8 +4797,8 @@
       "source_location": "L112",
       "_origin": "ast",
       "id": "pos_api_src_routes_employees_lazyadvance",
-      "community": 34,
-      "community_name": "helpers/accounting.js",
+      "community": 80,
+      "community_name": "employees.js",
       "norm_label": "lazyadvance()"
     },
     {
@@ -4808,8 +4808,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_api_src_routes_features",
-      "community": 126,
-      "community_name": "features.js",
+      "community": 106,
+      "community_name": "role.js",
       "norm_label": "features.js"
     },
     {
@@ -4819,8 +4819,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_api_src_routes_features_router",
-      "community": 126,
-      "community_name": "features.js",
+      "community": 106,
+      "community_name": "role.js",
       "norm_label": "router"
     },
     {
@@ -4830,8 +4830,8 @@
       "source_location": "L2",
       "_origin": "ast",
       "id": "pos_api_src_routes_features_auth",
-      "community": 126,
-      "community_name": "features.js",
+      "community": 106,
+      "community_name": "role.js",
       "norm_label": "auth"
     },
     {
@@ -4841,8 +4841,8 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "pos_api_src_routes_features_role",
-      "community": 126,
-      "community_name": "features.js",
+      "community": 106,
+      "community_name": "role.js",
       "norm_label": "role"
     },
     {
@@ -4852,8 +4852,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_api_src_routes_imagekit",
-      "community": 110,
-      "community_name": "imagekit.js",
+      "community": 85,
+      "community_name": "middleware/auth.js",
       "norm_label": "imagekit.js"
     },
     {
@@ -4863,8 +4863,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_api_src_routes_imagekit_router",
-      "community": 110,
-      "community_name": "imagekit.js",
+      "community": 85,
+      "community_name": "middleware/auth.js",
       "norm_label": "router"
     },
     {
@@ -4874,8 +4874,8 @@
       "source_location": "L2",
       "_origin": "ast",
       "id": "pos_api_src_routes_imagekit_crypto",
-      "community": 110,
-      "community_name": "imagekit.js",
+      "community": 85,
+      "community_name": "middleware/auth.js",
       "norm_label": "crypto"
     },
     {
@@ -4885,8 +4885,8 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "pos_api_src_routes_imagekit_auth",
-      "community": 110,
-      "community_name": "imagekit.js",
+      "community": 85,
+      "community_name": "middleware/auth.js",
       "norm_label": "auth"
     },
     {
@@ -4962,7 +4962,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_api_src_routes_notifications",
-      "community": 78,
+      "community": 85,
       "community_name": "middleware/auth.js",
       "norm_label": "notifications.js"
     },
@@ -4973,7 +4973,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_api_src_routes_notifications_router",
-      "community": 78,
+      "community": 85,
       "community_name": "middleware/auth.js",
       "norm_label": "router"
     },
@@ -4984,7 +4984,7 @@
       "source_location": "L2",
       "_origin": "ast",
       "id": "pos_api_src_routes_notifications_auth",
-      "community": 78,
+      "community": 85,
       "community_name": "middleware/auth.js",
       "norm_label": "auth"
     },
@@ -5127,8 +5127,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_api_src_routes_purchases",
-      "community": 34,
-      "community_name": "helpers/accounting.js",
+      "community": 112,
+      "community_name": "purchases.js",
       "norm_label": "purchases.js"
     },
     {
@@ -5138,8 +5138,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_api_src_routes_purchases_router",
-      "community": 34,
-      "community_name": "helpers/accounting.js",
+      "community": 112,
+      "community_name": "purchases.js",
       "norm_label": "router"
     },
     {
@@ -5149,8 +5149,8 @@
       "source_location": "L2",
       "_origin": "ast",
       "id": "pos_api_src_routes_purchases_op",
-      "community": 34,
-      "community_name": "helpers/accounting.js",
+      "community": 112,
+      "community_name": "purchases.js",
       "norm_label": "{ op }"
     },
     {
@@ -5160,8 +5160,8 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "pos_api_src_routes_purchases_auth",
-      "community": 34,
-      "community_name": "helpers/accounting.js",
+      "community": 112,
+      "community_name": "purchases.js",
       "norm_label": "auth"
     },
     {
@@ -5171,8 +5171,8 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "pos_api_src_routes_purchases_role",
-      "community": 34,
-      "community_name": "helpers/accounting.js",
+      "community": 112,
+      "community_name": "purchases.js",
       "norm_label": "role"
     },
     {
@@ -5182,8 +5182,8 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "pos_api_src_routes_purchases_postpurchase_postpurchasereturn_postpurchasevoid",
-      "community": 34,
-      "community_name": "helpers/accounting.js",
+      "community": 112,
+      "community_name": "purchases.js",
       "norm_label": "{ postpurchase, postpurchasereturn, postpurchasevoid }"
     },
     {
@@ -5194,7 +5194,7 @@
       "_origin": "ast",
       "id": "pos_api_src_routes_reports",
       "community": 85,
-      "community_name": "reports.js",
+      "community_name": "middleware/auth.js",
       "norm_label": "reports.js"
     },
     {
@@ -5205,7 +5205,7 @@
       "_origin": "ast",
       "id": "pos_api_src_routes_reports_router",
       "community": 85,
-      "community_name": "reports.js",
+      "community_name": "middleware/auth.js",
       "norm_label": "router"
     },
     {
@@ -5216,7 +5216,7 @@
       "_origin": "ast",
       "id": "pos_api_src_routes_reports_op",
       "community": 85,
-      "community_name": "reports.js",
+      "community_name": "middleware/auth.js",
       "norm_label": "{ op }"
     },
     {
@@ -5227,7 +5227,7 @@
       "_origin": "ast",
       "id": "pos_api_src_routes_reports_auth",
       "community": 85,
-      "community_name": "reports.js",
+      "community_name": "middleware/auth.js",
       "norm_label": "auth"
     },
     {
@@ -5238,7 +5238,7 @@
       "_origin": "ast",
       "id": "pos_api_src_routes_reports_daterange",
       "community": 85,
-      "community_name": "reports.js",
+      "community_name": "middleware/auth.js",
       "norm_label": "daterange()"
     },
     {
@@ -5314,8 +5314,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_api_src_routes_sales",
-      "community": 34,
-      "community_name": "helpers/accounting.js",
+      "community": 118,
+      "community_name": "sales.js",
       "norm_label": "sales.js"
     },
     {
@@ -5325,8 +5325,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_api_src_routes_sales_router",
-      "community": 34,
-      "community_name": "helpers/accounting.js",
+      "community": 118,
+      "community_name": "sales.js",
       "norm_label": "router"
     },
     {
@@ -5336,8 +5336,8 @@
       "source_location": "L2",
       "_origin": "ast",
       "id": "pos_api_src_routes_sales_op_fn_col_literal",
-      "community": 34,
-      "community_name": "helpers/accounting.js",
+      "community": 118,
+      "community_name": "sales.js",
       "norm_label": "{ op, fn, col, literal }"
     },
     {
@@ -5347,8 +5347,8 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "pos_api_src_routes_sales_auth",
-      "community": 34,
-      "community_name": "helpers/accounting.js",
+      "community": 118,
+      "community_name": "sales.js",
       "norm_label": "auth"
     },
     {
@@ -5358,8 +5358,8 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "pos_api_src_routes_sales_postsale_postsalereturn_postmarkpaid_postsalevoid",
-      "community": 34,
-      "community_name": "helpers/accounting.js",
+      "community": 118,
+      "community_name": "sales.js",
       "norm_label": "{ postsale, postsalereturn, postmarkpaid, postsalevoid }"
     },
     {
@@ -5369,8 +5369,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "pos_api_src_routes_sales_nextinvoiceno",
-      "community": 34,
-      "community_name": "helpers/accounting.js",
+      "community": 118,
+      "community_name": "sales.js",
       "norm_label": "nextinvoiceno()"
     },
     {
@@ -5380,7 +5380,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_api_src_routes_settings",
-      "community": 13,
+      "community": 106,
       "community_name": "role.js",
       "norm_label": "settings.js"
     },
@@ -5391,7 +5391,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_api_src_routes_settings_router",
-      "community": 13,
+      "community": 106,
       "community_name": "role.js",
       "norm_label": "router"
     },
@@ -5402,7 +5402,7 @@
       "source_location": "L2",
       "_origin": "ast",
       "id": "pos_api_src_routes_settings_spawn",
-      "community": 13,
+      "community": 106,
       "community_name": "role.js",
       "norm_label": "{ spawn }"
     },
@@ -5413,7 +5413,7 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "pos_api_src_routes_settings_auth",
-      "community": 13,
+      "community": 106,
       "community_name": "role.js",
       "norm_label": "auth"
     },
@@ -5424,7 +5424,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "pos_api_src_routes_settings_role",
-      "community": 13,
+      "community": 106,
       "community_name": "role.js",
       "norm_label": "role"
     },
@@ -5501,8 +5501,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_api_src_routes_supplier_returns",
-      "community": 124,
-      "community_name": "supplier-returns.js",
+      "community": 85,
+      "community_name": "middleware/auth.js",
       "norm_label": "supplier-returns.js"
     },
     {
@@ -5512,8 +5512,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_api_src_routes_supplier_returns_router",
-      "community": 124,
-      "community_name": "supplier-returns.js",
+      "community": 85,
+      "community_name": "middleware/auth.js",
       "norm_label": "router"
     },
     {
@@ -5523,8 +5523,8 @@
       "source_location": "L2",
       "_origin": "ast",
       "id": "pos_api_src_routes_supplier_returns_op",
-      "community": 124,
-      "community_name": "supplier-returns.js",
+      "community": 85,
+      "community_name": "middleware/auth.js",
       "norm_label": "{ op }"
     },
     {
@@ -5534,8 +5534,8 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "pos_api_src_routes_supplier_returns_auth",
-      "community": 124,
-      "community_name": "supplier-returns.js",
+      "community": 85,
+      "community_name": "middleware/auth.js",
       "norm_label": "auth"
     },
     {
@@ -5545,8 +5545,8 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "pos_api_src_routes_supplier_returns_role",
-      "community": 124,
-      "community_name": "supplier-returns.js",
+      "community": 85,
+      "community_name": "middleware/auth.js",
       "norm_label": "role"
     },
     {
@@ -5556,8 +5556,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_api_src_routes_suppliers",
-      "community": 34,
-      "community_name": "helpers/accounting.js",
+      "community": 126,
+      "community_name": "suppliers.js",
       "norm_label": "suppliers.js"
     },
     {
@@ -5567,8 +5567,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_api_src_routes_suppliers_router",
-      "community": 34,
-      "community_name": "helpers/accounting.js",
+      "community": 126,
+      "community_name": "suppliers.js",
       "norm_label": "router"
     },
     {
@@ -5578,8 +5578,8 @@
       "source_location": "L2",
       "_origin": "ast",
       "id": "pos_api_src_routes_suppliers_auth",
-      "community": 34,
-      "community_name": "helpers/accounting.js",
+      "community": 126,
+      "community_name": "suppliers.js",
       "norm_label": "auth"
     },
     {
@@ -5589,8 +5589,8 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "pos_api_src_routes_suppliers_role",
-      "community": 34,
-      "community_name": "helpers/accounting.js",
+      "community": 126,
+      "community_name": "suppliers.js",
       "norm_label": "role"
     },
     {
@@ -5600,8 +5600,8 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "pos_api_src_routes_suppliers_postsupplierpayment",
-      "community": 34,
-      "community_name": "helpers/accounting.js",
+      "community": 126,
+      "community_name": "suppliers.js",
       "norm_label": "{ postsupplierpayment }"
     },
     {
@@ -5777,7 +5777,7 @@
       "_origin": "ast",
       "id": "pos_api_src_routes_van_sales",
       "community": 106,
-      "community_name": "van-sales.js",
+      "community_name": "role.js",
       "norm_label": "van-sales.js"
     },
     {
@@ -5788,7 +5788,7 @@
       "_origin": "ast",
       "id": "pos_api_src_routes_van_sales_router",
       "community": 106,
-      "community_name": "van-sales.js",
+      "community_name": "role.js",
       "norm_label": "router"
     },
     {
@@ -5799,7 +5799,7 @@
       "_origin": "ast",
       "id": "pos_api_src_routes_van_sales_auth",
       "community": 106,
-      "community_name": "van-sales.js",
+      "community_name": "role.js",
       "norm_label": "auth"
     },
     {
@@ -5810,7 +5810,7 @@
       "_origin": "ast",
       "id": "pos_api_src_routes_van_sales_role",
       "community": 106,
-      "community_name": "van-sales.js",
+      "community_name": "role.js",
       "norm_label": "role"
     },
     {
@@ -5821,7 +5821,7 @@
       "_origin": "ast",
       "id": "pos_api_src_routes_van_sales_requiremodule",
       "community": 106,
-      "community_name": "van-sales.js",
+      "community_name": "role.js",
       "norm_label": "requiremodule()"
     },
     {
@@ -5832,7 +5832,7 @@
       "_origin": "ast",
       "id": "pos_api_src_routes_van_sales_migratedtenants",
       "community": 106,
-      "community_name": "van-sales.js",
+      "community_name": "role.js",
       "norm_label": "migratedtenants"
     },
     {
@@ -5843,7 +5843,7 @@
       "_origin": "ast",
       "id": "pos_api_src_routes_van_sales_checkstock",
       "community": 106,
-      "community_name": "van-sales.js",
+      "community_name": "role.js",
       "norm_label": "checkstock()"
     },
     {
@@ -5854,7 +5854,7 @@
       "_origin": "ast",
       "id": "pos_api_src_routes_van_sales_deductstock",
       "community": 106,
-      "community_name": "van-sales.js",
+      "community_name": "role.js",
       "norm_label": "deductstock()"
     },
     {
@@ -5865,7 +5865,7 @@
       "_origin": "ast",
       "id": "pos_api_src_routes_van_sales_returnstock",
       "community": 106,
-      "community_name": "van-sales.js",
+      "community_name": "role.js",
       "norm_label": "returnstock()"
     },
     {
@@ -5876,7 +5876,7 @@
       "_origin": "ast",
       "id": "pos_api_src_routes_van_sales_buildsettlement",
       "community": 106,
-      "community_name": "van-sales.js",
+      "community_name": "role.js",
       "norm_label": "buildsettlement()"
     },
     {
@@ -5887,7 +5887,7 @@
       "_origin": "ast",
       "id": "pos_api_src_routes_van_sales_loadtrip",
       "community": 106,
-      "community_name": "van-sales.js",
+      "community_name": "role.js",
       "norm_label": "loadtrip()"
     },
     {
@@ -6150,8 +6150,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_client_package",
-      "community": 2,
-      "community_name": "dependencies",
+      "community": 124,
+      "community_name": "pos-client/package.json",
       "norm_label": "pos-client/package.json"
     },
     {
@@ -6161,8 +6161,8 @@
       "source_location": "L2",
       "_origin": "ast",
       "id": "pos_client_package_name",
-      "community": 2,
-      "community_name": "dependencies",
+      "community": 124,
+      "community_name": "pos-client/package.json",
       "norm_label": "name"
     },
     {
@@ -6172,8 +6172,8 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "pos_client_package_private",
-      "community": 2,
-      "community_name": "dependencies",
+      "community": 124,
+      "community_name": "pos-client/package.json",
       "norm_label": "private"
     },
     {
@@ -6183,8 +6183,8 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "pos_client_package_version",
-      "community": 2,
-      "community_name": "dependencies",
+      "community": 124,
+      "community_name": "pos-client/package.json",
       "norm_label": "version"
     },
     {
@@ -6194,8 +6194,8 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "pos_client_package_main",
-      "community": 2,
-      "community_name": "dependencies",
+      "community": 124,
+      "community_name": "pos-client/package.json",
       "norm_label": "main"
     },
     {
@@ -6205,8 +6205,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "pos_client_package_scripts",
-      "community": 2,
-      "community_name": "dependencies",
+      "community": 102,
+      "community_name": "scripts",
       "norm_label": "scripts"
     },
     {
@@ -6216,8 +6216,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "pos_client_package_scripts_dev",
-      "community": 2,
-      "community_name": "dependencies",
+      "community": 102,
+      "community_name": "scripts",
       "norm_label": "dev"
     },
     {
@@ -6227,8 +6227,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "pos_client_package_scripts_build",
-      "community": 2,
-      "community_name": "dependencies",
+      "community": 102,
+      "community_name": "scripts",
       "norm_label": "build"
     },
     {
@@ -6238,8 +6238,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "pos_client_package_scripts_lint",
-      "community": 2,
-      "community_name": "dependencies",
+      "community": 102,
+      "community_name": "scripts",
       "norm_label": "lint"
     },
     {
@@ -6249,8 +6249,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "pos_client_package_scripts_preview",
-      "community": 2,
-      "community_name": "dependencies",
+      "community": 102,
+      "community_name": "scripts",
       "norm_label": "preview"
     },
     {
@@ -6260,8 +6260,8 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "pos_client_package_scripts_dev_electron",
-      "community": 2,
-      "community_name": "dependencies",
+      "community": 102,
+      "community_name": "scripts",
       "norm_label": "dev:electron"
     },
     {
@@ -6271,8 +6271,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "pos_client_package_scripts_build_electron",
-      "community": 2,
-      "community_name": "dependencies",
+      "community": 102,
+      "community_name": "scripts",
       "norm_label": "build:electron"
     },
     {
@@ -6282,8 +6282,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "pos_client_package_scripts_dist",
-      "community": 2,
-      "community_name": "dependencies",
+      "community": 102,
+      "community_name": "scripts",
       "norm_label": "dist"
     },
     {
@@ -6293,8 +6293,8 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "pos_client_package_build",
-      "community": 2,
-      "community_name": "dependencies",
+      "community": 12,
+      "community_name": "build",
       "norm_label": "build"
     },
     {
@@ -6304,8 +6304,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "pos_client_package_build_appid",
-      "community": 2,
-      "community_name": "dependencies",
+      "community": 12,
+      "community_name": "build",
       "norm_label": "appid"
     },
     {
@@ -6315,8 +6315,8 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "pos_client_package_build_productname",
-      "community": 2,
-      "community_name": "dependencies",
+      "community": 12,
+      "community_name": "build",
       "norm_label": "productname"
     },
     {
@@ -6326,8 +6326,8 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "pos_client_package_build_directories",
-      "community": 2,
-      "community_name": "dependencies",
+      "community": 12,
+      "community_name": "build",
       "norm_label": "directories"
     },
     {
@@ -6337,8 +6337,8 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "pos_client_package_directories_output",
-      "community": 2,
-      "community_name": "dependencies",
+      "community": 12,
+      "community_name": "build",
       "norm_label": "output"
     },
     {
@@ -6348,8 +6348,8 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "pos_client_package_build_files",
-      "community": 2,
-      "community_name": "dependencies",
+      "community": 12,
+      "community_name": "build",
       "norm_label": "files"
     },
     {
@@ -6359,8 +6359,8 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "ref_dist",
-      "community": 2,
-      "community_name": "dependencies",
+      "community": 12,
+      "community_name": "build",
       "norm_label": "dist/**/*"
     },
     {
@@ -6370,8 +6370,8 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "ref_dist_electron",
-      "community": 2,
-      "community_name": "dependencies",
+      "community": 12,
+      "community_name": "build",
       "norm_label": "dist-electron/**/*"
     },
     {
@@ -6381,8 +6381,8 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "pos_client_package_build_win",
-      "community": 2,
-      "community_name": "dependencies",
+      "community": 12,
+      "community_name": "build",
       "norm_label": "win"
     },
     {
@@ -6392,8 +6392,8 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "pos_client_package_win_target",
-      "community": 2,
-      "community_name": "dependencies",
+      "community": 12,
+      "community_name": "build",
       "norm_label": "target"
     },
     {
@@ -6403,8 +6403,8 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "pos_client_package_build_nsis",
-      "community": 2,
-      "community_name": "dependencies",
+      "community": 12,
+      "community_name": "build",
       "norm_label": "nsis"
     },
     {
@@ -6414,8 +6414,8 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "pos_client_package_nsis_oneclick",
-      "community": 2,
-      "community_name": "dependencies",
+      "community": 12,
+      "community_name": "build",
       "norm_label": "oneclick"
     },
     {
@@ -6425,8 +6425,8 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "pos_client_package_nsis_allowtochangeinstallationdirectory",
-      "community": 2,
-      "community_name": "dependencies",
+      "community": 12,
+      "community_name": "build",
       "norm_label": "allowtochangeinstallationdirectory"
     },
     {
@@ -6436,8 +6436,8 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "pos_client_package_nsis_shortcutname",
-      "community": 2,
-      "community_name": "dependencies",
+      "community": 12,
+      "community_name": "build",
       "norm_label": "shortcutname"
     },
     {
@@ -6689,8 +6689,8 @@
       "source_location": "L47",
       "_origin": "ast",
       "id": "pos_client_package_devdependencies_types_react_dom",
-      "community": 6,
-      "community_name": "devDependencies",
+      "community": 143,
+      "community_name": "@types/react-dom",
       "norm_label": "@types/react-dom"
     },
     {
@@ -6700,8 +6700,8 @@
       "source_location": "L47",
       "_origin": "ast",
       "id": "types_react_dom",
-      "community": 6,
-      "community_name": "devDependencies",
+      "community": 143,
+      "community_name": "@types/react-dom",
       "norm_label": "@types/react-dom"
     },
     {
@@ -6865,8 +6865,8 @@
       "source_location": "L55",
       "_origin": "ast",
       "id": "pos_client_package_devdependencies_postcss",
-      "community": 6,
-      "community_name": "devDependencies",
+      "community": 142,
+      "community_name": "postcss",
       "norm_label": "postcss"
     },
     {
@@ -6876,8 +6876,8 @@
       "source_location": "L55",
       "_origin": "ast",
       "id": "postcss",
-      "community": 6,
-      "community_name": "devDependencies",
+      "community": 142,
+      "community_name": "postcss",
       "norm_label": "postcss"
     },
     {
@@ -6931,8 +6931,8 @@
       "source_location": "L58",
       "_origin": "ast",
       "id": "pos_client_package_devdependencies_vite",
-      "community": 6,
-      "community_name": "devDependencies",
+      "community": 144,
+      "community_name": "vite",
       "norm_label": "vite"
     },
     {
@@ -6942,8 +6942,8 @@
       "source_location": "L58",
       "_origin": "ast",
       "id": "vite",
-      "community": 6,
-      "community_name": "devDependencies",
+      "community": 144,
+      "community_name": "vite",
       "norm_label": "vite"
     },
     {
@@ -6997,8 +6997,8 @@
       "source_location": "L62",
       "_origin": "ast",
       "id": "pos_client_package_type",
-      "community": 2,
-      "community_name": "dependencies",
+      "community": 124,
+      "community_name": "pos-client/package.json",
       "norm_label": "type"
     },
     {
@@ -7085,8 +7085,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_client_src_app_store",
-      "community": 0,
-      "community_name": "react",
+      "community": 16,
+      "community_name": "useProductCache.js",
       "norm_label": "store.js"
     },
     {
@@ -7096,8 +7096,8 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "pos_client_src_app_store_store",
-      "community": 0,
-      "community_name": "react",
+      "community": 16,
+      "community_name": "useProductCache.js",
       "norm_label": "store"
     },
     {
@@ -7140,8 +7140,8 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "pos_client_src_components_dailyconnectiongate_dailyconnectiongate",
-      "community": 19,
-      "community_name": "selectToken",
+      "community": 89,
+      "community_name": "cacheSync.js",
       "norm_label": "dailyconnectiongate()"
     },
     {
@@ -7426,8 +7426,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_client_src_components_syncblocker",
-      "community": 64,
-      "community_name": "AppLayout.jsx",
+      "community": 18,
+      "community_name": "offlineQueue.js",
       "norm_label": "syncblocker.jsx"
     },
     {
@@ -7536,7 +7536,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_client_src_config_runtimeconfig",
-      "community": 105,
+      "community": 19,
       "community_name": "getApiUrl",
       "norm_label": "runtimeconfig.js"
     },
@@ -7547,7 +7547,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "pos_client_src_config_runtimeconfig_getapiurl",
-      "community": 105,
+      "community": 19,
       "community_name": "getApiUrl",
       "norm_label": "getapiurl()"
     },
@@ -7756,8 +7756,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_client_src_features_accounting_accountingapi",
-      "community": 8,
-      "community_name": "ChartOfAccounts.jsx",
+      "community": 76,
+      "community_name": "accountingApi.js",
       "norm_label": "accountingapi.js"
     },
     {
@@ -7767,8 +7767,8 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "pos_client_src_features_accounting_accountingapi_accountingapi",
-      "community": 8,
-      "community_name": "ChartOfAccounts.jsx",
+      "community": 76,
+      "community_name": "accountingApi.js",
       "norm_label": "accountingapi"
     },
     {
@@ -7844,7 +7844,7 @@
       "source_location": "L38",
       "_origin": "ast",
       "id": "pos_client_src_features_auth_authslice_selecttoken",
-      "community": 19,
+      "community": 119,
       "community_name": "selectToken",
       "norm_label": "selecttoken()"
     },
@@ -7866,8 +7866,8 @@
       "source_location": "L40",
       "_origin": "ast",
       "id": "pos_client_src_features_auth_authslice_selectrole",
-      "community": 21,
-      "community_name": "index.jsx",
+      "community": 42,
+      "community_name": "authSlice.js",
       "norm_label": "selectrole()"
     },
     {
@@ -7888,8 +7888,8 @@
       "source_location": "L42",
       "_origin": "ast",
       "id": "pos_client_src_features_auth_authslice_selectallfeatures",
-      "community": 90,
-      "community_name": "create4.jsx",
+      "community": 1,
+      "community_name": "sales/Create2.jsx",
       "norm_label": "selectallfeatures()"
     },
     {
@@ -7943,8 +7943,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_client_src_features_customers_customersapi",
-      "community": 103,
-      "community_name": "credit/Index.jsx",
+      "community": 3,
+      "community_name": "baseApi.js",
       "norm_label": "customersapi.js"
     },
     {
@@ -7954,8 +7954,8 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "pos_client_src_features_customers_customersapi_customersapi",
-      "community": 103,
-      "community_name": "credit/Index.jsx",
+      "community": 3,
+      "community_name": "baseApi.js",
       "norm_label": "customersapi"
     },
     {
@@ -8009,8 +8009,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_client_src_features_loading_sheets_loadingsheetsapi",
-      "community": 60,
-      "community_name": "loading-sheets/Show.jsx",
+      "community": 3,
+      "community_name": "baseApi.js",
       "norm_label": "loadingsheetsapi.js"
     },
     {
@@ -8020,8 +8020,8 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "pos_client_src_features_loading_sheets_loadingsheetsapi_loadingsheetsapi",
-      "community": 60,
-      "community_name": "loading-sheets/Show.jsx",
+      "community": 3,
+      "community_name": "baseApi.js",
       "norm_label": "loadingsheetsapi"
     },
     {
@@ -8185,8 +8185,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_client_src_features_supplierreturns_supplierreturnsapi",
-      "community": 108,
-      "community_name": "supplier-returns/Show.jsx",
+      "community": 70,
+      "community_name": "purchases/Create.jsx",
       "norm_label": "supplierreturnsapi.js"
     },
     {
@@ -8196,8 +8196,8 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "pos_client_src_features_supplierreturns_supplierreturnsapi_supplierreturnsapi",
-      "community": 108,
-      "community_name": "supplier-returns/Show.jsx",
+      "community": 70,
+      "community_name": "purchases/Create.jsx",
       "norm_label": "supplierreturnsapi"
     },
     {
@@ -8328,8 +8328,8 @@
       "source_location": "L53",
       "_origin": "ast",
       "id": "pos_client_src_hooks_useproductcache_useproductcache",
-      "community": 98,
-      "community_name": "Create3.jsx",
+      "community": 105,
+      "community_name": "purchases/Create2.jsx",
       "norm_label": "useproductcache()"
     },
     {
@@ -8933,8 +8933,8 @@
       "source_location": "L425",
       "_origin": "ast",
       "id": "pos_client_src_pages_dashboard_dashboard",
-      "community": 81,
-      "community_name": "useTheme",
+      "community": 7,
+      "community_name": "useLocale",
       "norm_label": "dashboard()"
     },
     {
@@ -8944,8 +8944,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_client_src_pages_login",
-      "community": 80,
-      "community_name": "Login.jsx",
+      "community": 19,
+      "community_name": "getApiUrl",
       "norm_label": "login.jsx"
     },
     {
@@ -8955,8 +8955,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "pos_client_src_pages_login_api",
-      "community": 80,
-      "community_name": "Login.jsx",
+      "community": 19,
+      "community_name": "getApiUrl",
       "norm_label": "api"
     },
     {
@@ -8966,8 +8966,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "pos_client_src_pages_login_hashcreds",
-      "community": 80,
-      "community_name": "Login.jsx",
+      "community": 19,
+      "community_name": "getApiUrl",
       "norm_label": "hashcreds()"
     },
     {
@@ -8977,8 +8977,8 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "pos_client_src_pages_login_saveofflinecreds",
-      "community": 80,
-      "community_name": "Login.jsx",
+      "community": 19,
+      "community_name": "getApiUrl",
       "norm_label": "saveofflinecreds()"
     },
     {
@@ -8988,8 +8988,8 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "pos_client_src_pages_login_loadofflinecreds",
-      "community": 80,
-      "community_name": "Login.jsx",
+      "community": 19,
+      "community_name": "getApiUrl",
       "norm_label": "loadofflinecreds()"
     },
     {
@@ -8999,8 +8999,8 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "pos_client_src_pages_login_demo",
-      "community": 80,
-      "community_name": "Login.jsx",
+      "community": 19,
+      "community_name": "getApiUrl",
       "norm_label": "demo"
     },
     {
@@ -9010,8 +9010,8 @@
       "source_location": "L55",
       "_origin": "ast",
       "id": "pos_client_src_pages_login_login",
-      "community": 80,
-      "community_name": "Login.jsx",
+      "community": 19,
+      "community_name": "getApiUrl",
       "norm_label": "login()"
     },
     {
@@ -9087,8 +9087,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_client_src_pages_settings",
-      "community": 76,
-      "community_name": "Settings.jsx",
+      "community": 19,
+      "community_name": "getApiUrl",
       "norm_label": "settings.jsx"
     },
     {
@@ -9098,8 +9098,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "pos_client_src_pages_settings_settingsapi",
-      "community": 76,
-      "community_name": "Settings.jsx",
+      "community": 19,
+      "community_name": "getApiUrl",
       "norm_label": "settingsapi"
     },
     {
@@ -9109,8 +9109,8 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "pos_client_src_pages_settings_toggle",
-      "community": 76,
-      "community_name": "Settings.jsx",
+      "community": 19,
+      "community_name": "getApiUrl",
       "norm_label": "toggle()"
     },
     {
@@ -9120,8 +9120,8 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "pos_client_src_pages_settings_card",
-      "community": 76,
-      "community_name": "Settings.jsx",
+      "community": 19,
+      "community_name": "getApiUrl",
       "norm_label": "card()"
     },
     {
@@ -9131,8 +9131,8 @@
       "source_location": "L43",
       "_origin": "ast",
       "id": "pos_client_src_pages_settings_field",
-      "community": 76,
-      "community_name": "Settings.jsx",
+      "community": 19,
+      "community_name": "getApiUrl",
       "norm_label": "field()"
     },
     {
@@ -9142,8 +9142,8 @@
       "source_location": "L54",
       "_origin": "ast",
       "id": "pos_client_src_pages_settings_sidebar_themes",
-      "community": 76,
-      "community_name": "Settings.jsx",
+      "community": 19,
+      "community_name": "getApiUrl",
       "norm_label": "sidebar_themes"
     },
     {
@@ -9153,8 +9153,8 @@
       "source_location": "L63",
       "_origin": "ast",
       "id": "pos_client_src_pages_settings_primary_colors",
-      "community": 76,
-      "community_name": "Settings.jsx",
+      "community": 19,
+      "community_name": "getApiUrl",
       "norm_label": "primary_colors"
     },
     {
@@ -9164,8 +9164,8 @@
       "source_location": "L72",
       "_origin": "ast",
       "id": "pos_client_src_pages_settings_langs",
-      "community": 76,
-      "community_name": "Settings.jsx",
+      "community": 19,
+      "community_name": "getApiUrl",
       "norm_label": "langs"
     },
     {
@@ -9175,8 +9175,8 @@
       "source_location": "L78",
       "_origin": "ast",
       "id": "pos_client_src_pages_settings_langpicker",
-      "community": 76,
-      "community_name": "Settings.jsx",
+      "community": 19,
+      "community_name": "getApiUrl",
       "norm_label": "langpicker()"
     },
     {
@@ -9186,8 +9186,8 @@
       "source_location": "L91",
       "_origin": "ast",
       "id": "pos_client_src_pages_settings_tabs",
-      "community": 76,
-      "community_name": "Settings.jsx",
+      "community": 19,
+      "community_name": "getApiUrl",
       "norm_label": "tabs"
     },
     {
@@ -9197,8 +9197,8 @@
       "source_location": "L99",
       "_origin": "ast",
       "id": "pos_client_src_pages_settings_settings",
-      "community": 76,
-      "community_name": "Settings.jsx",
+      "community": 19,
+      "community_name": "getApiUrl",
       "norm_label": "settings()"
     },
     {
@@ -9494,8 +9494,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_client_src_pages_accounting_journal",
-      "community": 8,
-      "community_name": "ChartOfAccounts.jsx",
+      "community": 76,
+      "community_name": "accountingApi.js",
       "norm_label": "journal.jsx"
     },
     {
@@ -9505,8 +9505,8 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "pos_client_src_pages_accounting_journal_fmt",
-      "community": 8,
-      "community_name": "ChartOfAccounts.jsx",
+      "community": 76,
+      "community_name": "accountingApi.js",
       "norm_label": "fmt()"
     },
     {
@@ -9516,8 +9516,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "pos_client_src_pages_accounting_journal_fmtdate",
-      "community": 8,
-      "community_name": "ChartOfAccounts.jsx",
+      "community": 76,
+      "community_name": "accountingApi.js",
       "norm_label": "fmtdate()"
     },
     {
@@ -9527,8 +9527,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "pos_client_src_pages_accounting_journal_journal",
-      "community": 8,
-      "community_name": "ChartOfAccounts.jsx",
+      "community": 76,
+      "community_name": "accountingApi.js",
       "norm_label": "journal()"
     },
     {
@@ -9538,8 +9538,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_client_src_pages_accounting_journalcreate",
-      "community": 84,
-      "community_name": "DatePicker.jsx",
+      "community": 137,
+      "community_name": "JournalCreate.jsx",
       "norm_label": "journalcreate.jsx"
     },
     {
@@ -9549,8 +9549,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "pos_client_src_pages_accounting_journalcreate_today",
-      "community": 84,
-      "community_name": "DatePicker.jsx",
+      "community": 137,
+      "community_name": "JournalCreate.jsx",
       "norm_label": "today()"
     },
     {
@@ -9560,8 +9560,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "pos_client_src_pages_accounting_journalcreate_tonum",
-      "community": 84,
-      "community_name": "DatePicker.jsx",
+      "community": 137,
+      "community_name": "JournalCreate.jsx",
       "norm_label": "tonum()"
     },
     {
@@ -9571,8 +9571,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "pos_client_src_pages_accounting_journalcreate_emptyline",
-      "community": 84,
-      "community_name": "DatePicker.jsx",
+      "community": 137,
+      "community_name": "JournalCreate.jsx",
       "norm_label": "emptyline()"
     },
     {
@@ -9582,8 +9582,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "pos_client_src_pages_accounting_journalcreate_journalcreate",
-      "community": 84,
-      "community_name": "DatePicker.jsx",
+      "community": 137,
+      "community_name": "JournalCreate.jsx",
       "norm_label": "journalcreate()"
     },
     {
@@ -9593,8 +9593,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_client_src_pages_accounting_journalshow",
-      "community": 8,
-      "community_name": "ChartOfAccounts.jsx",
+      "community": 140,
+      "community_name": "JournalShow.jsx",
       "norm_label": "journalshow.jsx"
     },
     {
@@ -9604,8 +9604,8 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "pos_client_src_pages_accounting_journalshow_fmt",
-      "community": 8,
-      "community_name": "ChartOfAccounts.jsx",
+      "community": 140,
+      "community_name": "JournalShow.jsx",
       "norm_label": "fmt()"
     },
     {
@@ -9615,8 +9615,8 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "pos_client_src_pages_accounting_journalshow_fmtdate",
-      "community": 8,
-      "community_name": "ChartOfAccounts.jsx",
+      "community": 140,
+      "community_name": "JournalShow.jsx",
       "norm_label": "fmtdate()"
     },
     {
@@ -9626,8 +9626,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "pos_client_src_pages_accounting_journalshow_journalshow",
-      "community": 8,
-      "community_name": "ChartOfAccounts.jsx",
+      "community": 140,
+      "community_name": "JournalShow.jsx",
       "norm_label": "journalshow()"
     },
     {
@@ -9692,8 +9692,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_client_src_pages_accounting_trialbalance",
-      "community": 8,
-      "community_name": "ChartOfAccounts.jsx",
+      "community": 76,
+      "community_name": "accountingApi.js",
       "norm_label": "trialbalance.jsx"
     },
     {
@@ -9703,8 +9703,8 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "pos_client_src_pages_accounting_trialbalance_fmt",
-      "community": 8,
-      "community_name": "ChartOfAccounts.jsx",
+      "community": 76,
+      "community_name": "accountingApi.js",
       "norm_label": "fmt()"
     },
     {
@@ -9714,8 +9714,8 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "pos_client_src_pages_accounting_trialbalance_type_colors",
-      "community": 8,
-      "community_name": "ChartOfAccounts.jsx",
+      "community": 76,
+      "community_name": "accountingApi.js",
       "norm_label": "type_colors"
     },
     {
@@ -9725,8 +9725,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "pos_client_src_pages_accounting_trialbalance_groups",
-      "community": 8,
-      "community_name": "ChartOfAccounts.jsx",
+      "community": 76,
+      "community_name": "accountingApi.js",
       "norm_label": "groups"
     },
     {
@@ -9736,8 +9736,8 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "pos_client_src_pages_accounting_trialbalance_trialbalance",
-      "community": 8,
-      "community_name": "ChartOfAccounts.jsx",
+      "community": 76,
+      "community_name": "accountingApi.js",
       "norm_label": "trialbalance()"
     },
     {
@@ -9747,8 +9747,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_client_src_pages_admin_importdata",
-      "community": 0,
-      "community_name": "react",
+      "community": 141,
+      "community_name": "ImportData.jsx",
       "norm_label": "importdata.jsx"
     },
     {
@@ -9758,8 +9758,8 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "pos_client_src_pages_admin_importdata_parseline",
-      "community": 0,
-      "community_name": "react",
+      "community": 141,
+      "community_name": "ImportData.jsx",
       "norm_label": "parseline()"
     },
     {
@@ -9769,8 +9769,8 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "pos_client_src_pages_admin_importdata_parsecsv",
-      "community": 0,
-      "community_name": "react",
+      "community": 141,
+      "community_name": "ImportData.jsx",
       "norm_label": "parsecsv()"
     },
     {
@@ -9780,8 +9780,8 @@
       "source_location": "L40",
       "_origin": "ast",
       "id": "pos_client_src_pages_admin_importdata_importdatapage",
-      "community": 0,
-      "community_name": "react",
+      "community": 141,
+      "community_name": "ImportData.jsx",
       "norm_label": "importdatapage()"
     },
     {
@@ -9847,7 +9847,7 @@
       "_origin": "ast",
       "id": "pos_client_src_pages_admin_provisiontenant",
       "community": 19,
-      "community_name": "selectToken",
+      "community_name": "getApiUrl",
       "norm_label": "provisiontenant.jsx"
     },
     {
@@ -9858,7 +9858,7 @@
       "_origin": "ast",
       "id": "pos_client_src_pages_admin_provisiontenant_api",
       "community": 19,
-      "community_name": "selectToken",
+      "community_name": "getApiUrl",
       "norm_label": "api"
     },
     {
@@ -9869,7 +9869,7 @@
       "_origin": "ast",
       "id": "pos_client_src_pages_admin_provisiontenant_field",
       "community": 19,
-      "community_name": "selectToken",
+      "community_name": "getApiUrl",
       "norm_label": "field()"
     },
     {
@@ -9880,7 +9880,7 @@
       "_origin": "ast",
       "id": "pos_client_src_pages_admin_provisiontenant_tenant_fields",
       "community": 19,
-      "community_name": "selectToken",
+      "community_name": "getApiUrl",
       "norm_label": "tenant_fields"
     },
     {
@@ -9891,7 +9891,7 @@
       "_origin": "ast",
       "id": "pos_client_src_pages_admin_provisiontenant_admin_fields",
       "community": 19,
-      "community_name": "selectToken",
+      "community_name": "getApiUrl",
       "norm_label": "admin_fields"
     },
     {
@@ -9902,7 +9902,7 @@
       "_origin": "ast",
       "id": "pos_client_src_pages_admin_provisiontenant_default",
       "community": 19,
-      "community_name": "selectToken",
+      "community_name": "getApiUrl",
       "norm_label": "default"
     },
     {
@@ -9913,7 +9913,7 @@
       "_origin": "ast",
       "id": "pos_client_src_pages_admin_provisiontenant_slugify",
       "community": 19,
-      "community_name": "selectToken",
+      "community_name": "getApiUrl",
       "norm_label": "slugify()"
     },
     {
@@ -9924,7 +9924,7 @@
       "_origin": "ast",
       "id": "pos_client_src_pages_admin_provisiontenant_copybutton",
       "community": 19,
-      "community_name": "selectToken",
+      "community_name": "getApiUrl",
       "norm_label": "copybutton()"
     },
     {
@@ -9935,7 +9935,7 @@
       "_origin": "ast",
       "id": "pos_client_src_pages_admin_provisiontenant_credentialrow",
       "community": 19,
-      "community_name": "selectToken",
+      "community_name": "getApiUrl",
       "norm_label": "credentialrow()"
     },
     {
@@ -9946,7 +9946,7 @@
       "_origin": "ast",
       "id": "pos_client_src_pages_admin_provisiontenant_credentialcard",
       "community": 19,
-      "community_name": "selectToken",
+      "community_name": "getApiUrl",
       "norm_label": "credentialcard()"
     },
     {
@@ -9957,7 +9957,7 @@
       "_origin": "ast",
       "id": "pos_client_src_pages_admin_provisiontenant_edit_fields",
       "community": 19,
-      "community_name": "selectToken",
+      "community_name": "getApiUrl",
       "norm_label": "edit_fields"
     },
     {
@@ -9968,7 +9968,7 @@
       "_origin": "ast",
       "id": "pos_client_src_pages_admin_provisiontenant_tenanttable",
       "community": 19,
-      "community_name": "selectToken",
+      "community_name": "getApiUrl",
       "norm_label": "tenanttable()"
     },
     {
@@ -9979,7 +9979,7 @@
       "_origin": "ast",
       "id": "pos_client_src_pages_admin_provisiontenant_migratepanel",
       "community": 19,
-      "community_name": "selectToken",
+      "community_name": "getApiUrl",
       "norm_label": "migratepanel()"
     },
     {
@@ -9990,7 +9990,7 @@
       "_origin": "ast",
       "id": "pos_client_src_pages_admin_provisiontenant_provisiontenant",
       "community": 19,
-      "community_name": "selectToken",
+      "community_name": "getApiUrl",
       "norm_label": "provisiontenant()"
     },
     {
@@ -10220,8 +10220,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_client_src_pages_customers_credit",
-      "community": 102,
-      "community_name": "customers/Credit.jsx",
+      "community": 19,
+      "community_name": "getApiUrl",
       "norm_label": "customers/credit.jsx"
     },
     {
@@ -10231,8 +10231,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "pos_client_src_pages_customers_credit_api",
-      "community": 102,
-      "community_name": "customers/Credit.jsx",
+      "community": 19,
+      "community_name": "getApiUrl",
       "norm_label": "api"
     },
     {
@@ -10242,8 +10242,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "pos_client_src_pages_customers_credit_fmt",
-      "community": 102,
-      "community_name": "customers/Credit.jsx",
+      "community": 19,
+      "community_name": "getApiUrl",
       "norm_label": "fmt()"
     },
     {
@@ -10253,8 +10253,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "pos_client_src_pages_customers_credit_fmtdate",
-      "community": 102,
-      "community_name": "customers/Credit.jsx",
+      "community": 19,
+      "community_name": "getApiUrl",
       "norm_label": "fmtdate()"
     },
     {
@@ -10264,8 +10264,8 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "pos_client_src_pages_customers_credit_printpaymentreceipt",
-      "community": 102,
-      "community_name": "customers/Credit.jsx",
+      "community": 19,
+      "community_name": "getApiUrl",
       "norm_label": "printpaymentreceipt()"
     },
     {
@@ -10275,8 +10275,8 @@
       "source_location": "L73",
       "_origin": "ast",
       "id": "pos_client_src_pages_customers_credit_customercredit",
-      "community": 102,
-      "community_name": "customers/Credit.jsx",
+      "community": 19,
+      "community_name": "getApiUrl",
       "norm_label": "customercredit()"
     },
     {
@@ -10341,8 +10341,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_client_src_pages_invoices_create",
-      "community": 0,
-      "community_name": "react",
+      "community": 21,
+      "community_name": "index.jsx",
       "norm_label": "invoices/create.jsx"
     },
     {
@@ -10352,8 +10352,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "pos_client_src_pages_invoices_create_fmt",
-      "community": 0,
-      "community_name": "react",
+      "community": 21,
+      "community_name": "index.jsx",
       "norm_label": "fmt()"
     },
     {
@@ -10363,8 +10363,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "pos_client_src_pages_invoices_create_dayendcreate",
-      "community": 0,
-      "community_name": "react",
+      "community": 21,
+      "community_name": "index.jsx",
       "norm_label": "dayendcreate()"
     },
     {
@@ -10473,8 +10473,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_client_src_pages_invoices_show",
-      "community": 19,
-      "community_name": "selectToken",
+      "community": 138,
+      "community_name": "invoices/Show.jsx",
       "norm_label": "invoices/show.jsx"
     },
     {
@@ -10484,8 +10484,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "pos_client_src_pages_invoices_show_settingsapi",
-      "community": 19,
-      "community_name": "selectToken",
+      "community": 138,
+      "community_name": "invoices/Show.jsx",
       "norm_label": "settingsapi"
     },
     {
@@ -10495,8 +10495,8 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "pos_client_src_pages_invoices_show_fmt",
-      "community": 19,
-      "community_name": "selectToken",
+      "community": 138,
+      "community_name": "invoices/Show.jsx",
       "norm_label": "fmt()"
     },
     {
@@ -10506,8 +10506,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "pos_client_src_pages_invoices_show_fmtdate",
-      "community": 19,
-      "community_name": "selectToken",
+      "community": 138,
+      "community_name": "invoices/Show.jsx",
       "norm_label": "fmtdate()"
     },
     {
@@ -10517,8 +10517,8 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "pos_client_src_pages_invoices_show_invoiceshow",
-      "community": 19,
-      "community_name": "selectToken",
+      "community": 138,
+      "community_name": "invoices/Show.jsx",
       "norm_label": "invoiceshow()"
     },
     {
@@ -11145,7 +11145,7 @@
       "_origin": "ast",
       "id": "pos_client_src_pages_products_intake",
       "community": 119,
-      "community_name": "Intake.jsx",
+      "community_name": "selectToken",
       "norm_label": "intake.jsx"
     },
     {
@@ -11156,7 +11156,7 @@
       "_origin": "ast",
       "id": "pos_client_src_pages_products_intake_api",
       "community": 119,
-      "community_name": "Intake.jsx",
+      "community_name": "selectToken",
       "norm_label": "api"
     },
     {
@@ -11167,7 +11167,7 @@
       "_origin": "ast",
       "id": "pos_client_src_pages_products_intake_productintake",
       "community": 119,
-      "community_name": "Intake.jsx",
+      "community_name": "selectToken",
       "norm_label": "productintake()"
     },
     {
@@ -11185,7 +11185,7 @@
       "label": "searchApi",
       "file_type": "code",
       "source_file": "pos-client/src/pages/purchases/Create.jsx",
-      "source_location": "L10",
+      "source_location": "L11",
       "_origin": "ast",
       "id": "pos_client_src_pages_purchases_create_searchapi",
       "community": 70,
@@ -11196,7 +11196,7 @@
       "label": "today()",
       "file_type": "code",
       "source_file": "pos-client/src/pages/purchases/Create.jsx",
-      "source_location": "L17",
+      "source_location": "L18",
       "_origin": "ast",
       "id": "pos_client_src_pages_purchases_create_today",
       "community": 70,
@@ -11207,7 +11207,7 @@
       "label": "emptyItem()",
       "file_type": "code",
       "source_file": "pos-client/src/pages/purchases/Create.jsx",
-      "source_location": "L18",
+      "source_location": "L19",
       "_origin": "ast",
       "id": "pos_client_src_pages_purchases_create_emptyitem",
       "community": 70,
@@ -11218,7 +11218,7 @@
       "label": "PurchaseCreate()",
       "file_type": "code",
       "source_file": "pos-client/src/pages/purchases/Create.jsx",
-      "source_location": "L27",
+      "source_location": "L28",
       "_origin": "ast",
       "id": "pos_client_src_pages_purchases_create_purchasecreate",
       "community": 70,
@@ -11232,74 +11232,74 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_client_src_pages_purchases_create2",
-      "community": 98,
-      "community_name": "Create3.jsx",
+      "community": 105,
+      "community_name": "purchases/Create2.jsx",
       "norm_label": "purchases/create2.jsx"
     },
     {
       "label": "today()",
       "file_type": "code",
       "source_file": "pos-client/src/pages/purchases/Create2.jsx",
-      "source_location": "L10",
+      "source_location": "L11",
       "_origin": "ast",
       "id": "pos_client_src_pages_purchases_create2_today",
-      "community": 98,
-      "community_name": "Create3.jsx",
+      "community": 105,
+      "community_name": "purchases/Create2.jsx",
       "norm_label": "today()"
     },
     {
       "label": "fmt()",
       "file_type": "code",
       "source_file": "pos-client/src/pages/purchases/Create2.jsx",
-      "source_location": "L11",
+      "source_location": "L12",
       "_origin": "ast",
       "id": "pos_client_src_pages_purchases_create2_fmt",
-      "community": 98,
-      "community_name": "Create3.jsx",
+      "community": 105,
+      "community_name": "purchases/Create2.jsx",
       "norm_label": "fmt()"
     },
     {
       "label": "emptyItem()",
       "file_type": "code",
       "source_file": "pos-client/src/pages/purchases/Create2.jsx",
-      "source_location": "L13",
+      "source_location": "L14",
       "_origin": "ast",
       "id": "pos_client_src_pages_purchases_create2_emptyitem",
-      "community": 98,
-      "community_name": "Create3.jsx",
+      "community": 105,
+      "community_name": "purchases/Create2.jsx",
       "norm_label": "emptyitem()"
     },
     {
       "label": "ProductTile()",
       "file_type": "code",
       "source_file": "pos-client/src/pages/purchases/Create2.jsx",
-      "source_location": "L25",
+      "source_location": "L26",
       "_origin": "ast",
       "id": "pos_client_src_pages_purchases_create2_producttile",
-      "community": 98,
-      "community_name": "Create3.jsx",
+      "community": 105,
+      "community_name": "purchases/Create2.jsx",
       "norm_label": "producttile()"
     },
     {
       "label": "CartRow()",
       "file_type": "code",
       "source_file": "pos-client/src/pages/purchases/Create2.jsx",
-      "source_location": "L49",
+      "source_location": "L50",
       "_origin": "ast",
       "id": "pos_client_src_pages_purchases_create2_cartrow",
-      "community": 98,
-      "community_name": "Create3.jsx",
+      "community": 105,
+      "community_name": "purchases/Create2.jsx",
       "norm_label": "cartrow()"
     },
     {
       "label": "PurchaseCreate2()",
       "file_type": "code",
       "source_file": "pos-client/src/pages/purchases/Create2.jsx",
-      "source_location": "L94",
+      "source_location": "L95",
       "_origin": "ast",
       "id": "pos_client_src_pages_purchases_create2_purchasecreate2",
-      "community": 98,
-      "community_name": "Create3.jsx",
+      "community": 105,
+      "community_name": "purchases/Create2.jsx",
       "norm_label": "purchasecreate2()"
     },
     {
@@ -11595,8 +11595,8 @@
       "source_location": "L43",
       "_origin": "ast",
       "id": "pos_client_src_pages_reports_index_summarycard",
-      "community": 81,
-      "community_name": "useTheme",
+      "community": 7,
+      "community_name": "useLocale",
       "norm_label": "summarycard()"
     },
     {
@@ -11606,8 +11606,8 @@
       "source_location": "L55",
       "_origin": "ast",
       "id": "pos_client_src_pages_reports_index_daterange",
-      "community": 81,
-      "community_name": "useTheme",
+      "community": 7,
+      "community_name": "useLocale",
       "norm_label": "daterange()"
     },
     {
@@ -11617,8 +11617,8 @@
       "source_location": "L67",
       "_origin": "ast",
       "id": "pos_client_src_pages_reports_index_tablewrap",
-      "community": 81,
-      "community_name": "useTheme",
+      "community": 7,
+      "community_name": "useLocale",
       "norm_label": "tablewrap()"
     },
     {
@@ -12365,7 +12365,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_client_src_pages_sales_publicinvoice",
-      "community": 105,
+      "community": 19,
       "community_name": "getApiUrl",
       "norm_label": "publicinvoice.jsx"
     },
@@ -12376,7 +12376,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "pos_client_src_pages_sales_publicinvoice_api",
-      "community": 105,
+      "community": 19,
       "community_name": "getApiUrl",
       "norm_label": "api"
     },
@@ -12387,7 +12387,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "pos_client_src_pages_sales_publicinvoice_f",
-      "community": 105,
+      "community": 19,
       "community_name": "getApiUrl",
       "norm_label": "f()"
     },
@@ -12398,7 +12398,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "pos_client_src_pages_sales_publicinvoice_fmtdate",
-      "community": 105,
+      "community": 19,
       "community_name": "getApiUrl",
       "norm_label": "fmtdate()"
     },
@@ -12409,7 +12409,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "pos_client_src_pages_sales_publicinvoice_fmttime",
-      "community": 105,
+      "community": 19,
       "community_name": "getApiUrl",
       "norm_label": "fmttime()"
     },
@@ -12420,7 +12420,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "pos_client_src_pages_sales_publicinvoice_publicinvoice",
-      "community": 105,
+      "community": 19,
       "community_name": "getApiUrl",
       "norm_label": "publicinvoice()"
     },
@@ -12860,8 +12860,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_client_src_pages_supplier_returns_create",
-      "community": 108,
-      "community_name": "supplier-returns/Show.jsx",
+      "community": 70,
+      "community_name": "purchases/Create.jsx",
       "norm_label": "supplier-returns/create.jsx"
     },
     {
@@ -12871,8 +12871,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "pos_client_src_pages_supplier_returns_create_fmt",
-      "community": 108,
-      "community_name": "supplier-returns/Show.jsx",
+      "community": 70,
+      "community_name": "purchases/Create.jsx",
       "norm_label": "fmt()"
     },
     {
@@ -12882,8 +12882,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "pos_client_src_pages_supplier_returns_create_supplierreturnscreate",
-      "community": 108,
-      "community_name": "supplier-returns/Show.jsx",
+      "community": 70,
+      "community_name": "purchases/Create.jsx",
       "norm_label": "supplierreturnscreate()"
     },
     {
@@ -12893,8 +12893,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_client_src_pages_supplier_returns_index",
-      "community": 21,
-      "community_name": "index.jsx",
+      "community": 139,
+      "community_name": "supplier-returns/Index.jsx",
       "norm_label": "supplier-returns/index.jsx"
     },
     {
@@ -12904,8 +12904,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "pos_client_src_pages_supplier_returns_index_fmt",
-      "community": 21,
-      "community_name": "index.jsx",
+      "community": 139,
+      "community_name": "supplier-returns/Index.jsx",
       "norm_label": "fmt()"
     },
     {
@@ -12915,8 +12915,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "pos_client_src_pages_supplier_returns_index_fmtdate",
-      "community": 21,
-      "community_name": "index.jsx",
+      "community": 139,
+      "community_name": "supplier-returns/Index.jsx",
       "norm_label": "fmtdate()"
     },
     {
@@ -12926,8 +12926,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "pos_client_src_pages_supplier_returns_index_type_badge",
-      "community": 21,
-      "community_name": "index.jsx",
+      "community": 139,
+      "community_name": "supplier-returns/Index.jsx",
       "norm_label": "type_badge"
     },
     {
@@ -12937,8 +12937,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "pos_client_src_pages_supplier_returns_index_supplierreturnsindex",
-      "community": 21,
-      "community_name": "index.jsx",
+      "community": 139,
+      "community_name": "supplier-returns/Index.jsx",
       "norm_label": "supplierreturnsindex()"
     },
     {
@@ -13014,7 +13014,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_client_src_pages_suppliers_credit",
-      "community": 105,
+      "community": 19,
       "community_name": "getApiUrl",
       "norm_label": "suppliers/credit.jsx"
     },
@@ -13025,7 +13025,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "pos_client_src_pages_suppliers_credit_api",
-      "community": 105,
+      "community": 19,
       "community_name": "getApiUrl",
       "norm_label": "api"
     },
@@ -13036,7 +13036,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "pos_client_src_pages_suppliers_credit_fmt",
-      "community": 105,
+      "community": 19,
       "community_name": "getApiUrl",
       "norm_label": "fmt()"
     },
@@ -13047,7 +13047,7 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "pos_client_src_pages_suppliers_credit_fmtdate",
-      "community": 105,
+      "community": 19,
       "community_name": "getApiUrl",
       "norm_label": "fmtdate()"
     },
@@ -13058,7 +13058,7 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "pos_client_src_pages_suppliers_credit_printpaymentreceipt",
-      "community": 105,
+      "community": 19,
       "community_name": "getApiUrl",
       "norm_label": "printpaymentreceipt()"
     },
@@ -13069,7 +13069,7 @@
       "source_location": "L73",
       "_origin": "ast",
       "id": "pos_client_src_pages_suppliers_credit_suppliercredit",
-      "community": 105,
+      "community": 19,
       "community_name": "getApiUrl",
       "norm_label": "suppliercredit()"
     },
@@ -13564,7 +13564,7 @@
       "source_location": "L62",
       "_origin": "ast",
       "id": "pos_client_src_router_index_protectedroute",
-      "community": 19,
+      "community": 119,
       "community_name": "selectToken",
       "norm_label": "protectedroute()"
     },
@@ -13608,8 +13608,8 @@
       "source_location": "L83",
       "_origin": "ast",
       "id": "pos_client_src_router_index_rolelayout",
-      "community": 21,
-      "community_name": "index.jsx",
+      "community": 42,
+      "community_name": "authSlice.js",
       "norm_label": "rolelayout()"
     },
     {
@@ -13641,8 +13641,8 @@
       "source_location": "L105",
       "_origin": "ast",
       "id": "pos_client_src_router_index_adminonlyroute",
-      "community": 21,
-      "community_name": "index.jsx",
+      "community": 42,
+      "community_name": "authSlice.js",
       "norm_label": "adminonlyroute()"
     },
     {
@@ -13949,8 +13949,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "pos_client_src_services_offlinequeue_offline_limit",
-      "community": 64,
-      "community_name": "AppLayout.jsx",
+      "community": 18,
+      "community_name": "offlineQueue.js",
       "norm_label": "offline_limit"
     },
     {
@@ -13971,8 +13971,8 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "pos_client_src_services_offlinequeue_enqueueofflinesale",
-      "community": 18,
-      "community_name": "offlineQueue.js",
+      "community": 98,
+      "community_name": "Create3.jsx",
       "norm_label": "enqueueofflinesale()"
     },
     {
@@ -14159,7 +14159,7 @@
       "_origin": "ast",
       "id": "pos_client_src_utils_singlish",
       "community": 119,
-      "community_name": "Intake.jsx",
+      "community_name": "selectToken",
       "norm_label": "singlish.js"
     },
     {
@@ -14170,7 +14170,7 @@
       "_origin": "ast",
       "id": "pos_client_src_utils_singlish_cons",
       "community": 119,
-      "community_name": "Intake.jsx",
+      "community_name": "selectToken",
       "norm_label": "cons"
     },
     {
@@ -14181,7 +14181,7 @@
       "_origin": "ast",
       "id": "pos_client_src_utils_singlish_vows",
       "community": 119,
-      "community_name": "Intake.jsx",
+      "community_name": "selectToken",
       "norm_label": "vows"
     },
     {
@@ -14192,7 +14192,7 @@
       "_origin": "ast",
       "id": "pos_client_src_utils_singlish_match",
       "community": 119,
-      "community_name": "Intake.jsx",
+      "community_name": "selectToken",
       "norm_label": "match()"
     },
     {
@@ -14203,7 +14203,7 @@
       "_origin": "ast",
       "id": "pos_client_src_utils_singlish_singlishtosinhala",
       "community": 119,
-      "community_name": "Intake.jsx",
+      "community_name": "selectToken",
       "norm_label": "singlishtosinhala()"
     },
     {
@@ -29241,6 +29241,30 @@
       "confidence_score": 1.0
     },
     {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "pos-client/src/pages/purchases/Create.jsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "pos_client_src_pages_purchases_create",
+      "target": "pos_client_src_components_searchableselect",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "pos-client/src/pages/purchases/Create2.jsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "pos_client_src_pages_purchases_create2",
+      "target": "pos_client_src_components_searchableselect",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -29261,6 +29285,30 @@
       "weight": 1.0,
       "_origin": "ast",
       "source": "pos_client_src_pages_products_index",
+      "target": "pos_client_src_components_searchableselect_searchableselect",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "pos-client/src/pages/purchases/Create.jsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "pos_client_src_pages_purchases_create",
+      "target": "pos_client_src_components_searchableselect_searchableselect",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "pos-client/src/pages/purchases/Create2.jsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "pos_client_src_pages_purchases_create2",
       "target": "pos_client_src_components_searchableselect_searchableselect",
       "confidence_score": 1.0
     },
@@ -31484,7 +31532,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "pos-client/src/pages/purchases/Create2.jsx",
-      "source_location": "L96",
+      "source_location": "L97",
       "weight": 1.0,
       "_origin": "ast",
       "source": "pos_client_src_pages_purchases_create2_purchasecreate2",
@@ -31496,7 +31544,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "pos-client/src/pages/purchases/Create.jsx",
-      "source_location": "L29",
+      "source_location": "L30",
       "weight": 1.0,
       "_origin": "ast",
       "source": "pos_client_src_pages_purchases_create_purchasecreate",
@@ -32813,7 +32861,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "pos-client/src/pages/purchases/Create2.jsx",
-      "source_location": "L97",
+      "source_location": "L98",
       "weight": 1.0,
       "_origin": "ast",
       "source": "pos_client_src_pages_purchases_create2_purchasecreate2",
@@ -32825,7 +32873,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "pos-client/src/pages/purchases/Create.jsx",
-      "source_location": "L117",
+      "source_location": "L118",
       "weight": 1.0,
       "_origin": "ast",
       "source": "pos_client_src_pages_purchases_create_purchasecreate",
@@ -36066,7 +36114,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "pos-client/src/pages/purchases/Create2.jsx",
-      "source_location": "L101",
+      "source_location": "L102",
       "weight": 1.0,
       "_origin": "ast",
       "source": "pos_client_src_pages_purchases_create2_purchasecreate2",
@@ -41259,7 +41307,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "pos-client/src/pages/purchases/Create.jsx",
-      "source_location": "L18",
+      "source_location": "L19",
       "weight": 1.0,
       "_origin": "ast",
       "source": "pos_client_src_pages_purchases_create",
@@ -41270,7 +41318,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "pos-client/src/pages/purchases/Create.jsx",
-      "source_location": "L27",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast",
       "source": "pos_client_src_pages_purchases_create",
@@ -41281,7 +41329,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "pos-client/src/pages/purchases/Create.jsx",
-      "source_location": "L10",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast",
       "source": "pos_client_src_pages_purchases_create",
@@ -41292,7 +41340,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "pos-client/src/pages/purchases/Create.jsx",
-      "source_location": "L17",
+      "source_location": "L18",
       "weight": 1.0,
       "_origin": "ast",
       "source": "pos_client_src_pages_purchases_create",
@@ -41316,7 +41364,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "pos-client/src/pages/purchases/Create.jsx",
-      "source_location": "L34",
+      "source_location": "L35",
       "weight": 1.0,
       "_origin": "ast",
       "source": "pos_client_src_pages_purchases_create_purchasecreate",
@@ -41339,7 +41387,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "pos-client/src/pages/purchases/Create2.jsx",
-      "source_location": "L49",
+      "source_location": "L50",
       "weight": 1.0,
       "_origin": "ast",
       "source": "pos_client_src_pages_purchases_create2",
@@ -41350,7 +41398,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "pos-client/src/pages/purchases/Create2.jsx",
-      "source_location": "L13",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast",
       "source": "pos_client_src_pages_purchases_create2",
@@ -41361,7 +41409,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "pos-client/src/pages/purchases/Create2.jsx",
-      "source_location": "L11",
+      "source_location": "L12",
       "weight": 1.0,
       "_origin": "ast",
       "source": "pos_client_src_pages_purchases_create2",
@@ -41372,7 +41420,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "pos-client/src/pages/purchases/Create2.jsx",
-      "source_location": "L25",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast",
       "source": "pos_client_src_pages_purchases_create2",
@@ -41383,7 +41431,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "pos-client/src/pages/purchases/Create2.jsx",
-      "source_location": "L94",
+      "source_location": "L95",
       "weight": 1.0,
       "_origin": "ast",
       "source": "pos_client_src_pages_purchases_create2",
@@ -41394,7 +41442,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "pos-client/src/pages/purchases/Create2.jsx",
-      "source_location": "L10",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast",
       "source": "pos_client_src_pages_purchases_create2",
@@ -41418,7 +41466,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "pos-client/src/pages/purchases/Create2.jsx",
-      "source_location": "L104",
+      "source_location": "L105",
       "weight": 1.0,
       "_origin": "ast",
       "source": "pos_client_src_pages_purchases_create2_purchasecreate2",
@@ -41430,7 +41478,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "pos-client/src/pages/purchases/Create2.jsx",
-      "source_location": "L60",
+      "source_location": "L61",
       "weight": 1.0,
       "_origin": "ast",
       "source": "pos_client_src_pages_purchases_create2_cartrow",
@@ -41442,7 +41490,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "pos-client/src/pages/purchases/Create2.jsx",
-      "source_location": "L39",
+      "source_location": "L40",
       "weight": 1.0,
       "_origin": "ast",
       "source": "pos_client_src_pages_purchases_create2_producttile",
@@ -41454,7 +41502,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "pos-client/src/pages/purchases/Create2.jsx",
-      "source_location": "L260",
+      "source_location": "L261",
       "weight": 1.0,
       "_origin": "ast",
       "source": "pos_client_src_pages_purchases_create2_purchasecreate2",
@@ -48234,5 +48282,5 @@
       "source_file": ".claude/skills/graphify/SKILL.md"
     }
   ],
-  "built_at_commit": "a4f1eba0bddd79a252a7d2443f5acbbd52dff6b2"
+  "built_at_commit": "1a6b0624414a6c7df305c177d158abd6a1e310cd"
 }

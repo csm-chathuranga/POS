@@ -6,6 +6,7 @@ import { api } from '../../app/baseApi';
 import { useLocale } from '../../contexts/LocaleContext';
 import { useTheme } from '../../contexts/ThemeContext';
 import DatePicker from '../../components/DatePicker';
+import SearchableSelect from '../../components/SearchableSelect';
 
 const searchApi = api.injectEndpoints({
   endpoints: build => ({
@@ -126,11 +127,10 @@ export default function PurchaseCreate() {
       <div className={`rounded-xl p-5 shadow-sm border grid grid-cols-2 md:grid-cols-4 gap-4 ${isDark ? 'bg-[#141414] border-[#2a2a2a]' : 'bg-white border-slate-100'}`}>
         <div>
           <label className={`block text-xs font-semibold mb-1 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>{t('pur.supplier')}</label>
-          <select value={form.supplier_id} onChange={set('supplier_id')}
-            className={`w-full rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500 ${isDark ? 'bg-[#1f1f1f] border-[#2a2a2a] text-white' : 'border-slate-200'}`}>
-            <option value="">{t('pur.select_supplier')}</option>
-            {suppliers.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
-          </select>
+          <SearchableSelect value={form.supplier_id}
+            onChange={v => setForm(p => ({ ...p, supplier_id: v }))}
+            options={suppliers.map(s => ({ value: s.id, label: s.name }))}
+            placeholder={t('pur.select_supplier')} />
         </div>
         <div>
           <label className={`block text-xs font-semibold mb-1 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>{t('th.date')}</label>
