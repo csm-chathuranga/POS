@@ -29,7 +29,7 @@ async function checkStock(models, items) {
   for (const item of items) {
     if (!item.variant_name || !item.quantity) continue;
     const product = await Product.findOne({ where: { name: item.variant_name } });
-    if (!product) continue;
+    if (!product) { errors.push(`${item.variant_name}: no product with this exact name`); continue; }
     const available = parseFloat(product.stock_qty);
     const requested = parseFloat(item.quantity);
     if (requested > available) {
