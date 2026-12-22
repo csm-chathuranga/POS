@@ -1,42 +1,42 @@
-# Graph Report - POS  (2026-12-16)
+# Graph Report - POS  (2026-12-22)
 
 ## Corpus Check
-- 224 files · ~340,985 words
+- 224 files · ~341,759 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 1448 nodes · 2764 edges · 145 communities (104 shown, 41 thin omitted)
+- 1449 nodes · 2770 edges · 132 communities (92 shown, 40 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 99 edges (avg confidence: 0.71)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `1a6b0624`
+- Built from commit: `4b34d3a0`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- react
+- ThemeContext.jsx
 - sales/Create2.jsx
 - dependencies
 - baseApi.js
 - dependencies
 - Graphify Build Pipeline
 - devDependencies
-- useLocale
+- reports/Index.jsx
 - ChartOfAccounts.jsx
 - tenant
 - Dashboard.jsx
 - coop-city/Index.jsx
 - build
-- categories.js
+- van-sales.js
 - products.js
 - .oxlintrc.json
 - useProductCache.js
 - Icons SVG Sprite Sheet
-- offlineQueue.js
-- getApiUrl
+- cacheSync.js
+- ProvisionTenant.jsx
 - add-supplier-credit.js
-- index.jsx
+- Modules.jsx
 - useConnectivity
 - Electron Packaged App 404 Router Bug Fix
 - sync.js
@@ -56,7 +56,7 @@
 - Vite Logo SVG
 - { useLoginMutation, useLogoutMutation, useMeQuery }
 - electron/package.json
-- authSlice.js
+- index.jsx
 - add-tenant.js
 - main.cjs
 - electron/main.js
@@ -72,29 +72,17 @@
 - preload.cjs
 - Electron/preload.js
 - electron/preload.js
-- loading-sheets/Show.jsx
+- Settings.jsx
 - Van Sales Module Plan
-- {
-  useGetReportTodayQuery,
-  useGetReportDayEndQuery,
-  useGetReportMonthlyQuery,
-  useGetReportTopProductsQuery,
-  useGetReportLowStockQuery,
-  useGetReportProfitQuery,
-  useGetReportCreditCustomersQuery,
-  useGetReportStockSummaryQuery,
-  useGetReportRevenueQuery,
-  useGetReportStockMovementsQuery,
-  useGetReportDailySalesQuery,
-}
+- Login.jsx
 - add-product-batches.js
 - AppLayout.jsx
 - seed-hardware.js
 - seed-lover.js
 - purchases/Show.jsx
-- ProfitLoss.jsx
+- customers/Credit.jsx
 - index.js
-- purchases/Create.jsx
+- suppliersApi.js
 - SMS Module Implementation Plan
 - invoices/Index.jsx
 - migrate-loading-sheets.js
@@ -104,13 +92,13 @@
 - setup-tenant.js
 - routes/accounting.js
 - loading-sheets.js
-- employees.js
+- PublicInvoice.jsx
 - useTheme
 - routes/sms.js
-- LocaleContext.jsx
+- react
 - DatePicker.jsx
 - middleware/auth.js
-- SaleDetailModal.jsx
+- sales/Create.jsx
 - {
   useGetAccountsQuery,
   useCreateAccountMutation,
@@ -128,8 +116,8 @@
   useGetOpeningBalanceQuery,
   useSaveOpeningBalanceMutation,
 }
-- cacheSync.js
-- create4.jsx
+- supplier-returns.js
+- useLocale
 - { useGetExtensionsQuery, useSendSmsReceiptMutation }
 - {
   useGetLoadingSheetsQuery,
@@ -180,14 +168,14 @@
   useSetUserFeaturesMutation,
 }
 - coop-city.js
-- sales/Create.jsx
+- @types/react
 - scripts
 - credit/Index.jsx
-- products/Index.jsx
+- LocaleContext.jsx
 - purchases/Create2.jsx
 - role.js
 - users.js
-- supplier-returns/Show.jsx
+- vite-plugin-electron
 - {
   useGetCoopStoresQuery,
   useCreateCoopStoreMutation,
@@ -197,23 +185,27 @@
   useCreateCoopTransferMutation,
   useDeleteCoopTransferMutation,
 }
-- customers.js
-- buildReceiptHtml.js
-- purchases.js
+- {
+  useGetReportTodayQuery,
+  useGetReportDayEndQuery,
+  useGetReportMonthlyQuery,
+  useGetReportTopProductsQuery,
+  useGetReportLowStockQuery,
+  useGetReportProfitQuery,
+  useGetReportCreditCustomersQuery,
+  useGetReportStockSummaryQuery,
+  useGetReportRevenueQuery,
+  useGetReportStockMovementsQuery,
+  useGetReportStockSheetQuery,
+  useGetReportDailySalesQuery,
+}
 - routes/attendance.js
-- OfflineInvoicesDrawer.jsx
 - DailyReport.jsx
 - sms/Index.jsx
 - getMasterDb
-- sales.js
-- selectToken
-- smoke-test-attendance.js
 - FreeItemsReport.jsx
-- sales/Show.jsx
-- GuestLayout.jsx
 - pos-client/package.json
 - force-resync.js
-- suppliers.js
 - public.js
 - {
   useGetCategoriesQuery,
@@ -326,15 +318,11 @@
 }
 - JournalCreate.jsx
 - invoices/Show.jsx
-- supplier-returns/Index.jsx
-- JournalShow.jsx
-- ImportData.jsx
-- postcss
+- categoriesApi.js
 - @types/react-dom
-- vite
 
 ## God Nodes (most connected - your core abstractions)
-1. `useTheme()` - 79 edges
+1. `useTheme()` - 80 edges
 2. `react` - 68 edges
 3. `useLocale()` - 65 edges
 4. `useConnectivity()` - 37 edges
@@ -350,12 +338,12 @@
   pos-client/src/hooks/useProductCache.js → pos-api/src/routes/van-sales.js
 - `Project Graphify Knowledge Graph Config` --conceptually_related_to--> `Graphify Build Pipeline`  [INFERRED]
   CLAUDE.md → .claude/skills/graphify/SKILL.md
-- `main()` --references--> `db`  [EXTRACTED]
-  pos-api/scripts/smoke-test-attendance.js → pos-client/src/db/localDb.js
 - `Native CLAUDE.md Graphify Integration` --conceptually_related_to--> `Project Graphify Knowledge Graph Config`  [INFERRED]
   .claude/skills/graphify/references/hooks.md → CLAUDE.md
-- `DailyConnectionGate()` --indirect_call--> `selectToken()`  [INFERRED]
-  pos-client/src/components/DailyConnectionGate.jsx → pos-client/src/features/auth/authSlice.js
+- `main()` --references--> `db`  [EXTRACTED]
+  pos-api/scripts/smoke-test-attendance.js → pos-client/src/db/localDb.js
+- `NotificationDrawer()` --indirect_call--> `selectToken()`  [INFERRED]
+  pos-client/src/components/NotificationDrawer.jsx → pos-client/src/features/auth/authSlice.js
 
 ## Import Cycles
 - None detected.
@@ -366,11 +354,11 @@
 - **Graphify Query Interface (BFS, DFS, Path, Explain)** — _claude_skills_graphify_references_query_bfs_traversal, _claude_skills_graphify_references_query_dfs_traversal, _claude_skills_graphify_references_query_path_query, _claude_skills_graphify_references_query_explain_node [EXTRACTED 1.00]
 - **Graphify Auto-Update System (hook, watch, incremental)** — _claude_skills_graphify_references_hooks_git_commit_hook, _claude_skills_graphify_references_add_watch_watch_mode, _claude_skills_graphify_references_update_incremental_update [INFERRED 0.85]
 
-## Communities (145 total, 41 thin omitted)
+## Communities (132 total, 40 thin omitted)
 
-### Community 0 - "react"
-Cohesion: 0.23
-Nodes (5): UpdateBanner(), ThemeContext, ThemeProvider(), router, react
+### Community 0 - "ThemeContext.jsx"
+Cohesion: 0.18
+Nodes (7): UpdateBanner(), ThemeContext, ThemeProvider(), GuestLayout(), TAGLINES, TUTORIALS, router
 
 ### Community 1 - "sales/Create2.jsx"
 Cohesion: 0.19
@@ -381,8 +369,8 @@ Cohesion: 0.11
 Nodes (19): axios, dexie, jsbarcode, dependencies, axios, dexie, jsbarcode, react (+11 more)
 
 ### Community 3 - "baseApi.js"
-Cohesion: 0.10
-Nodes (16): api, baseQueryWithAuth(), rawBaseQuery, authApi, categoriesApi, coopCityApi, customersApi, employeesApi (+8 more)
+Cohesion: 0.11
+Nodes (14): api, baseQueryWithAuth(), rawBaseQuery, authApi, coopCityApi, customersApi, employeesApi, extensionsApi (+6 more)
 
 ### Community 4 - "dependencies"
 Cohesion: 0.06
@@ -396,9 +384,9 @@ Nodes (27): Graphify Skill Trigger Rule, Add URL Command, Watch Mode Auto-Rebuil
 Cohesion: 0.08
 Nodes (25): autoprefixer, cross-env, jimp, oxlint, devDependencies, autoprefixer, cross-env, electron (+17 more)
 
-### Community 7 - "useLocale"
+### Community 7 - "reports/Index.jsx"
 Cohesion: 0.17
-Nodes (26): useLocale(), Dashboard(), CreditCustomers(), DateRange(), DayEnd(), fmt(), fmtDate(), fmtQty() (+18 more)
+Nodes (24): CreditCustomers(), DateRange(), DayEnd(), fmt(), fmtDate(), fmtQty(), isCoop, LowStock() (+16 more)
 
 ### Community 8 - "ChartOfAccounts.jsx"
 Cohesion: 0.14
@@ -420,9 +408,9 @@ Nodes (12): cell, CoopCityIndex(), errMsg(), fmt(), fmtDate(), head, NAV, splitR
 Cohesion: 0.14
 Nodes (14): build, appId, directories, files, nsis, productName, win, output (+6 more)
 
-### Community 13 - "categories.js"
-Cohesion: 0.50
-Nodes (3): auth, role, router
+### Community 13 - "van-sales.js"
+Cohesion: 0.18
+Nodes (5): auth, deductStock(), migratedTenants, role, router
 
 ### Community 14 - "products.js"
 Cohesion: 0.20
@@ -433,32 +421,32 @@ Cohesion: 0.25
 Nodes (7): plugins, rules, react/only-export-components, react/rules-of-hooks, $schema, oxc, warn
 
 ### Community 16 - "useProductCache.js"
-Cohesion: 0.26
-Nodes (8): store, db, salesApi, allApi, clearProductCache(), deductStockFromCache(), loadFromStorage(), restoreStockToCache()
+Cohesion: 0.21
+Nodes (10): store, productsApi, salesApi, allApi, deductStockFromCache(), loadFromStorage(), refreshProductCache(), restoreStockToCache() (+2 more)
 
 ### Community 17 - "Icons SVG Sprite Sheet"
 Cohesion: 0.29
 Nodes (7): Bluesky Social Icon, Discord Social Icon, Documentation Icon, GitHub Icon, Social / User Profile Icon, Icons SVG Sprite Sheet, X (Twitter) Social Icon
 
-### Community 18 - "offlineQueue.js"
-Cohesion: 0.14
-Nodes (19): CategoriesIndex(), empty, CustomersIndex(), empty, empty, SuppliersIndex(), getLocalCategories(), getLocalCustomers() (+11 more)
+### Community 18 - "cacheSync.js"
+Cohesion: 0.07
+Nodes (49): expect(), http, main(), ok(), req(), section(), buildPrintHtml(), fmt() (+41 more)
 
-### Community 19 - "getApiUrl"
-Cohesion: 0.05
-Nodes (32): getApiUrl(), ADMIN_FIELDS, API, DEFAULT, EDIT_FIELDS, ProvisionTenant(), TENANT_FIELDS, API (+24 more)
+### Community 19 - "ProvisionTenant.jsx"
+Cohesion: 0.15
+Nodes (5): ADMIN_FIELDS, API, DEFAULT, EDIT_FIELDS, TENANT_FIELDS
 
 ### Community 20 - "add-supplier-credit.js"
 Cohesion: 0.07
 Nodes (33): columnExists(), fail(), FEATURE, info(), isDry, main(), migrateTenant(), ok() (+25 more)
 
-### Community 21 - "index.jsx"
-Cohesion: 0.16
-Nodes (8): selectFeatures(), MODULE_ICONS, ModulesPage(), DayEndCreate(), fmt(), AdminRoute(), FeatureRoute(), MGMT_FEATURES
+### Community 21 - "Modules.jsx"
+Cohesion: 0.29
+Nodes (3): modulesApi, MODULE_ICONS, ModulesPage()
 
 ### Community 22 - "useConnectivity"
-Cohesion: 0.22
-Nodes (10): API, ProductForm(), UNITS, API, ConnectivityContext, ConnectivityProvider(), pingServer(), useConnectivity() (+2 more)
+Cohesion: 0.11
+Nodes (22): DailyConnectionGate(), API, ProductForm(), UNITS, API, ConnectivityContext, ConnectivityProvider(), pingServer() (+14 more)
 
 ### Community 24 - "sync.js"
 Cohesion: 0.08
@@ -481,16 +469,16 @@ Cohesion: 0.13
 Nodes (12): AdvanceHistoryModal(), AdvanceModal(), CALC_METHODS, EmployeeModal(), EmployeesSection(), emptyEmp, fmt(), Modal() (+4 more)
 
 ### Community 34 - "helpers/accounting.js"
-Cohesion: 0.35
-Nodes (18): byCode(), createEntry(), isEnabled(), nextRef(), { Op }, PAYMENT_METHOD_ACCOUNT, postCreditAdjustment(), postCreditSettle() (+10 more)
+Cohesion: 0.08
+Nodes (40): byCode(), createEntry(), isEnabled(), nextRef(), { Op }, PAYMENT_METHOD_ACCOUNT, postCreditAdjustment(), postCreditSettle() (+32 more)
 
 ### Community 41 - "electron/package.json"
 Cohesion: 0.11
 Nodes (18): author, dependencies, electron-updater, description, devDependencies, electron, electron-builder, electron (+10 more)
 
-### Community 42 - "authSlice.js"
-Cohesion: 0.19
-Nodes (11): authSlice, selectCurrentUser(), selectRole(), stored, API, CashierLayout(), settingsApi, empty (+3 more)
+### Community 42 - "index.jsx"
+Cohesion: 0.10
+Nodes (30): authSlice, selectCurrentUser(), selectFeatures(), selectRole(), stored, AppLayout(), API, CashierLayout() (+22 more)
 
 ### Community 43 - "add-tenant.js"
 Cohesion: 0.21
@@ -524,21 +512,25 @@ Nodes (7): fail(), { getMasterDb }, head(), migrateTenant(), ok(), run(), { Sequ
 Cohesion: 0.27
 Nodes (9): ACCOUNTS, { getMasterDb }, getModels, info(), ok(), resolveTenantConfig(), run(), { Sequelize } (+1 more)
 
-### Community 60 - "loading-sheets/Show.jsx"
-Cohesion: 0.60
-Nodes (5): fmt(), fmtDate(), fmtDateTime(), LoadingSheetShow(), PrintLetterhead()
+### Community 60 - "Settings.jsx"
+Cohesion: 0.22
+Nodes (6): LANGS, PRIMARY_COLORS, Settings(), settingsApi, SIDEBAR_THEMES, TABS
 
 ### Community 61 - "Van Sales Module Plan"
 Cohesion: 0.08
 Nodes (25): API Routes, Build Phases, Database Schema, Example — 4-day trip, Files to Create / Modify, Frontend Pages, `Index.jsx` → `/van-sales`, Overview (+17 more)
+
+### Community 62 - "Login.jsx"
+Cohesion: 0.33
+Nodes (4): API, DEMO, loadOfflineCreds(), Login()
 
 ### Community 63 - "add-product-batches.js"
 Cohesion: 0.36
 Nodes (9): fail(), info(), isDry, main(), migrateTenant(), ok(), { Sequelize }, skip() (+1 more)
 
 ### Community 64 - "AppLayout.jsx"
-Cohesion: 0.12
-Nodes (18): InstallPWA(), API, fmt(), NotificationDrawer(), timeAgo(), useNotifBadge(), SyncBlocker(), productsApi (+10 more)
+Cohesion: 0.13
+Nodes (15): InstallPWA(), API, fmt(), NotificationDrawer(), timeAgo(), useNotifBadge(), SyncBlocker(), API (+7 more)
 
 ### Community 65 - "seed-hardware.js"
 Cohesion: 0.29
@@ -552,17 +544,17 @@ Nodes (9): CATEGORIES, clear, getModels, log(), main(), PRODUCTS, { Sequelize },
 Cohesion: 0.48
 Nodes (5): fmt(), fmtDate(), fmtNum(), PurchaseShow(), statusBadge()
 
-### Community 68 - "ProfitLoss.jsx"
-Cohesion: 0.70
-Nodes (4): fmt(), monthStart(), ProfitLoss(), today()
+### Community 68 - "customers/Credit.jsx"
+Cohesion: 0.60
+Nodes (5): API, CustomerCredit(), fmt(), fmtDate(), printPaymentReceipt()
 
 ### Community 69 - "index.js"
 Cohesion: 0.27
 Nodes (10): fail(), { getMasterDb }, getModels, head(), migrateTenant(), ok(), run(), { Sequelize } (+2 more)
 
-### Community 70 - "purchases/Create.jsx"
-Cohesion: 0.16
-Nodes (8): purchasesApi, supplierReturnsApi, suppliersApi, PurchaseCreate(), searchApi, today(), fmt(), SupplierReturnsCreate()
+### Community 70 - "suppliersApi.js"
+Cohesion: 0.33
+Nodes (4): supplierReturnsApi, suppliersApi, fmt(), SupplierReturnsCreate()
 
 ### Community 71 - "SMS Module Implementation Plan"
 Cohesion: 0.09
@@ -585,8 +577,8 @@ Cohesion: 0.24
 Nodes (7): MODULES, ensureAttendanceTables(), ensureCashAdvanceTable(), auth, MODULES, role, router
 
 ### Community 76 - "accountingApi.js"
-Cohesion: 0.24
-Nodes (8): accountingApi, fmt(), fmtDate(), Journal(), fmt(), GROUPS, TrialBalance(), TYPE_COLORS
+Cohesion: 0.18
+Nodes (11): accountingApi, fmt(), fmtDate(), Journal(), fmt(), fmtDate(), JournalShow(), fmt() (+3 more)
 
 ### Community 77 - "setup-tenant.js"
 Cohesion: 0.40
@@ -600,9 +592,9 @@ Nodes (3): auth, { Op }, router
 Cohesion: 0.33
 Nodes (3): auth, { Op }, router
 
-### Community 80 - "employees.js"
-Cohesion: 0.25
-Nodes (5): advInitialized, auth, { postSalaryPayment }, role, router
+### Community 80 - "PublicInvoice.jsx"
+Cohesion: 0.53
+Nodes (5): API, f(), fmtDate(), fmtTime(), PublicInvoice()
 
 ### Community 81 - "useTheme"
 Cohesion: 0.23
@@ -612,29 +604,29 @@ Nodes (18): useTheme(), DailyModal(), DailyTab(), EditLoadModal(), EditTripModal
 Cohesion: 0.19
 Nodes (14): fireSmsReceipt(), getAccountStatus(), getConfig(), http, httpPost(), https, interpolate(), reloadCredit() (+6 more)
 
-### Community 83 - "LocaleContext.jsx"
-Cohesion: 0.17
-Nodes (13): ConfirmModal(), getStoredLocale(), LocaleContext, LocaleProvider(), LOCALES, PurchasesIndex(), ALL_COLS, DEFAULT_COLS (+5 more)
+### Community 83 - "react"
+Cohesion: 0.15
+Nodes (10): ConfirmModal(), PurchasesIndex(), ALL_COLS, DEFAULT_COLS, SalesIndex(), GROUP_LABEL, empty, getLocalPurchases() (+2 more)
 
 ### Community 84 - "DatePicker.jsx"
-Cohesion: 0.31
-Nodes (7): DatePicker(), DAYS, MONTHS, CreateModal(), fmt(), fmtDate(), LoadingSheetsIndex()
+Cohesion: 0.16
+Nodes (14): DatePicker(), DAYS, MONTHS, fmt(), monthStart(), ProfitLoss(), today(), CreateModal() (+6 more)
 
 ### Community 85 - "middleware/auth.js"
+Cohesion: 0.11
+Nodes (12): jwt, auth, { Op, fn, col, literal }, router, auth, crypto, router, auth (+4 more)
+
+### Community 86 - "sales/Create.jsx"
 Cohesion: 0.09
-Nodes (16): jwt, auth, { Op, fn, col, literal }, router, auth, crypto, router, auth (+8 more)
+Nodes (32): translations, buildReceiptHtml(), buildVanTripReceiptHtml(), fmt(), fmtDate(), fmtTime(), printReceipt(), printVanTripSummary() (+24 more)
 
-### Community 86 - "SaleDetailModal.jsx"
-Cohesion: 0.23
-Nodes (11): translations, API, fmt(), fmtDate(), fmtTime(), SaleDetailModal(), fmt(), fmtDate() (+3 more)
+### Community 89 - "supplier-returns.js"
+Cohesion: 0.40
+Nodes (4): auth, { Op }, role, router
 
-### Community 89 - "cacheSync.js"
-Cohesion: 0.23
-Nodes (17): DailyConnectionGate(), API, fetchJSON(), headers(), lastSyncAge(), resolveEndpoint(), syncAll(), syncCategories() (+9 more)
-
-### Community 90 - "create4.jsx"
-Cohesion: 0.19
-Nodes (12): API, applyTierDiscount(), CartItemZoomModal(), fmt(), fmtAmt(), Icon, itemKey(), posApi (+4 more)
+### Community 90 - "useLocale"
+Cohesion: 0.17
+Nodes (15): useLocale(), Dashboard(), Reports(), API, applyTierDiscount(), CartItemZoomModal(), fmt(), fmtAmt() (+7 more)
 
 ### Community 94 - "van-sales/Index.jsx"
 Cohesion: 0.15
@@ -648,10 +640,6 @@ Nodes (8): DARK, fmt(), getPrice(), LIGHT, posApi, recalc(), SalesCreate3(), enq
 Cohesion: 0.29
 Nodes (3): auth, { Op }, router
 
-### Community 101 - "sales/Create.jsx"
-Cohesion: 0.23
-Nodes (11): applyTierDiscount(), CartItemZoomModal(), fmt(), fmtAmt(), Icon, itemKey(), posApi, ProductDropdown() (+3 more)
-
 ### Community 102 - "scripts"
 Cohesion: 0.25
 Nodes (8): scripts, build, build:electron, dev, dev:electron, dist, lint, preview
@@ -660,77 +648,41 @@ Nodes (8): scripts, build, build:electron, dev, dev:electron, dist, lint, previe
 Cohesion: 0.33
 Nodes (7): fmt(), fmtDate(), PastPaymentsModal(), CreditIndex(), fmt(), fmt(), SupplierCreditIndex()
 
-### Community 104 - "products/Index.jsx"
-Cohesion: 0.23
-Nodes (7): SearchableSelect(), ALL_COLS, DEFAULT_COLS, fmtPrice(), fmtStock(), ProductsIndex(), getLocalProducts()
+### Community 104 - "LocaleContext.jsx"
+Cohesion: 0.18
+Nodes (12): SearchableSelect(), getApiUrl(), getStoredLocale(), LocaleContext, LocaleProvider(), LOCALES, ALL_COLS, DEFAULT_COLS (+4 more)
 
 ### Community 105 - "purchases/Create2.jsx"
-Cohesion: 0.43
-Nodes (6): useProductCache(), CartRow(), fmt(), ProductTile(), PurchaseCreate2(), today()
+Cohesion: 0.31
+Nodes (7): purchasesApi, useProductCache(), CartRow(), fmt(), ProductTile(), PurchaseCreate2(), today()
 
 ### Community 106 - "role.js"
-Cohesion: 0.09
-Nodes (13): ROLE_ALIASES, auth, role, router, auth, role, router, { spawn } (+5 more)
+Cohesion: 0.13
+Nodes (11): ROLE_ALIASES, auth, role, router, auth, role, router, auth (+3 more)
 
 ### Community 107 - "users.js"
 Cohesion: 0.40
 Nodes (4): auth, bcrypt, role, router
 
-### Community 108 - "supplier-returns/Show.jsx"
-Cohesion: 0.53
-Nodes (5): fmt(), fmtDate(), fmtNum(), SupplierReturnShow(), TYPE_BADGE
-
-### Community 110 - "customers.js"
-Cohesion: 0.33
-Nodes (4): auth, { Op }, { postCreditSettle, postCreditAdjustment }, router
-
-### Community 111 - "buildReceiptHtml.js"
-Cohesion: 0.40
-Nodes (10): buildReceiptHtml(), buildVanTripReceiptHtml(), fmt(), fmtDate(), fmtTime(), printReceipt(), printVanTripSummary(), Receipt() (+2 more)
-
-### Community 112 - "purchases.js"
-Cohesion: 0.33
-Nodes (5): auth, { Op }, { postPurchase, postPurchaseReturn, postPurchaseVoid }, role, router
-
 ### Community 113 - "routes/attendance.js"
 Cohesion: 0.15
 Nodes (12): crypto, digestRequest(), fetchEvents(), http, https, md5(), parseDigestChallenge(), auth (+4 more)
-
-### Community 114 - "OfflineInvoicesDrawer.jsx"
-Cohesion: 0.44
-Nodes (8): buildPrintHtml(), fmt(), fmtDateTime(), invoiceNo(), OfflineInvoicesDrawer(), STATUS_STYLES, clearOfflineQueue(), getAllOfflineItems()
 
 ### Community 115 - "DailyReport.jsx"
 Cohesion: 0.33
 Nodes (7): API, DailyReport(), f(), fd(), ft(), isCoop, today()
 
+### Community 116 - "sms/Index.jsx"
+Cohesion: 0.12
+Nodes (12): fmt(), fmtDate(), fmtDateTime(), LoadingSheetShow(), PrintLetterhead(), NAV, SmsCenter(), API (+4 more)
+
 ### Community 117 - "getMasterDb"
 Cohesion: 0.17
 Nodes (14): crypto, { getMasterDb }, http, main(), md5(), rawRequest(), { Sequelize }, { ensureAttendanceTables } (+6 more)
 
-### Community 118 - "sales.js"
-Cohesion: 0.33
-Nodes (4): auth, { Op, fn, col, literal }, { postSale, postSaleReturn, postMarkPaid, postSaleVoid }, router
-
-### Community 119 - "selectToken"
-Cohesion: 0.29
-Nodes (8): selectToken(), API, ProductIntake(), ProtectedRoute(), CONS, match(), singlishToSinhala(), VOWS
-
-### Community 120 - "smoke-test-attendance.js"
-Cohesion: 0.48
-Nodes (6): expect(), http, main(), ok(), req(), section()
-
 ### Community 121 - "FreeItemsReport.jsx"
 Cohesion: 0.48
 Nodes (6): firstOfMonth(), fmt(), fmtQty(), FreeItemsReport(), reportsApi, today()
-
-### Community 122 - "sales/Show.jsx"
-Cohesion: 0.43
-Nodes (5): API, fmt(), fmtDate(), fmtTime(), SaleShow()
-
-### Community 123 - "GuestLayout.jsx"
-Cohesion: 0.33
-Nodes (3): GuestLayout(), TAGLINES, TUTORIALS
 
 ### Community 124 - "pos-client/package.json"
 Cohesion: 0.33
@@ -740,10 +692,6 @@ Nodes (5): main, name, private, type, version
 Cohesion: 0.50
 Nodes (3): fs, path, stateFile
 
-### Community 126 - "suppliers.js"
-Cohesion: 0.40
-Nodes (4): auth, { postSupplierPayment }, role, router
-
 ### Community 137 - "JournalCreate.jsx"
 Cohesion: 0.70
 Nodes (4): emptyLine(), JournalCreate(), today(), toNum()
@@ -752,37 +700,29 @@ Nodes (4): emptyLine(), JournalCreate(), today(), toNum()
 Cohesion: 0.60
 Nodes (4): fmt(), fmtDate(), InvoiceShow(), settingsApi
 
-### Community 139 - "supplier-returns/Index.jsx"
-Cohesion: 0.60
-Nodes (4): fmt(), fmtDate(), SupplierReturnsIndex(), TYPE_BADGE
-
-### Community 140 - "JournalShow.jsx"
-Cohesion: 0.83
-Nodes (3): fmt(), fmtDate(), JournalShow()
-
-### Community 141 - "ImportData.jsx"
-Cohesion: 0.67
-Nodes (3): ImportDataPage(), parseCSV(), parseLine()
+### Community 141 - "categoriesApi.js"
+Cohesion: 0.40
+Nodes (4): categoriesApi, ImportDataPage(), parseCSV(), parseLine()
 
 ## Knowledge Gaps
 - **530 isolated node(s):** `http`, `https`, `crypto`, `CONFIG`, `fs` (+525 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **41 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **40 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `useProductCache()` connect `purchases/Create2.jsx` to `sales/Create2.jsx`, `Create3.jsx`, `sales/Create.jsx`, `role.js`, `useProductCache.js`, `getApiUrl`, `create4.jsx`?**
+- **Why does `useProductCache()` connect `purchases/Create2.jsx` to `sales/Create2.jsx`, `Create3.jsx`, `LocaleContext.jsx`, `van-sales.js`, `useProductCache.js`, `sales/Create.jsx`, `useLocale`?**
   _High betweenness centrality (0.234) - this node is a cross-community bridge._
-- **Why does `deductStock()` connect `role.js` to `purchases/Create2.jsx`?**
+- **Why does `deductStock()` connect `van-sales.js` to `purchases/Create2.jsx`?**
   _High betweenness centrality (0.234) - this node is a cross-community bridge._
-- **Why does `getMasterDb()` connect `getMasterDb` to `index.js`, `migrate-loading-sheets.js`, `migrate-purchase-returns.js`, `tenants.js`, `seed-accounts-all.js`, `migrate-employees.js`, `seed-accounts.js`, `migrate-coop-city.js`?**
+- **Why does `react` connect `react` to `ThemeContext.jsx`, `sales/Create2.jsx`, `reports/Index.jsx`, `ChartOfAccounts.jsx`, `JournalCreate.jsx`, `Dashboard.jsx`, `coop-city/Index.jsx`, `invoices/Show.jsx`, `categoriesApi.js`, `.oxlintrc.json`, `useProductCache.js`, `cacheSync.js`, `ProvisionTenant.jsx`, `useConnectivity`, `payroll/Index.jsx`, `index.jsx`, `Settings.jsx`, `Login.jsx`, `AppLayout.jsx`, `purchases/Show.jsx`, `customers/Credit.jsx`, `suppliersApi.js`, `invoices/Index.jsx`, `accountingApi.js`, `PublicInvoice.jsx`, `useTheme`, `DatePicker.jsx`, `sales/Create.jsx`, `useLocale`, `van-sales/Index.jsx`, `Create3.jsx`, `credit/Index.jsx`, `LocaleContext.jsx`, `purchases/Create2.jsx`, `DailyReport.jsx`, `sms/Index.jsx`, `FreeItemsReport.jsx`?**
   _High betweenness centrality (0.057) - this node is a cross-community bridge._
 - **What connects `http`, `https`, `crypto` to the rest of the system?**
   _530 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `dependencies` be split into smaller, more focused modules?**
   _Cohesion score 0.10526315789473684 - nodes in this community are weakly interconnected._
 - **Should `baseApi.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.09885057471264368 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.11384615384615385 - nodes in this community are weakly interconnected._
 - **Should `dependencies` be split into smaller, more focused modules?**
   _Cohesion score 0.0625 - nodes in this community are weakly interconnected._
