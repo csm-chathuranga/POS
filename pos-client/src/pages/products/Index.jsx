@@ -154,17 +154,26 @@ export default function ProductsIndex() {
   const [searchParams] = useSearchParams();
   const initLowStock = searchParams.get('low_stock') === 'true';
 
-  const [search, setSearch]     = useState('');
-  const [catId,  setCatId]      = useState('');
-  const [filter, setFilter]     = useState(initLowStock ? 'low_stock' : 'all');
-  const [page,   setPage]       = useState(1);
+  // Restore list position (page/filters/sort) when coming back from edit etc.
+  const saved = useMemo(() => {
+    if (initLowStock) return {};
+    try { return JSON.parse(sessionStorage.getItem('products_list_state') || '{}'); } catch { return {}; }
+  }, []);
+  const [search, setSearch]     = useState(saved.search || '');
+  const [catId,  setCatId]      = useState(saved.catId || '');
+  const [filter, setFilter]     = useState(initLowStock ? 'low_stock' : (saved.filter || 'all'));
+  const [page,   setPage]       = useState(saved.page || 1);
   const [viewAll, setViewAll]   = useState(() => localStorage.getItem('products_viewAll') === 'true');
-  const [applied, setApplied]   = useState({ search: '', category_id: '', low_stock: initLowStock, promo: false });
+  const [applied, setApplied]   = useState({ search: saved.search || '', category_id: saved.catId || '', low_stock: initLowStock || saved.filter === 'low_stock', promo: saved.filter === 'promo' });
 
   const [offlineProducts,   setOfflineProducts]   = useState([]);
   const [offlineCategories, setOfflineCategories] = useState([]);
-  const [sortBy,  setSortBy]  = useState('');
-  const [sortDir, setSortDir] = useState('asc');
+  const [sortBy,  setSortBy]  = useState(saved.sortBy || '');
+  const [sortDir, setSortDir] = useState(saved.sortDir || 'asc');
+
+  useEffect(() => {
+    sessionStorage.setItem('products_list_state', JSON.stringify({ page, search, catId, filter, sortBy, sortDir }));
+  }, [page, search, catId, filter, sortBy, sortDir]);
 
   useEffect(() => {
     if (!isOnline) {
@@ -290,6 +299,7 @@ export default function ProductsIndex() {
   }, []);
 
   useEffect(() => {
+    if (search === applied.search) return; // nothing changed (e.g. restored on mount) — keep the page
     if (search.length === 0) {
       setApplied(a => ({ ...a, search: '' }));
       setPage(1);
