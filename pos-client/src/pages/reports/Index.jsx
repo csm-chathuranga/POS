@@ -14,6 +14,7 @@ import {
   useGetReportStockSummaryQuery,
   useGetReportRevenueQuery,
   useGetReportStockMovementsQuery,
+  useGetReportStockSheetQuery,
 } from '../../features/reports/reportsApi';
 
 const isCoop = window.location.hostname.includes('coop');
@@ -971,6 +972,100 @@ function StockMovements() {
   );
 }
 
+// ─── Stock Sheet (in hand / purchase / sold / balance) ───────────────────────
+function StockSheet() {
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
+  const [from, setFrom]     = useState(todayStr());
+  const [to, setTo]         = useState(todayStr());
+  const [search, setSearch] = useState('');
+  const { data, isLoading } = useGetReportStockSheetQuery({ from, to, search });
+  const rows = data?.data || [];
+  const showAdj = rows.some(r => Math.abs(r.adj) > 0.0005);
+
+  const tot = rows.reduce((a, r) => ({
+    sold: a.sold + r.sold, balance: a.balance + r.balance, value: a.value + r.value,
+    stock: a.stock + r.balance * r.price,
+  }), { sold: 0, balance: 0, value: 0, stock: 0 });
+
+  const cell = `px-3 py-1.5 text-right border ${isDark ? 'border-[#2a2a2a]' : 'border-slate-300'}`;
+  const head = `px-3 py-2 text-center border text-xs font-bold uppercase ${isDark ? 'border-[#2a2a2a]' : 'border-slate-300'}`;
+  const dash = n => Math.abs(n) < 0.0005 ? '-' : fmtQty(n);
+
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap gap-2 items-center print:hidden">
+        <DateRange from={from} to={to} onFrom={setFrom} onTo={setTo} />
+        <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search item…"
+          className={`px-3 py-2 text-sm border rounded-lg outline-none focus:ring-2 focus:ring-blue-500 w-48 ${isDark ? 'bg-[#1f1f1f] border-[#2a2a2a] text-white placeholder-slate-600' : 'border-slate-200'}`} />
+        <button onClick={() => window.print()}
+          className="ml-auto px-4 py-2 text-sm font-semibold rounded-lg bg-blue-600 text-white hover:bg-blue-700">Print</button>
+      </div>
+
+      <div className="hidden print:block text-center">
+        <h2 className="text-lg font-bold">Stock Sheet</h2>
+        <p className="text-sm">{from === to ? fmtDate(from) : `${fmtDate(from)} – ${fmtDate(to)}`}</p>
+      </div>
+
+      {isLoading ? <Spin /> : (
+        <TableWrap>
+          <table className="w-full text-sm border-collapse">
+            <thead>
+              <tr>
+                <th className={`${head} text-left`}>Item</th>
+                <th className={head}>Unit</th>
+                <th className={head}>Price</th>
+                <th className={head}>In Hand</th>
+                <th className={head}>Purch</th>
+                <th className={head}>Total</th>
+                {showAdj && <th className={head}>Adj</th>}
+                <th className={head}>Balance</th>
+                <th className={head}>Sold</th>
+                <th className={head}>Total Value</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map(r => (
+                <tr key={r.id} className={r.sold > 0 ? '' : 'opacity-70'}>
+                  <td className={`${cell} text-left font-medium uppercase`}>{r.name}</td>
+                  <td className={`${cell} text-center`}>{r.unit}</td>
+                  <td className={cell}>{Number(r.price).toLocaleString('en-LK', { minimumFractionDigits: 2 })}</td>
+                  <td className={cell}>{dash(r.in_hand)}</td>
+                  <td className={cell}>{dash(r.purchase)}</td>
+                  <td className={cell}>{dash(r.in_hand + r.purchase)}</td>
+                  {showAdj && <td className={cell}>{dash(r.adj)}</td>}
+                  <td className={`${cell} font-semibold`}>{dash(r.balance)}</td>
+                  <td className={`${cell} font-semibold`}>{dash(r.sold)}</td>
+                  <td className={`${cell} font-bold`}>{r.value > 0 ? r.value.toLocaleString('en-LK', { minimumFractionDigits: 2 }) : '-'}</td>
+                </tr>
+              ))}
+              {!rows.length && <tr><td colSpan={10} className={`px-4 py-10 text-center ${isDark ? 'text-slate-600' : 'text-slate-400'}`}>No stock activity</td></tr>}
+            </tbody>
+            {rows.length > 0 && (
+              <tfoot>
+                <tr className="font-bold">
+                  <td className={`${cell} text-left`} colSpan={showAdj ? 7 : 6}>TOTAL</td>
+                  <td className={cell}>{fmtQty(tot.balance)}</td>
+                  <td className={cell}>{fmtQty(tot.sold)}</td>
+                  <td className={cell}>{tot.value.toLocaleString('en-LK', { minimumFractionDigits: 2 })}</td>
+                </tr>
+              </tfoot>
+            )}
+          </table>
+        </TableWrap>
+      )}
+      {rows.length > 0 && (
+        <p className={`text-sm ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+          Closing stock value (at selling price): <b>{fmt(tot.stock)}</b>
+        </p>
+      )}
+      <div className="hidden print:flex justify-between pt-10 text-xs font-semibold uppercase">
+        <span>Manager signature</span><span>Assi. manager</span><span>Checked by</span>
+      </div>
+    </div>
+  );
+}
+
 // ─── Daily Sales Report ───────────────────────────────────────────────────────
 const TAB_ICONS = {
   today:    <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z"/></svg>,
@@ -982,6 +1077,7 @@ const TAB_ICONS = {
   lowstock: <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>,
   stock:    <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>,
   credit:   <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3z"/></svg>,
+  stocksheet:<svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>,
   movements:<svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4"/></svg>,
   freeitems:<svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v13m0-13V6a4 4 0 00-4-4H5.45a4 4 0 00-3.969 3.545L1 10h5m6-2h3a4 4 0 014 4v1m-4-5V6a4 4 0 014-4h2.55a4 4 0 013.969 3.545L21 10h-5"/></svg>,
 };
@@ -1004,6 +1100,7 @@ export default function Reports() {
     { id: 'stock',    label: t('rep.stock_summary') },
     { id: 'credit',    label: t('rep.credit') },
     { id: 'movements', label: 'Stock Movements' },
+    { id: 'stocksheet', label: 'Stock Sheet' },
     { id: 'freeitems', label: 'නොමිලේ ගැනීම්', link: '/purchases/free-items-report' },
   ];
 
@@ -1011,7 +1108,7 @@ export default function Reports() {
     <div className={`flex flex-col md:flex-row h-full ${isDark ? 'bg-[#141414]' : ''}`}>
 
       {/* Sidebar tabs — vertical on md+, horizontal scroll on mobile */}
-      <div className={`md:w-52 md:shrink-0 md:border-r border-b md:border-b-0 md:overflow-y-auto ${isDark ? 'border-[#2a2a2a] bg-[#141414]' : 'border-slate-200 bg-white'}`}>
+      <div className={`print:hidden md:w-52 md:shrink-0 md:border-r border-b md:border-b-0 md:overflow-y-auto ${isDark ? 'border-[#2a2a2a] bg-[#141414]' : 'border-slate-200 bg-white'}`}>
         <div className={`px-4 py-3 md:py-4 border-b hidden md:block ${isDark ? 'border-[#2a2a2a]' : 'border-slate-100'}`}>
           <h1 className={`text-base font-bold ${isDark ? 'text-white' : 'text-slate-800'}`}>{t('nav.reports')}</h1>
         </div>
@@ -1055,6 +1152,7 @@ export default function Reports() {
         {tab === 'stock'    && <StockSummary />}
         {tab === 'credit'    && <CreditCustomers />}
         {tab === 'movements' && <StockMovements />}
+        {tab === 'stocksheet' && <StockSheet />}
       </div>
     </div>
   );

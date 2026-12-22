@@ -23,6 +23,11 @@ export const reportsApi = api.injectEndpoints({
       if (p.search) q.set('search', p.search);
       return `/reports/stock-movements?${q}`;
     }}),
+    getReportStockSheet: b.query({ query: p => {
+      const q = new URLSearchParams({ date_from: p.from, date_to: p.to });
+      if (p.search) q.set('search', p.search);
+      return `/reports/stock-sheet?${q}`;
+    }}),
     getReportDailySales: b.query({ query: p => `/reports/daily-sales?date_from=${p.from}&date_to=${p.to}` }),
   }),
 });
@@ -38,5 +43,6 @@ export const {
   useGetReportStockSummaryQuery,
   useGetReportRevenueQuery,
   useGetReportStockMovementsQuery,
+  useGetReportStockSheetQuery,
   useGetReportDailySalesQuery,
 } = reportsApi;

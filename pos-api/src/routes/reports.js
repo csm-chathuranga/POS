@@ -271,6 +271,53 @@ router.get('/stock-movements', auth, async (req, res) => {
   res.json({ data: rows, total: parseInt(total), page, last_page: Math.ceil(parseInt(total) / limit) });
 });
 
+// GET /api/reports/stock-sheet — per product: in hand, purchases, sold, balance for a date range
+router.get('/stock-sheet', auth, async (req, res) => {
+  const db = req.db;
+  const [from, to] = dateRange(req);
+
+  const where = ['p.active = 1'];
+  const repl = [to, from, to];
+  if (req.query.search)      { where.push('p.name LIKE ?');  repl.push(`%${req.query.search}%`); }
+  if (req.query.category_id) { where.push('p.category_id = ?'); repl.push(req.query.category_id); }
+
+  const rows = await db.query(`
+    SELECT p.id, p.name, p.unit, p.selling_price AS price, p.stock_qty,
+           COALESCE(a.delta, 0)    AS after_delta,
+           COALESCE(m.purchase, 0) AS purchase,
+           COALESCE(m.sold, 0)     AS sold,
+           COALESCE(m.moves, 0)    AS moves,
+           COALESCE(m.net, 0)      AS net
+    FROM products p
+    LEFT JOIN (
+      SELECT product_id, SUM(stock_after - stock_before) AS delta
+      FROM stock_movements WHERE created_at > ? GROUP BY product_id
+    ) a ON a.product_id = p.id
+    LEFT JOIN (
+      SELECT product_id, COUNT(*) AS moves, SUM(stock_after - stock_before) AS net,
+             SUM(CASE WHEN type = 'in' THEN stock_after - stock_before ELSE 0 END) AS purchase,
+             SUM(CASE WHEN type = 'out' OR (type = 'return' AND stock_after > stock_before)
+                      THEN stock_before - stock_after ELSE 0 END) AS sold
+      FROM stock_movements WHERE created_at BETWEEN ? AND ? GROUP BY product_id
+    ) m ON m.product_id = p.id
+    WHERE ${where.join(' AND ')}
+    ORDER BY p.name
+  `, { replacements: repl, type: db.QueryTypes.SELECT });
+
+  const data = rows.map(r => {
+    const balance  = Number(r.stock_qty) - Number(r.after_delta);
+    const purchase = Number(r.purchase);
+    const sold     = Number(r.sold);
+    const net      = Number(r.net);
+    const inHand   = balance - net;
+    // anything not explained by purchases/sales (adjustments, supplier returns)
+    return { id: r.id, name: r.name, unit: r.unit, price: Number(r.price), moves: Number(r.moves),
+             purchase, sold, balance, in_hand: inHand, adj: net - purchase + sold, value: sold * Number(r.price) };
+  }).filter(r => r.moves > 0 || r.balance !== 0);
+
+  res.json({ data, from: from.slice(0, 10), to: to.slice(0, 10) });
+});
+
 // GET /api/reports/daily-sales — pivot: product × date
 router.get('/daily-sales', auth, async (req, res) => {
   const db = req.db;

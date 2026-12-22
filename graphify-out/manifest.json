@@ -80,8 +80,8 @@
     "semantic_hash": ""
   },
   "pos-api/src/routes/reports.js": {
-    "mtime": 1795927294.1539457,
-    "ast_hash": "06b12c4ae5c0ab5388dea4be1213d488",
+    "mtime": 1797913735.6495225,
+    "ast_hash": "7c8c616c71d130ad28365cfb8a61e32b",
     "semantic_hash": ""
   },
   "pos-api/src/routes/sales.js": {
@@ -205,8 +205,8 @@
     "semantic_hash": ""
   },
   "pos-client/src/features/reports/reportsApi.js": {
-    "mtime": 1789978906.9792771,
-    "ast_hash": "4a48cbb16248027d6ca3bc6b78ff771e",
+    "mtime": 1797913725.7845867,
+    "ast_hash": "14b4eecff2dd18520e256403637f8c5a",
     "semantic_hash": ""
   },
   "pos-client/src/features/sales/salesApi.js": {
@@ -310,8 +310,8 @@
     "semantic_hash": ""
   },
   "pos-client/src/pages/reports/Index.jsx": {
-    "mtime": 1796165233.9564834,
-    "ast_hash": "d3a57e9ed5b14fdc164b39fdcdce4d49",
+    "mtime": 1797913769.781042,
+    "ast_hash": "4262b06bc4c1cb015a7daf16e4837ecd",
     "semantic_hash": ""
   },
   "pos-client/src/pages/sales/Create.jsx": {
