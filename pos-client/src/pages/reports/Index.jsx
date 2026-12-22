@@ -987,6 +987,53 @@ function StockSheet() {
     sold: a.sold + r.sold, balance: a.balance + r.balance, value: a.value + r.value,
     stock: a.stock + r.balance * r.price,
   }), { sold: 0, balance: 0, value: 0, stock: 0 });
+
+  function printPos() {
+    if (!rows.length) return;
+    const n  = v => Math.abs(v) < 0.0005 ? '-' : fmtQty(v);
+    const m  = v => Number(v || 0).toLocaleString('en-LK', { minimumFractionDigits: 2 });
+    const esc = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const items = rows.map(r => `
+      <div class="item">
+        <div class="name">${esc(r.name)} <span class="p">@${m(r.price)}</span></div>
+        <div class="cols">
+          <span>In ${n(r.in_hand)}</span><span>Pu ${n(r.purchase)}</span>${showAdj ? `<span>Ad ${n(r.adj)}</span>` : ''}<span>Bal ${n(r.balance)}</span><span>Sold ${n(r.sold)}</span>
+          <b>${r.value > 0 ? m(r.value) : '-'}</b>
+        </div>
+      </div>`).join('');
+    const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Stock Sheet</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { font-family:'Courier New',Courier,monospace; font-size:11px; font-weight:900; width:72mm; max-width:72mm; color:#000; }
+  body { padding:5mm 3mm; }
+  .title { font-size:15px; text-align:center; text-transform:uppercase; letter-spacing:.06em; }
+  .center { text-align:center; font-size:11px; margin-top:2px; }
+  hr { border:none; border-top:1px dashed #000; margin:5px 0; }
+  .item { padding:3px 0; border-bottom:1px dotted #000; }
+  .name { font-size:11px; text-transform:uppercase; }
+  .name .p { font-weight:700; font-size:10px; }
+  .cols { display:flex; justify-content:space-between; gap:3px; font-size:10px; font-weight:700; margin-top:1px; }
+  .cols b { font-weight:900; }
+  .total { display:flex; justify-content:space-between; font-size:13px; padding:3px 0; }
+  .sign { margin-top:14mm; font-size:9px; display:flex; justify-content:space-between; }
+  @media print { html,body{overflow:visible!important;height:auto!important;} @page{margin:0;size:72mm auto;} body{padding:3mm;width:72mm!important;} }
+</style></head><body>
+  <div class="title">Stock Sheet</div>
+  <div class="center">${from === to ? fmtDate(from) : `${fmtDate(from)} - ${fmtDate(to)}`}</div>
+  <div class="center" style="font-size:10px;">Printed: ${new Date().toLocaleTimeString('en-LK')}</div>
+  <hr>${items}<hr>
+  <div class="total"><span>Total Sold</span><span>${fmtQty(tot.sold)}</span></div>
+  <div class="total"><span>Total Balance</span><span>${fmtQty(tot.balance)}</span></div>
+  <div class="total"><span>Total Value</span><span>${m(tot.value)}</span></div>
+  <div class="sign"><span>Manager</span><span>Checked by</span></div>
+</body></html>`;
+    if (window.electronAPI?.printReceiptHtml) {
+      window.electronAPI.printReceiptHtml(html, { paperSize: '72mm' });
+    } else {
+      const win = window.open('', '_blank', 'width=420,height=700,scrollbars=yes');
+      if (win) { win.document.write(html); win.document.close(); win.onload = () => win.print(); }
+    }
+  }
 
   const cell = `px-3 py-1.5 text-right border ${isDark ? 'border-[#2a2a2a]' : 'border-slate-300'}`;
   const head = `px-3 py-2 text-center border text-xs font-bold uppercase ${isDark ? 'border-[#2a2a2a]' : 'border-slate-300'}`;
@@ -999,7 +1046,9 @@ function StockSheet() {
         <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search item…"
           className={`px-3 py-2 text-sm border rounded-lg outline-none focus:ring-2 focus:ring-blue-500 w-48 ${isDark ? 'bg-[#1f1f1f] border-[#2a2a2a] text-white placeholder-slate-600' : 'border-slate-200'}`} />
         <button onClick={() => window.print()}
-          className="ml-auto px-4 py-2 text-sm font-semibold rounded-lg bg-blue-600 text-white hover:bg-blue-700">Print</button>
+          className="ml-auto px-4 py-2 text-sm font-semibold rounded-lg border border-blue-600 text-blue-600 hover:bg-blue-50">Print A4</button>
+        <button onClick={printPos} disabled={!rows.length}
+          className="px-4 py-2 text-sm font-semibold rounded-lg bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-40">Print POS</button>
       </div>
 
       <div className="hidden print:block text-center">
