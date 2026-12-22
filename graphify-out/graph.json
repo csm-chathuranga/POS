@@ -6667,8 +6667,8 @@
       "source_location": "L46",
       "_origin": "ast",
       "id": "pos_client_package_devdependencies_types_react",
-      "community": 101,
-      "community_name": "@types/react",
+      "community": 6,
+      "community_name": "devDependencies",
       "norm_label": "@types/react"
     },
     {
@@ -6678,8 +6678,8 @@
       "source_location": "L46",
       "_origin": "ast",
       "id": "types_react",
-      "community": 101,
-      "community_name": "@types/react",
+      "community": 6,
+      "community_name": "devDependencies",
       "norm_label": "@types/react"
     },
     {
@@ -6865,8 +6865,8 @@
       "source_location": "L55",
       "_origin": "ast",
       "id": "pos_client_package_devdependencies_postcss",
-      "community": 6,
-      "community_name": "devDependencies",
+      "community": 101,
+      "community_name": "postcss",
       "norm_label": "postcss"
     },
     {
@@ -6876,8 +6876,8 @@
       "source_location": "L55",
       "_origin": "ast",
       "id": "postcss",
-      "community": 6,
-      "community_name": "devDependencies",
+      "community": 101,
+      "community_name": "postcss",
       "norm_label": "postcss"
     },
     {
@@ -6931,8 +6931,8 @@
       "source_location": "L58",
       "_origin": "ast",
       "id": "pos_client_package_devdependencies_vite",
-      "community": 6,
-      "community_name": "devDependencies",
+      "community": 108,
+      "community_name": "vite",
       "norm_label": "vite"
     },
     {
@@ -6942,8 +6942,8 @@
       "source_location": "L58",
       "_origin": "ast",
       "id": "vite",
-      "community": 6,
-      "community_name": "devDependencies",
+      "community": 108,
+      "community_name": "vite",
       "norm_label": "vite"
     },
     {
@@ -6953,8 +6953,8 @@
       "source_location": "L59",
       "_origin": "ast",
       "id": "pos_client_package_devdependencies_vite_plugin_electron",
-      "community": 108,
-      "community_name": "vite-plugin-electron",
+      "community": 6,
+      "community_name": "devDependencies",
       "norm_label": "vite-plugin-electron"
     },
     {
@@ -6964,8 +6964,8 @@
       "source_location": "L59",
       "_origin": "ast",
       "id": "vite_plugin_electron",
-      "community": 108,
-      "community_name": "vite-plugin-electron",
+      "community": 6,
+      "community_name": "devDependencies",
       "norm_label": "vite-plugin-electron"
     },
     {
@@ -7405,7 +7405,7 @@
       "_origin": "ast",
       "id": "pos_client_src_components_searchableselect",
       "community": 104,
-      "community_name": "products/Index.jsx",
+      "community_name": "LocaleContext.jsx",
       "norm_label": "searchableselect.jsx"
     },
     {
@@ -7416,7 +7416,7 @@
       "_origin": "ast",
       "id": "pos_client_src_components_searchableselect_searchableselect",
       "community": 104,
-      "community_name": "products/Index.jsx",
+      "community_name": "LocaleContext.jsx",
       "norm_label": "searchableselect()"
     },
     {
@@ -7536,7 +7536,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_client_src_config_runtimeconfig",
-      "community": 67,
+      "community": 104,
       "community_name": "LocaleContext.jsx",
       "norm_label": "runtimeconfig.js"
     },
@@ -7547,7 +7547,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "pos_client_src_config_runtimeconfig_getapiurl",
-      "community": 67,
+      "community": 104,
       "community_name": "LocaleContext.jsx",
       "norm_label": "getapiurl()"
     },
@@ -7624,7 +7624,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_client_src_contexts_localecontext",
-      "community": 67,
+      "community": 104,
       "community_name": "LocaleContext.jsx",
       "norm_label": "localecontext.jsx"
     },
@@ -7635,7 +7635,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "pos_client_src_contexts_localecontext_locales",
-      "community": 67,
+      "community": 104,
       "community_name": "LocaleContext.jsx",
       "norm_label": "locales"
     },
@@ -7646,7 +7646,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "pos_client_src_contexts_localecontext_localecontext",
-      "community": 67,
+      "community": 104,
       "community_name": "LocaleContext.jsx",
       "norm_label": "localecontext"
     },
@@ -7657,7 +7657,7 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "pos_client_src_contexts_localecontext_getstoredlocale",
-      "community": 67,
+      "community": 104,
       "community_name": "LocaleContext.jsx",
       "norm_label": "getstoredlocale()"
     },
@@ -7668,7 +7668,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "pos_client_src_contexts_localecontext_localeprovider",
-      "community": 67,
+      "community": 104,
       "community_name": "LocaleContext.jsx",
       "norm_label": "localeprovider()"
     },
@@ -7833,8 +7833,8 @@
       "source_location": "L37",
       "_origin": "ast",
       "id": "pos_client_src_features_auth_authslice_selectcurrentuser",
-      "community": 67,
-      "community_name": "LocaleContext.jsx",
+      "community": 42,
+      "community_name": "index.jsx",
       "norm_label": "selectcurrentuser()"
     },
     {
@@ -8493,8 +8493,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_client_src_layouts_cashierlayout",
-      "community": 67,
-      "community_name": "LocaleContext.jsx",
+      "community": 42,
+      "community_name": "index.jsx",
       "norm_label": "cashierlayout.jsx"
     },
     {
@@ -8504,8 +8504,8 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "pos_client_src_layouts_cashierlayout_settingsapi",
-      "community": 67,
-      "community_name": "LocaleContext.jsx",
+      "community": 42,
+      "community_name": "index.jsx",
       "norm_label": "settingsapi"
     },
     {
@@ -8515,8 +8515,8 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "pos_client_src_layouts_cashierlayout_api",
-      "community": 67,
-      "community_name": "LocaleContext.jsx",
+      "community": 42,
+      "community_name": "index.jsx",
       "norm_label": "api"
     },
     {
@@ -8526,8 +8526,8 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "pos_client_src_layouts_cashierlayout_cashierlayout",
-      "community": 67,
-      "community_name": "LocaleContext.jsx",
+      "community": 42,
+      "community_name": "index.jsx",
       "norm_label": "cashierlayout()"
     },
     {
@@ -11046,7 +11046,7 @@
       "_origin": "ast",
       "id": "pos_client_src_pages_products_index",
       "community": 104,
-      "community_name": "products/Index.jsx",
+      "community_name": "LocaleContext.jsx",
       "norm_label": "products/index.jsx"
     },
     {
@@ -11057,7 +11057,7 @@
       "_origin": "ast",
       "id": "pos_client_src_pages_products_index_printbarcode",
       "community": 104,
-      "community_name": "products/Index.jsx",
+      "community_name": "LocaleContext.jsx",
       "norm_label": "printbarcode()"
     },
     {
@@ -11068,7 +11068,7 @@
       "_origin": "ast",
       "id": "pos_client_src_pages_products_index_downloadsamplecsv",
       "community": 104,
-      "community_name": "products/Index.jsx",
+      "community_name": "LocaleContext.jsx",
       "norm_label": "downloadsamplecsv()"
     },
     {
@@ -11079,7 +11079,7 @@
       "_origin": "ast",
       "id": "pos_client_src_pages_products_index_fmtprice",
       "community": 104,
-      "community_name": "products/Index.jsx",
+      "community_name": "LocaleContext.jsx",
       "norm_label": "fmtprice()"
     },
     {
@@ -11090,7 +11090,7 @@
       "_origin": "ast",
       "id": "pos_client_src_pages_products_index_fmtstock",
       "community": 104,
-      "community_name": "products/Index.jsx",
+      "community_name": "LocaleContext.jsx",
       "norm_label": "fmtstock()"
     },
     {
@@ -11101,7 +11101,7 @@
       "_origin": "ast",
       "id": "pos_client_src_pages_products_index_sorticon",
       "community": 104,
-      "community_name": "products/Index.jsx",
+      "community_name": "LocaleContext.jsx",
       "norm_label": "sorticon()"
     },
     {
@@ -11112,7 +11112,7 @@
       "_origin": "ast",
       "id": "pos_client_src_pages_products_index_all_cols",
       "community": 104,
-      "community_name": "products/Index.jsx",
+      "community_name": "LocaleContext.jsx",
       "norm_label": "all_cols"
     },
     {
@@ -11123,7 +11123,7 @@
       "_origin": "ast",
       "id": "pos_client_src_pages_products_index_default_cols",
       "community": 104,
-      "community_name": "products/Index.jsx",
+      "community_name": "LocaleContext.jsx",
       "norm_label": "default_cols"
     },
     {
@@ -11134,7 +11134,7 @@
       "_origin": "ast",
       "id": "pos_client_src_pages_products_index_productsindex",
       "community": 104,
-      "community_name": "products/Index.jsx",
+      "community_name": "LocaleContext.jsx",
       "norm_label": "productsindex()"
     },
     {
@@ -11408,8 +11408,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_client_src_pages_purchases_show",
-      "community": 42,
-      "community_name": "index.jsx",
+      "community": 67,
+      "community_name": "purchases/Show.jsx",
       "norm_label": "purchases/show.jsx"
     },
     {
@@ -11419,8 +11419,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "pos_client_src_pages_purchases_show_fmt",
-      "community": 42,
-      "community_name": "index.jsx",
+      "community": 67,
+      "community_name": "purchases/Show.jsx",
       "norm_label": "fmt()"
     },
     {
@@ -11430,8 +11430,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "pos_client_src_pages_purchases_show_fmtdate",
-      "community": 42,
-      "community_name": "index.jsx",
+      "community": 67,
+      "community_name": "purchases/Show.jsx",
       "norm_label": "fmtdate()"
     },
     {
@@ -11441,8 +11441,8 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "pos_client_src_pages_purchases_show_fmtnum",
-      "community": 42,
-      "community_name": "index.jsx",
+      "community": 67,
+      "community_name": "purchases/Show.jsx",
       "norm_label": "fmtnum()"
     },
     {
@@ -11452,8 +11452,8 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "pos_client_src_pages_purchases_show_fmtraw",
-      "community": 42,
-      "community_name": "index.jsx",
+      "community": 67,
+      "community_name": "purchases/Show.jsx",
       "norm_label": "fmtraw()"
     },
     {
@@ -11463,8 +11463,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "pos_client_src_pages_purchases_show_statusbadge",
-      "community": 42,
-      "community_name": "index.jsx",
+      "community": 67,
+      "community_name": "purchases/Show.jsx",
       "norm_label": "statusbadge()"
     },
     {
@@ -11474,8 +11474,8 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "pos_client_src_pages_purchases_show_purchaseshow",
-      "community": 42,
-      "community_name": "index.jsx",
+      "community": 67,
+      "community_name": "purchases/Show.jsx",
       "norm_label": "purchaseshow()"
     },
     {
@@ -12442,8 +12442,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "pos_client_src_pages_sales_show",
-      "community": 67,
-      "community_name": "LocaleContext.jsx",
+      "community": 42,
+      "community_name": "index.jsx",
       "norm_label": "sales/show.jsx"
     },
     {
@@ -12453,8 +12453,8 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "pos_client_src_pages_sales_show_api",
-      "community": 67,
-      "community_name": "LocaleContext.jsx",
+      "community": 42,
+      "community_name": "index.jsx",
       "norm_label": "api"
     },
     {
@@ -12464,8 +12464,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "pos_client_src_pages_sales_show_fmt",
-      "community": 67,
-      "community_name": "LocaleContext.jsx",
+      "community": 42,
+      "community_name": "index.jsx",
       "norm_label": "fmt()"
     },
     {
@@ -12475,8 +12475,8 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "pos_client_src_pages_sales_show_fmtdate",
-      "community": 67,
-      "community_name": "LocaleContext.jsx",
+      "community": 42,
+      "community_name": "index.jsx",
       "norm_label": "fmtdate()"
     },
     {
@@ -12486,8 +12486,8 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "pos_client_src_pages_sales_show_fmttime",
-      "community": 67,
-      "community_name": "LocaleContext.jsx",
+      "community": 42,
+      "community_name": "index.jsx",
       "norm_label": "fmttime()"
     },
     {
@@ -12497,8 +12497,8 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "pos_client_src_pages_sales_show_saleshow",
-      "community": 67,
-      "community_name": "LocaleContext.jsx",
+      "community": 42,
+      "community_name": "index.jsx",
       "norm_label": "saleshow()"
     },
     {
@@ -12508,8 +12508,8 @@
       "source_location": "L553",
       "_origin": "ast",
       "id": "pos_client_src_pages_sales_show_metarow",
-      "community": 67,
-      "community_name": "LocaleContext.jsx",
+      "community": 42,
+      "community_name": "index.jsx",
       "norm_label": "metarow()"
     },
     {
@@ -13157,8 +13157,8 @@
       "source_location": "L129",
       "_origin": "ast",
       "id": "pos_client_src_pages_users_index_usersindex",
-      "community": 67,
-      "community_name": "LocaleContext.jsx",
+      "community": 42,
+      "community_name": "index.jsx",
       "norm_label": "usersindex()"
     },
     {
@@ -13829,7 +13829,7 @@
       "_origin": "ast",
       "id": "pos_client_src_services_cachesync_getlocalproducts",
       "community": 104,
-      "community_name": "products/Index.jsx",
+      "community_name": "LocaleContext.jsx",
       "norm_label": "getlocalproducts()"
     },
     {
@@ -41189,7 +41189,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "pos-client/src/pages/products/Index.jsx",
-      "source_location": "L503",
+      "source_location": "L513",
       "weight": 1.0,
       "_origin": "ast",
       "source": "pos_client_src_pages_products_index_productsindex",
@@ -41201,7 +41201,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "pos-client/src/pages/products/Index.jsx",
-      "source_location": "L518",
+      "source_location": "L528",
       "weight": 1.0,
       "_origin": "ast",
       "source": "pos_client_src_pages_products_index_productsindex",
@@ -41214,7 +41214,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "pos-client/src/pages/products/Index.jsx",
-      "source_location": "L172",
+      "source_location": "L181",
       "weight": 1.0,
       "_origin": "ast",
       "source": "pos_client_src_pages_products_index_productsindex",
@@ -41226,7 +41226,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "pos-client/src/pages/products/Index.jsx",
-      "source_location": "L171",
+      "source_location": "L180",
       "weight": 1.0,
       "_origin": "ast",
       "source": "pos_client_src_pages_products_index_productsindex",
@@ -48364,5 +48364,5 @@
       "source_file": ".claude/skills/graphify/SKILL.md"
     }
   ],
-  "built_at_commit": "b7a2f2b508e8955314458495742bfc53b2f2a7eb"
+  "built_at_commit": "b19e8c8ed3923137382869a08b95555ea63bab82"
 }

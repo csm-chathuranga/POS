@@ -1,7 +1,7 @@
 # Graph Report - POS  (2026-12-22)
 
 ## Corpus Check
-- 224 files · ~342,015 words
+- 224 files · ~342,107 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -10,7 +10,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `b7a2f2b5`
+- Built from commit: `b19e8c8e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -79,7 +79,7 @@
 - AppLayout.jsx
 - seed-hardware.js
 - seed-lover.js
-- LocaleContext.jsx
+- purchases/Show.jsx
 - customers/Credit.jsx
 - index.js
 - suppliersApi.js
@@ -168,14 +168,14 @@
   useSetUserFeaturesMutation,
 }
 - coop-city.js
-- @types/react
+- postcss
 - scripts
 - credit/Index.jsx
-- products/Index.jsx
+- LocaleContext.jsx
 - purchases/Create2.jsx
 - role.js
 - users.js
-- vite-plugin-electron
+- vite
 - {
   useGetCoopStoresQuery,
   useCreateCoopStoreMutation,
@@ -477,8 +477,8 @@ Cohesion: 0.11
 Nodes (18): author, dependencies, electron-updater, description, devDependencies, electron, electron-builder, electron (+10 more)
 
 ### Community 42 - "index.jsx"
-Cohesion: 0.11
-Nodes (25): authSlice, selectFeatures(), selectRole(), stored, AppLayout(), fmt(), fmtDate(), fmtNum() (+17 more)
+Cohesion: 0.10
+Nodes (30): authSlice, selectCurrentUser(), selectFeatures(), selectRole(), stored, AppLayout(), API, CashierLayout() (+22 more)
 
 ### Community 43 - "add-tenant.js"
 Cohesion: 0.21
@@ -540,9 +540,9 @@ Nodes (9): CATEGORIES, clear, getModels, log(), main(), PRODUCTS, { Sequelize },
 Cohesion: 0.29
 Nodes (9): CATEGORIES, clear, getModels, log(), main(), PRODUCTS, { Sequelize }, tenants (+1 more)
 
-### Community 67 - "LocaleContext.jsx"
-Cohesion: 0.18
-Nodes (15): getApiUrl(), getStoredLocale(), LocaleContext, LocaleProvider(), LOCALES, selectCurrentUser(), API, CashierLayout() (+7 more)
+### Community 67 - "purchases/Show.jsx"
+Cohesion: 0.48
+Nodes (5): fmt(), fmtDate(), fmtNum(), PurchaseShow(), statusBadge()
 
 ### Community 68 - "customers/Credit.jsx"
 Cohesion: 0.60
@@ -648,9 +648,9 @@ Nodes (8): scripts, build, build:electron, dev, dev:electron, dist, lint, previe
 Cohesion: 0.33
 Nodes (7): fmt(), fmtDate(), PastPaymentsModal(), CreditIndex(), fmt(), fmt(), SupplierCreditIndex()
 
-### Community 104 - "products/Index.jsx"
-Cohesion: 0.23
-Nodes (7): SearchableSelect(), ALL_COLS, DEFAULT_COLS, fmtPrice(), fmtStock(), ProductsIndex(), getLocalProducts()
+### Community 104 - "LocaleContext.jsx"
+Cohesion: 0.18
+Nodes (12): SearchableSelect(), getApiUrl(), getStoredLocale(), LocaleContext, LocaleProvider(), LOCALES, ALL_COLS, DEFAULT_COLS (+4 more)
 
 ### Community 105 - "purchases/Create2.jsx"
 Cohesion: 0.31
@@ -716,7 +716,7 @@ _Questions this graph is uniquely positioned to answer:_
   _High betweenness centrality (0.234) - this node is a cross-community bridge._
 - **Why does `deductStock()` connect `van-sales.js` to `purchases/Create2.jsx`?**
   _High betweenness centrality (0.234) - this node is a cross-community bridge._
-- **Why does `react` connect `react` to `ThemeContext.jsx`, `sales/Create2.jsx`, `reports/Index.jsx`, `ChartOfAccounts.jsx`, `JournalCreate.jsx`, `Dashboard.jsx`, `coop-city/Index.jsx`, `invoices/Show.jsx`, `categoriesApi.js`, `.oxlintrc.json`, `useProductCache.js`, `cacheSync.js`, `ProvisionTenant.jsx`, `useConnectivity`, `payroll/Index.jsx`, `index.jsx`, `Settings.jsx`, `Login.jsx`, `AppLayout.jsx`, `LocaleContext.jsx`, `customers/Credit.jsx`, `suppliersApi.js`, `invoices/Index.jsx`, `accountingApi.js`, `PublicInvoice.jsx`, `useTheme`, `DatePicker.jsx`, `sales/Create.jsx`, `useLocale`, `van-sales/Index.jsx`, `Create3.jsx`, `credit/Index.jsx`, `products/Index.jsx`, `purchases/Create2.jsx`, `DailyReport.jsx`, `sms/Index.jsx`, `FreeItemsReport.jsx`?**
+- **Why does `react` connect `react` to `ThemeContext.jsx`, `sales/Create2.jsx`, `reports/Index.jsx`, `ChartOfAccounts.jsx`, `JournalCreate.jsx`, `Dashboard.jsx`, `coop-city/Index.jsx`, `invoices/Show.jsx`, `categoriesApi.js`, `.oxlintrc.json`, `useProductCache.js`, `cacheSync.js`, `ProvisionTenant.jsx`, `useConnectivity`, `payroll/Index.jsx`, `index.jsx`, `Settings.jsx`, `Login.jsx`, `AppLayout.jsx`, `purchases/Show.jsx`, `customers/Credit.jsx`, `suppliersApi.js`, `invoices/Index.jsx`, `accountingApi.js`, `PublicInvoice.jsx`, `useTheme`, `DatePicker.jsx`, `sales/Create.jsx`, `useLocale`, `van-sales/Index.jsx`, `Create3.jsx`, `credit/Index.jsx`, `LocaleContext.jsx`, `purchases/Create2.jsx`, `DailyReport.jsx`, `sms/Index.jsx`, `FreeItemsReport.jsx`?**
   _High betweenness centrality (0.057) - this node is a cross-community bridge._
 - **What connects `http`, `https`, `crypto` to the rest of the system?**
   _530 weakly-connected nodes found - possible documentation gaps or missing edges._
