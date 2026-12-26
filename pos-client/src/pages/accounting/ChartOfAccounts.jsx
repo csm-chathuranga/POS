@@ -11,6 +11,7 @@ import {
 } from '../../features/accounting/accountingApi';
 import { useTheme } from '../../contexts/ThemeContext';
 import DatePicker from '../../components/DatePicker';
+import SearchableSelect from '../../components/SearchableSelect';
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -249,13 +250,9 @@ function AccountsTab() {
             </div>
             <div>
               <label className="block text-xs font-semibold text-slate-600 mb-1">Parent Account</label>
-              <select value={form.parent_id} onChange={e => setForm(f => ({ ...f, parent_id: e.target.value }))}
-                className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500">
-                <option value="">— None —</option>
-                {accounts.filter(a => !modal?.edit || a.id !== modal.edit.id).map(a => (
-                  <option key={a.id} value={a.id}>{a.code} – {a.name}</option>
-                ))}
-              </select>
+              <SearchableSelect value={form.parent_id} onChange={v => setForm(f => ({ ...f, parent_id: v }))}
+                placeholder="— None —"
+                options={accounts.filter(a => !modal?.edit || a.id !== modal.edit.id).map(a => ({ value: a.id, label: `${a.code} – ${a.name}` }))} />
             </div>
             <div className="flex justify-end gap-2 pt-1">
               <button type="button" onClick={close} className="px-4 py-2 rounded-lg border border-slate-200 text-sm text-slate-600 hover:bg-slate-50">Cancel</button>
@@ -357,11 +354,10 @@ function CashBookTab() {
     <div className="space-y-4">
       <PrintLetterhead title="Cash Book" subtitle={cbSubtitle} />
       <div className="no-print flex flex-wrap items-center gap-2">
-        <select value={accountId} onChange={e => setAccountId(e.target.value)}
-          className="px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
-          <option value="">All Cash &amp; Bank</option>
-          {cashAccounts.map(a => <option key={a.id} value={a.id}>{a.code} – {a.name}</option>)}
-        </select>
+        <div className="min-w-[220px]">
+          <SearchableSelect value={accountId} onChange={setAccountId} placeholder="All Cash & Bank"
+            options={cashAccounts.map(a => ({ value: a.id, label: `${a.code} – ${a.name}` }))} />
+        </div>
         <DatePicker value={from} onChange={v => setFrom(v)} isDark={isDark} />
         <span className="text-slate-400 text-sm">to</span>
         <DatePicker value={to} onChange={v => setTo(v)} isDark={isDark} />
@@ -455,19 +451,11 @@ function LedgerTab() {
     <div className="space-y-4">
       <PrintLetterhead title={ledgerTitle} subtitle={ledgerSubtitle} />
       <div className="no-print flex flex-wrap items-center gap-2">
-        <select value={accountId} onChange={e => setAccountId(e.target.value)}
-          className="px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 min-w-[220px]">
-          <option value="">— Select account —</option>
-          {TYPES.map(type => {
-            const group = accounts.filter(a => a.type === type);
-            if (!group.length) return null;
-            return (
-              <optgroup key={type} label={TYPE_META[type].label}>
-                {group.map(a => <option key={a.id} value={a.id}>{a.code} – {a.name}</option>)}
-              </optgroup>
-            );
-          })}
-        </select>
+        <div className="min-w-[260px]">
+          <SearchableSelect value={accountId} onChange={setAccountId} placeholder="— Select account —"
+            options={TYPES.flatMap(type => accounts.filter(a => a.type === type)
+              .map(a => ({ value: a.id, label: `${a.code} – ${a.name}  (${TYPE_META[type].label})` })))} />
+        </div>
         <DatePicker value={from} onChange={v => setFrom(v)} isDark={isDark} />
         <span className="text-slate-400 text-sm">to</span>
         <DatePicker value={to} onChange={v => setTo(v)} isDark={isDark} />
@@ -602,20 +590,14 @@ function ExpenseTab() {
             </div>
             <div>
               <label className="block text-xs font-semibold text-slate-500 mb-1">Expense Account *</label>
-              <select value={form.account_id} onChange={e => setForm(f => ({ ...f, account_id: e.target.value }))} required
-                className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                <option value="">— Select —</option>
-                {expenseAccounts.map(a => (
-                  <option key={a.id} value={a.id}>{a.code} – {a.name}</option>
-                ))}
-              </select>
+              <SearchableSelect value={form.account_id} onChange={v => setForm(f => ({ ...f, account_id: v }))}
+                placeholder="— Select —"
+                options={expenseAccounts.map(a => ({ value: a.id, label: `${a.code} – ${a.name}` }))} />
             </div>
             <div>
               <label className="block text-xs font-semibold text-slate-500 mb-1">Pay From *</label>
-              <select value={form.pay_code} onChange={e => setForm(f => ({ ...f, pay_code: e.target.value }))}
-                className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                {PAY_ACCOUNTS.map(p => <option key={p.code} value={p.code}>{p.code} – {p.label}</option>)}
-              </select>
+              <SearchableSelect value={form.pay_code} onChange={v => v && setForm(f => ({ ...f, pay_code: v }))}
+                options={PAY_ACCOUNTS.map(p => ({ value: p.code, label: `${p.code} – ${p.label}` }))} />
             </div>
             <div>
               <label className="block text-xs font-semibold text-slate-500 mb-1">Amount *</label>

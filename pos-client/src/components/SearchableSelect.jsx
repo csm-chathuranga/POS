@@ -12,8 +12,10 @@ import { useState, useRef, useEffect } from 'react';
 export default function SearchableSelect({ value, onChange, options = [], placeholder = 'Select…', className = '' }) {
   const [open, setOpen]       = useState(false);
   const [query, setQuery]     = useState('');
+  const [pos, setPos]         = useState(null);
   const containerRef          = useRef(null);
   const searchRef             = useRef(null);
+  const buttonRef             = useRef(null);
 
   const selected = options.find(o => String(o.value) === String(value));
   const filtered = options.filter(o => o.label.toLowerCase().includes(query.toLowerCase()));
@@ -21,6 +23,19 @@ export default function SearchableSelect({ value, onChange, options = [], placeh
   useEffect(() => {
     if (open) setTimeout(() => searchRef.current?.focus(), 10);
     else setQuery('');
+  }, [open]);
+
+  // Position the list against the viewport so parent overflow containers can't clip it
+  useEffect(() => {
+    if (!open) { setPos(null); return; }
+    const r = buttonRef.current.getBoundingClientRect();
+    const below = window.innerHeight - r.bottom;
+    const up = below < 300 && r.top > below;
+    setPos({ left: r.left, width: r.width, ...(up ? { bottom: window.innerHeight - r.top + 4 } : { top: r.bottom + 4 }) });
+    const close = e => { if (!containerRef.current?.contains(e.target)) setOpen(false); };
+    window.addEventListener('scroll', close, true);
+    window.addEventListener('resize', close);
+    return () => { window.removeEventListener('scroll', close, true); window.removeEventListener('resize', close); };
   }, [open]);
 
   useEffect(() => {
@@ -34,6 +49,7 @@ export default function SearchableSelect({ value, onChange, options = [], placeh
   return (
     <div ref={containerRef} className="relative">
       <button
+        ref={buttonRef}
         type="button"
         onClick={() => setOpen(o => !o)}
         className={`w-full flex items-center justify-between gap-2 text-left rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500 transition-colors ${open ? 'ring-2 ring-blue-500 border-blue-500' : ''} ${className}`}
@@ -46,8 +62,8 @@ export default function SearchableSelect({ value, onChange, options = [], placeh
         </svg>
       </button>
 
-      {open && (
-        <div className="absolute z-50 mt-1 w-full bg-white rounded-xl shadow-xl border border-slate-200 overflow-hidden">
+      {open && pos && (
+        <div style={{ position: 'fixed', ...pos }} className="z-[60] bg-white rounded-xl shadow-xl border border-slate-200 overflow-hidden">
           {/* Search */}
           <div className="p-2 border-b border-slate-100">
             <div className="relative">

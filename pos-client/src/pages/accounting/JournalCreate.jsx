@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useGetAccountsQuery, useCreateJournalEntryMutation } from '../../features/accounting/accountingApi';
 import { useTheme } from '../../contexts/ThemeContext';
 import DatePicker from '../../components/DatePicker';
+import SearchableSelect from '../../components/SearchableSelect';
 
 const today = () => new Date().toISOString().slice(0, 10);
 const toNum = v => parseFloat(v) || 0;
@@ -14,6 +15,7 @@ export default function JournalCreate() {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
   const { data: accounts = [] } = useGetAccountsQuery();
+  const accountOptions = accounts.map(a => ({ value: a.id, label: `${a.code} – ${a.name}` }));
   const [createEntry, { isLoading }] = useCreateJournalEntryMutation();
 
   const [date, setDate]             = useState(today());
@@ -93,13 +95,9 @@ export default function JournalCreate() {
                 {lines.map((l, i) => (
                   <tr key={i} className="border-b border-slate-50">
                     <td className="px-4 py-2">
-                      <select value={l.account_id} onChange={e => setLine(i, 'account_id', e.target.value)}
-                        className="w-full rounded-lg border border-slate-200 px-2 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500">
-                        <option value="">— Select account —</option>
-                        {accounts.map(a => (
-                          <option key={a.id} value={a.id}>{a.code} – {a.name}</option>
-                        ))}
-                      </select>
+                      <SearchableSelect value={l.account_id} onChange={v => setLine(i, 'account_id', v)}
+                        placeholder="— Select account —" className="!py-1.5"
+                        options={accountOptions} />
                     </td>
                     <td className="px-4 py-2">
                       <input type="number" min="0" step="0.01" value={l.debit}
