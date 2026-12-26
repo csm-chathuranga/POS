@@ -80,8 +80,8 @@
     "semantic_hash": ""
   },
   "pos-api/src/routes/reports.js": {
-    "mtime": 1797913735.6495225,
-    "ast_hash": "7c8c616c71d130ad28365cfb8a61e32b",
+    "mtime": 1798264992.8758638,
+    "ast_hash": "1de10bff11dc84e30c9b9356583de5c9",
     "semantic_hash": ""
   },
   "pos-api/src/routes/sales.js": {
@@ -1095,8 +1095,8 @@
     "semantic_hash": ""
   },
   "pos-api/src/routes/van-sales.js": {
-    "mtime": 1795978339.193119,
-    "ast_hash": "0d60b71f79c9ae63be7d06f86b5be676",
+    "mtime": 1797947049.7877645,
+    "ast_hash": "7969f17d902b22936a7f5c7679dd3668",
     "semantic_hash": ""
   },
   "pos-client/src/components/DatePicker.jsx": {
@@ -1125,8 +1125,8 @@
     "semantic_hash": ""
   },
   "pos-client/src/features/van-sales/vanSalesApi.js": {
-    "mtime": 1795978363.7222488,
-    "ast_hash": "b891e6e868257281b21f1d91fd31686f",
+    "mtime": 1797947049.7494814,
+    "ast_hash": "6297c2c4f4f3266d302c12d3cbc99588",
     "semantic_hash": ""
   },
   "pos-client/src/lib/buildReceiptHtml.js": {

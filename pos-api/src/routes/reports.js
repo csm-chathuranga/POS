@@ -295,8 +295,11 @@ router.get('/stock-sheet', auth, async (req, res) => {
     ) a ON a.product_id = p.id
     LEFT JOIN (
       SELECT product_id, COUNT(*) AS moves, SUM(stock_after - stock_before) AS net,
-             SUM(CASE WHEN type = 'in' THEN stock_after - stock_before ELSE 0 END) AS purchase,
-             SUM(CASE WHEN type = 'out' OR (type = 'return' AND stock_after > stock_before)
+             SUM(CASE WHEN type = 'in' THEN stock_after - stock_before
+                      WHEN type = 'out' AND reference LIKE 'DEL-%' THEN stock_after - stock_before
+                      ELSE 0 END) AS purchase,
+             SUM(CASE WHEN (type = 'out' AND COALESCE(reference, '') NOT LIKE 'DEL-%')
+                        OR (type = 'return' AND stock_after > stock_before)
                       THEN stock_before - stock_after ELSE 0 END) AS sold
       FROM stock_movements WHERE created_at BETWEEN ? AND ? GROUP BY product_id
     ) m ON m.product_id = p.id
